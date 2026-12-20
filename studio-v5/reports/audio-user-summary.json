@@ -1,0 +1,30 @@
+[
+  {
+    "fileIndex": 0,
+    "duration": 184.9735,
+    "key": "B maj",
+    "rhythm": {
+      "bpm": 167.93,
+      "offset": 0.2735,
+      "confidence": 0.658,
+      "alternative": 83.97
+    },
+    "segments": 214,
+    "coverage": 0.9807819318262706,
+    "limitation": "Aucune référence annotée. Estimation non validée."
+  },
+  {
+    "fileIndex": 1,
+    "duration": 88.9335,
+    "key": "B maj",
+    "rhythm": {
+      "bpm": 86.95,
+      "offset": 0.1833,
+      "confidence": 0.417,
+      "alternative": 43.48
+    },
+    "segments": 100,
+    "coverage": 0.9403280728484392,
+    "limitation": "Aucune référence annotée. Estimation non validée."
+  }
+]
