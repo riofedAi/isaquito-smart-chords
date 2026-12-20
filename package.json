@@ -1,0 +1,22 @@
+{
+  "name": "isaquito-smart-chords",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Assistant local de reconnaissance harmonique en temps réel",
+  "type": "module",
+  "scripts": {
+    "start": "python project.py serve",
+    "test": "node test.mjs",
+    "test:report": "node test.mjs --report",
+    "check": "node --check dsp.mjs && node --check test.mjs && node --check file-analysis.mjs && node --check file-worker.mjs && node --check file-player.mjs && node --check test-file.mjs",
+    "zip": "python project.py zip",
+    "verify": "python project.py check",
+    "test:file": "node test-file.mjs",
+    "test:all": "node test.mjs && node test-file.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "license": "UNLICENSED"
+}
