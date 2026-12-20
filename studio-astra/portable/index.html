@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="fr"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ISAQUITO · Studio</title><link rel="stylesheet" href="./style.css">
+</head><body>
+<header><div class="brand">♫ <span>ISAQUITO <small>STUDIO</small></span></div><span class="badge">DSP · CPU local</span></header>
+<main>
+<section class="intro"><div class="eyebrow">HARMONIE & RYTHME</div><h1>Explorez votre morceau</h1><p>Importez un audio pour analyser les accords et afficher une grille rythmique estimée.</p></section>
+<section id="drop" class="drop"><label for="file" class="button">Choisir un fichier audio</label>
+<input id="file" type="file" accept="audio/*,.m4a,.flac" hidden><p>Ou glissez un fichier ici · traitement sur cet appareil</p>
+<button id="mic" class="secondary">Microphone en direct</button></section>
+<p id="status" role="status">Prêt à analyser.</p><progress id="progress" max="100" value="0" hidden></progress>
+<section id="live" hidden><h2>Accord en direct</h2><strong id="liveChord">—</strong><button id="stopMic">Arrêter le micro</button></section>
+<section id="studio" hidden>
+<div class="heading"><div><div class="eyebrow">LECTEUR</div><h2 id="title"></h2></div><span id="coverage" class="badge"></span></div>
+<div class="current"><small>ACCORD ACTUEL</small><strong id="chord">—</strong><span id="next"></span></div>
+<audio id="audio" controls preload="metadata"></audio>
+<div class="controls"><button id="back">−5 s</button><button id="forward">+5 s</button><label>Vitesse <select id="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option></select></label></div>
+<div class="heading"><h2>Grille rythmique</h2><button id="export">Exporter JSON</button></div>
+<div class="controls"><label>BPM estimé <input id="bpm" type="number" min="40" max="240" step=".1"></label>
+<label>Premier temps (s) <input id="offset" type="number" min="0" step=".01"></label>
+<label>Temps / mesure <select id="meter"><option>4</option><option>3</option><option>2</option><option>6</option></select></label>
+<label>Analyse <select id="mode"><option value="beat">Grille expérimentale</option><option value="studio">Studio V3-B</option><option value="extended">Extended</option><option value="balanced">Balanced</option><option value="short">Short</option><option value="original">Original</option></select></label>
+<button id="regrid">Recalculer la grille</button></div>
+<p class="hint">Tempo constant estimé. Ajustez le premier temps et la mesure à l’oreille. Les accords restent des hypothèses.</p>
+<div id="grid"></div>
+<div class="controls"><button id="a">Point A</button><button id="b">Point B</button><button id="loop">Boucle désactivée</button><span id="loopInfo"></span></div>
+</section>
+</main><footer>ISAQUITO · Analyse locale · Aucune donnée audio envoyée</footer>
+<script type="module" src="./app.mjs"></script></body></html>
