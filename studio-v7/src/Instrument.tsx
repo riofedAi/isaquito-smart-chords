@@ -148,42 +148,46 @@ function play(midi: number[], g: boolean) {
     osc.stop(s + 2);
   });
 }
+export type InstrumentSettings = { g: boolean; variation: Record<string, number> };
+function voicing(id: string, previous: string, templates: Template[], settings: InstrumentSettings) {
+  const { g, variation } = settings;
+  const list = choose(shapes(id, templates),
+    shapes(previous, templates)[variation[previous + true] || 0]);
+  const [name, b] = id.split("/");
+  const t = templates.find(x => x.id === name);
+  const n = g ? list.length : t ? t.notes.length : 0;
+  const index = (variation[id + g] || 0) % Math.max(1, n);
+  const v = list[index];
+  const midi = g
+    ? v?.frets.flatMap((f, i) => f < 0 ? [] : [tuning[i] + f]) || []
+    : t ? [36 + (b ? names.indexOf(b) : t.root),
+      ...t.intervals.map((x, i) => 48 + t.root + x + (i < index ? 12 : 0))
+        .sort((a, b) => a - b)] : [];
+  return { list, n, index, v, t, midi };
+}
+export function auditionChord(id: string, previous: string, templates: Template[], settings: InstrumentSettings) {
+  const { midi } = voicing(id, previous, templates, settings);
+  if (midi.length) play(midi, settings.g);
+}
 export default function Instrument({
   id,
   previous,
   templates,
+  settings,
+  update,
 }: {
   id: string;
   previous: string;
   templates: Template[];
+  settings: InstrumentSettings;
+  update: React.Dispatch<React.SetStateAction<InstrumentSettings>>;
 }) {
-  const [g, setG] = useState(true),
-    [variation, setVariation] = useState<Record<string, number>>({});
-  const list = useMemo(
-    () =>
-      choose(
-        shapes(id, templates),
-        shapes(previous, templates)[variation[previous + true] || 0],
-      ),
-    [id, previous, templates, variation],
-  );
-  const [name, b] = id.split("/"),
-    t = templates.find((x) => x.id === name),
-    n = g ? list.length : t ? t.notes.length : 0,
-    index = (variation[id + g] || 0) % Math.max(1, n),
-    v = list[index];
-  const midi = g
-    ? v?.frets.flatMap((f, i) => (f < 0 ? [] : [tuning[i] + f])) || []
-    : t
-      ? [
-          36 + (b ? names.indexOf(b) : t.root),
-          ...t.intervals
-            .map((x, i) => 48 + t.root + x + (i < index ? 12 : 0))
-            .sort((a, b) => a - b),
-        ]
-      : [];
+  const { g, variation } = settings;
+  const { n, index, v, t, midi } = useMemo(
+    () => voicing(id, previous, templates, settings), [id, previous, templates, settings]);
+  const setG = (value: boolean) => update(s => ({ ...s, g: value }));
   const move = (d: number) =>
-    setVariation({ ...variation, [id + g]: (index + d + n) % n });
+    update(s => ({ ...s, variation: { ...variation, [id + g]: (index + d + n) % n } }));
   return (
     <aside className="panel instrument">
       <div className="panelhead">

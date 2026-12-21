@@ -28,8 +28,9 @@ import {
   Headphones,
   FolderOpen,
 } from "lucide-react";
-import Instrument, { type Template } from "./Instrument";
+import Instrument, { auditionChord, type Template, type InstrumentSettings } from "./Instrument";
 import { names, note, clock, type Seg } from "./music";
+import { encodeMidi } from "./midi.mjs";
 type Analysis = {
   version: string;
   key: string;
@@ -322,6 +323,7 @@ function Studio({
   const { data, title, src } = track,
     { duration, rhythm, wave } = data;
   const [time, setTime] = useState(first ? 15.6 : 0),
+    [instrument, setInstrument] = useState<InstrumentSettings>({ g: true, variation: {} }),
     [playing, run] = useState(false),
     [volume, vol] = useState(0.75),
     [speed, rate] = useState(1),
@@ -486,6 +488,15 @@ function Studio({
     a.click();
     setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   }
+  function downloadMidi() {
+    const bytes = encodeMidi(path, templates, bpm);
+    const url = URL.createObjectURL(new Blob([bytes], { type: "audio/midi" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = title + ".mid";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
   const grid = useMemo(
     () =>
       cells.map((group, i) => (
@@ -507,7 +518,7 @@ function Studio({
                   (i + 1) +
                   " · " +
                   timecode(s.start) +
-                  " · Double-clic : détails"
+                  " · Écouter l’accord · Double-clic : détails"
                 }
                 onDoubleClick={() => {
                   write(s.id);
@@ -515,6 +526,10 @@ function Studio({
                 }}
                 onClick={() => {
                   go(s.start);
+                  audio.current?.pause();
+                  const position = path.indexOf(s);
+                  const before = path.slice(0, position).reverse().find(x => x.id !== s.id && x.id !== "N");
+                  auditionChord(s.id, before?.id || "N", templates, instrument);
                   if (edit) {
                     write(s.id);
                     open("Détail de la mesure");
@@ -527,7 +542,7 @@ function Studio({
           </div>
         </div>
       )),
-    [cells, bar, current, edit, open],
+    [cells, bar, current, edit, open, path, templates, instrument],
   );
   const [key, quality] = data.key?.split(" ") || [];
   const keyKnown = key && key !== "—";
@@ -581,6 +596,8 @@ function Studio({
               >
                 <Download />
               </button>
+              <button title="Exporter les accords en MIDI" disabled={!templates.length}
+                onClick={downloadMidi}>MIDI <Download /></button>
             </div>
           </div>
           <div
@@ -746,6 +763,8 @@ function Studio({
             id={current.id}
             previous={prev?.id || "N"}
             templates={templates}
+            settings={instrument}
+            update={setInstrument}
           />
         )}
       </div>
