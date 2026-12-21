@@ -1,0 +1,1981 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta name="theme-color" content="#080d17">
+
+  <title>ISAQUITO SMART CHORDS</title>
+
+  <style>
+    :root {
+      color-scheme: dark;
+
+      --bg: #080d17;
+      --surface: #101a2a;
+      --surface2: #152236;
+      --border: #23344d;
+
+      --text: #edf4ff;
+      --muted: #94a9c5;
+
+      --accent: #38e6b8;
+      --blue: #74a8ff;
+      --yellow: #ffcf70;
+      --red: #ff8585;
+
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+
+      background:
+        radial-gradient(
+          ellipse at top left,
+          #10233a 0%,
+          transparent 42%
+        ),
+        var(--bg);
+
+      color: var(--text);
+
+      font-family:
+        Inter,
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    main {
+      width: min(1160px, 94%);
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 20px;
+      margin-bottom: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      width: 52px;
+      height: 52px;
+
+      background: #113c38;
+      border: 1px solid #236d5c;
+      border-radius: 15px;
+
+      color: var(--accent);
+      font-size: 30px;
+    }
+
+    h1 {
+      font-size: clamp(18px, 3vw, 25px);
+      line-height: 1.2;
+      margin: 0;
+      letter-spacing: 0.6px;
+    }
+
+    h1 span {
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: 13px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 1.3px;
+      margin: 0 0 18px;
+    }
+
+    p {
+      line-height: 1.6;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      margin: 5px 0 0;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      min-width: 0;
+    }
+
+    .section {
+      margin-bottom: 16px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 16px;
+    }
+
+    .bottom-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      margin: 13px 0;
+      font-size: 14px;
+    }
+
+    .row > span:first-child {
+      color: var(--muted);
+    }
+
+    .row strong {
+      text-align: right;
+      overflow-wrap: anywhere;
+    }
+
+    button,
+    select {
+      min-height: 44px;
+
+      padding: 11px 16px;
+
+      background: var(--surface2);
+      color: var(--text);
+
+      border: 1px solid var(--border);
+      border-radius: 11px;
+
+      font-size: 14px;
+      font-weight: 600;
+
+      cursor: pointer;
+    }
+
+    button:hover:not(:disabled) {
+      border-color: var(--accent);
+    }
+
+    button:focus-visible,
+    select:focus-visible,
+    input:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    button:disabled,
+    select:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .primary {
+      background: var(--accent);
+      color: #04241c;
+      border-color: var(--accent);
+    }
+
+    .danger {
+      color: var(--red);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+    }
+
+    .badge {
+      padding: 7px 12px;
+
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .badge.active {
+      color: var(--accent);
+      border-color: #246e5d;
+      background: #10372f;
+    }
+
+    .hero {
+      min-height: 390px;
+
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+
+      text-align: center;
+
+      background:
+        radial-gradient(
+          ellipse at center,
+          #123236 0%,
+          var(--surface) 75%
+        );
+    }
+
+    #chord {
+      font-weight: 850;
+      font-size: clamp(64px, 12vw, 132px);
+      line-height: 1.15;
+      color: var(--accent);
+      overflow-wrap: anywhere;
+      max-width: 100%;
+    }
+
+    #chordType {
+      font-size: 21px;
+      margin: 6px 0;
+    }
+
+    #chordNotes {
+      font-size: 24px;
+      color: var(--blue);
+      font-weight: 600;
+      margin: 12px 0;
+    }
+
+    #chordIntervals {
+      font-size: 13px;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    #status {
+      color: var(--yellow);
+      margin-top: 18px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .meter {
+      height: 12px;
+
+      overflow: hidden;
+
+      background: #070d16;
+      border-radius: 99px;
+
+      margin: 17px 0;
+    }
+
+    #level {
+      height: 100%;
+      width: 0%;
+
+      background: linear-gradient(
+        90deg,
+        #20bd91,
+        #48e5b4,
+        #ffd06b
+      );
+
+      border-radius: 99px;
+
+      transition: width 60ms linear;
+    }
+
+    #error {
+      color: var(--red);
+      line-height: 1.5;
+      font-size: 14px;
+    }
+
+    #error:empty {
+      display: none;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.6;
+    }
+
+    .divider {
+      height: 1px;
+      background: var(--border);
+      margin: 19px 0;
+    }
+
+    #chroma {
+      display: grid;
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+      gap: 8px;
+      height: 195px;
+    }
+
+    .chroma-column {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .bar {
+      width: 80%;
+      max-width: 50px;
+      height: 2px;
+
+      background: #324d71;
+      border-radius: 6px 6px 3px 3px;
+
+      transition:
+        height 75ms linear,
+        background 75ms linear;
+    }
+
+    .note-label {
+      margin-top: 9px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .note-value {
+      margin-bottom: 5px;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    #observed {
+      color: var(--blue);
+      line-height: 1.8;
+      font-size: 17px;
+      overflow-wrap: anywhere;
+    }
+
+    #alternatives {
+      display: grid;
+      gap: 8px;
+    }
+
+    .candidate {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+
+      padding: 9px 12px;
+      border-radius: 9px;
+
+      background: var(--surface2);
+    }
+
+    .candidate:first-child {
+      border: 1px solid #286d5d;
+      color: var(--accent);
+    }
+
+    .candidate-score {
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    #history {
+      display: flex;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 8px 0;
+      min-height: 80px;
+    }
+
+    .history-item {
+      min-width: 100px;
+      flex-shrink: 0;
+      text-align: center;
+
+      background: var(--surface2);
+
+      border: 1px solid var(--border);
+      border-radius: 13px;
+
+      padding: 12px 18px;
+    }
+
+    .history-item:last-child {
+      border-color: var(--accent);
+    }
+
+    .history-name {
+      color: var(--accent);
+      font-size: 23px;
+      font-weight: 700;
+    }
+
+    .history-time {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .range-control {
+      display: grid;
+      gap: 9px;
+      margin: 16px 0;
+    }
+
+    .range-control label {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+    }
+
+    .demo-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .demo-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .demo-buttons button {
+      min-width: 58px;
+    }
+
+    #demoInfo {
+      color: var(--blue);
+      margin: 0;
+      font-size: 13px;
+    }
+
+    footer {
+      color: var(--muted);
+      font-size: 12px;
+      text-align: center;
+      margin-top: 25px;
+      line-height: 1.7;
+    }
+
+    @media (max-width: 760px) {
+      main {
+        padding-top: 18px;
+      }
+
+      .grid,
+      .bottom-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 17px;
+      }
+
+      .hero {
+        min-height: 310px;
+      }
+
+      .controls {
+        width: 100%;
+      }
+
+      .controls button {
+        flex-grow: 1;
+      }
+
+      #chroma {
+        gap: 3px;
+        height: 175px;
+      }
+
+      .note-label {
+        font-size: 10px;
+      }
+
+      .note-value {
+        font-size: 9px;
+      }
+
+      .row {
+        font-size: 13px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .panel {
+        padding: 13px;
+      }
+
+      .note-label {
+        font-size: 9px;
+      }
+
+      .note-value {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+  <link rel="stylesheet" href="./file-player.css">
+</head>
+
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true">♫</div>
+
+        <div>
+          <h1>ISAQUITO <span>SMART CHORDS</span></h1>
+
+          <p class="subtitle">
+            Reconnaissance harmonique · DSP local v0.2.0
+          </p>
+        </div>
+      </div>
+
+      <div class="controls">
+        <select id="notation" aria-label="Notation musicale">
+          <option value="en">C D E — International</option>
+          <option value="fr">Do Ré Mi — Français</option>
+        </select>
+
+        <span class="badge" id="modeBadge">Inactif</span>
+      </div>
+    </header>
+
+    <p id="error" role="alert"></p>
+
+    <section id="fileAudioPanel" class="panel section">
+      <div class="toolbar">
+        <h2>Importer et analyser une musique</h2>
+        <span class="badge">Analyse locale</span>
+      </div>
+
+      <div class="file-upload-zone" id="fileDropZone">
+        <div class="upload-icon" aria-hidden="true">♫</div>
+
+        <p>Glisse ton fichier audio dans cette zone.</p>
+
+        <p class="hint">ou sélectionne-le depuis ton appareil</p>
+
+        <button id="chooseAudioFile" class="primary">
+          Choisir un fichier audio
+        </button>
+
+        <input
+          id="audioFileInput"
+          type="file"
+          accept="audio/*,.mp3,.wav,.flac,.m4a,.aac,.ogg,.opus,.webm"
+          hidden
+        >
+
+        <p class="hint">
+          MP3 · WAV · FLAC · M4A · AAC · OGG · OPUS
+          selon les formats pris en charge par ton navigateur.
+        </p>
+
+        <p class="hint">
+          Aucun fichier audio n'est envoyé à un serveur distant.
+        </p>
+      </div>
+
+      <div id="selectedAudioName" class="file-name">
+        Aucun fichier sélectionné
+      </div>
+
+      <progress
+        id="fileAnalysisProgress"
+        class="file-progress"
+        max="100"
+        value="0"
+      ></progress>
+
+      <div class="toolbar">
+        <span class="file-status" id="fileStatus">
+          En attente d'une musique.
+        </span>
+
+        <button id="cancelFileAnalysis" disabled>
+          Fermer le fichier
+        </button>
+      </div>
+
+      <p id="fileError" class="file-error" role="alert"></p>
+
+      <div id="filePlaybackArea" class="file-hidden">
+        <audio
+          id="musicPlayer"
+          class="file-player"
+          controls
+          preload="metadata"
+          playsinline
+        ></audio>
+
+        <div class="toolbar">
+          <span id="fileCurrentTime" class="file-time">
+            00:00 / 00:00
+          </span>
+
+          <span id="fileAnalysisStats" class="hint"></span>
+        </div>
+
+        <div class="file-actions">
+          <button id="fileRewind">− 5 s</button>
+
+          <button id="filePlayPause" class="primary">
+            Lecture
+          </button>
+
+          <button id="fileForward">+ 5 s</button>
+
+          <select
+            id="filePlaybackRate"
+            aria-label="Vitesse de lecture"
+          >
+            <option value="0.5">0.50x</option>
+            <option value="0.65">0.65x</option>
+            <option value="0.75">0.75x</option>
+            <option value="0.85">0.85x</option>
+            <option value="1" selected>1.00x</option>
+            <option value="1.15">1.15x</option>
+            <option value="1.25">1.25x</option>
+            <option value="1.5">1.50x</option>
+            <option value="2">2.00x</option>
+          </select>
+
+          <button id="reanalyzeFile">
+            Réanalyser
+          </button>
+        </div>
+
+        <div class="file-chord-strip">
+          <div class="file-chord-box">
+            <span class="file-chord-caption">
+              Précédent
+            </span>
+
+            <strong
+              id="filePreviousChord"
+              class="file-chord-name"
+            >—</strong>
+          </div>
+
+          <div class="file-chord-box current">
+            <span class="file-chord-caption">
+              Accord actuel
+            </span>
+
+            <strong
+              id="fileCurrentChord"
+              class="file-chord-name"
+              aria-live="polite"
+            >—</strong>
+          </div>
+
+          <div class="file-chord-box">
+            <span class="file-chord-caption">
+              Suivant
+            </span>
+
+            <strong
+              id="fileNextChord"
+              class="file-chord-name"
+            >—</strong>
+          </div>
+        </div>
+
+        <div class="row">
+          <span>Position de l'accord</span>
+          <strong id="fileChordPosition">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Durée du segment</span>
+          <strong id="fileChordDuration">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Similarité moyenne</span>
+          <strong id="fileChordScore">—</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Chronologie harmonique interactive</h2>
+
+        <div id="fileTimeline" class="file-timeline"></div>
+
+        <p class="hint">
+          Clique sur un accord pour rejoindre son début.
+          N indique un silence ou une zone non reconnue.
+          Le symbole ? indique une ambiguïté harmonique.
+          La largeur des blocs est indicative.
+        </p>
+
+        <div class="divider"></div>
+
+        <h2>Répétition d'un passage</h2>
+
+        <div class="file-actions">
+          <button id="setLoopA">Définir A</button>
+          <button id="setLoopB">Définir B</button>
+          <button id="toggleLoop">Boucle A-B</button>
+          <button id="clearLoop">Effacer boucle</button>
+        </div>
+
+        <p class="hint" id="loopStatus">
+          A : — · B : — · Boucle désactivée
+        </p>
+
+        <div class="divider"></div>
+
+        <h2>Exporter les accords détectés</h2>
+
+        <div class="file-actions">
+          <button id="exportChordCSV">
+            Exporter CSV
+          </button>
+
+          <button id="exportChordJSON">
+            Exporter JSON
+          </button>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="panel section">
+      <div class="toolbar">
+        <div class="controls">
+          <button class="primary" id="start">
+            Activer le microphone
+          </button>
+
+          <button class="danger" id="stop" disabled>
+            Arrêter
+          </button>
+        </div>
+
+        <span class="hint" id="source">
+          Aucune source audio
+        </span>
+      </div>
+
+      <div
+        class="meter"
+        role="meter"
+        aria-label="Niveau audio"
+        aria-valuemin="0"
+        aria-valuemax="100"
+        aria-valuenow="0"
+        id="meter"
+      >
+        <div id="level"></div>
+      </div>
+
+      <div class="row">
+        <span>Niveau RMS</span>
+        <strong id="db">—</strong>
+      </div>
+
+      <div class="row">
+        <span>Fréquence d'échantillonnage</span>
+        <strong id="sampleRate">—</strong>
+      </div>
+    </section>
+
+    <div class="grid section">
+      <section class="panel hero">
+        <h2>Accord stabilisé proposé</h2>
+
+        <div id="chord" aria-live="polite">—</div>
+
+        <div id="chordType">
+          En attente d'un signal
+        </div>
+
+        <div id="chordNotes">—</div>
+
+        <div id="chordIntervals">
+          Intervalles : —
+        </div>
+
+        <div id="status">
+          Active le microphone ou utilise une démonstration.
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Analyse harmonique instantanée</h2>
+
+        <div class="row">
+          <span>Meilleure similarité</span>
+          <strong id="score">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Écart avec le second profil</span>
+          <strong id="margin">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Calcul DSP</span>
+          <strong id="compute">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Durée de fenêtre</span>
+          <strong id="window">—</strong>
+        </div>
+
+        <div class="row">
+          <span>Analyses par seconde</span>
+          <strong id="analysisRate">—</strong>
+        </div>
+
+        <div class="divider"></div>
+
+        <h2>Notes spectrales candidates</h2>
+
+        <div id="observed">—</div>
+
+        <div class="divider"></div>
+
+        <h2>Interprétations possibles</h2>
+
+        <div id="alternatives">—</div>
+
+        <p class="hint">
+          Le score mesure la similarité acoustique avec
+          un profil d'accord. Ce n'est pas une probabilité
+          statistique de reconnaissance.
+        </p>
+      </section>
+    </div>
+
+    <section class="panel section">
+      <h2>Chromagramme · 12 classes de hauteur</h2>
+
+      <div id="chroma"></div>
+
+      <p class="hint">
+        Énergie relative normalisée. Une barre élevée
+        ne garantit pas qu'une note indépendante a été jouée.
+      </p>
+    </section>
+
+    <section class="panel section">
+      <div class="toolbar">
+        <h2>Historique harmonique</h2>
+
+        <button id="clearHistory">
+          Effacer l'historique
+        </button>
+      </div>
+
+      <div id="history"></div>
+    </section>
+
+    <div class="bottom-grid section">
+      <section class="panel demo-panel">
+        <h2>Démonstration du moteur DSP</h2>
+
+        <p class="hint">
+          Chaque bouton génère de véritables échantillons
+          numériques qui sont ensuite analysés par le moteur FFT.
+          Aucun son n'est envoyé aux haut-parleurs.
+        </p>
+
+        <div class="demo-buttons" id="demoButtons"></div>
+
+        <div class="controls">
+          <button id="progression">
+            Progression C → G → Am → F
+          </button>
+        </div>
+
+        <p id="demoInfo">
+          Aucune démonstration active.
+        </p>
+      </section>
+
+      <section class="panel">
+        <h2>Paramètres DSP</h2>
+
+        <div class="range-control">
+          <label for="silenceThreshold">
+            Seuil de silence
+            <strong id="silenceValue">-55 dBFS</strong>
+          </label>
+
+          <input
+            id="silenceThreshold"
+            type="range"
+            min="-85"
+            max="-25"
+            value="-55"
+            step="1"
+          >
+        </div>
+
+        <div class="range-control">
+          <label for="stability">
+            Stabilisation
+            <strong id="stabilityValue">3 analyses</strong>
+          </label>
+
+          <input
+            id="stability"
+            type="range"
+            min="1"
+            max="8"
+            value="3"
+            step="1"
+          >
+        </div>
+
+        <div class="range-control">
+          <label for="tuning">
+            Accordage La4
+            <strong id="tuningValue">440 Hz</strong>
+          </label>
+
+          <input
+            id="tuning"
+            type="range"
+            min="430"
+            max="450"
+            value="440"
+            step="1"
+          >
+        </div>
+
+        <div class="row">
+          <span>Taille FFT</span>
+          <strong>8192</strong>
+        </div>
+
+        <div class="row">
+          <span>Profils disponibles</span>
+          <strong id="profileCount">—</strong>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      ISAQUITO SMART CHORDS · Prototype expérimental v0.2.0
+      <br>
+      Traitement local · Sans service cloud · Sans GPU dédié
+      <br>
+      Les résultats harmoniques restent des estimations.
+    </footer>
+  </main>
+
+  <script type="module">
+    import {
+      TEMPLATES,
+      ChordEngine,
+      ChordStabilizer,
+      noteName,
+      chordName,
+      chordNotes,
+      synthesize
+    } from "./dsp.mjs";
+
+    const $ = id => document.getElementById(id);
+
+    const FFT_SIZE = 8192;
+    const HOP_SIZE = 2048;
+    const DEMO_SAMPLE_RATE = 48000;
+
+    const DEMOS = [
+      { id: "C", notes: [60, 64, 67] },
+      { id: "D", notes: [62, 66, 69] },
+      { id: "E", notes: [64, 68, 71] },
+      { id: "F", notes: [53, 57, 60] },
+      { id: "G", notes: [55, 59, 62] },
+      { id: "Am", notes: [57, 60, 64] },
+      { id: "Em", notes: [52, 55, 59] },
+      { id: "Dm", notes: [50, 53, 57] },
+      { id: "G7", notes: [55, 59, 62, 65] },
+      { id: "Cmaj7", notes: [60, 64, 67, 71] },
+      { id: "Am7", notes: [57, 60, 64, 67] },
+      { id: "Cadd9", notes: [60, 64, 67, 74] },
+      { id: "Cdim", notes: [60, 63, 66] },
+      { id: "Caug", notes: [60, 64, 68] },
+      { id: "Csus4", notes: [60, 65, 67] },
+      { id: "A4 seule", notes: [69] },
+      { id: "Silence", notes: [] }
+    ];
+
+    const PROGRESSION = ["C", "G", "Am", "F"];
+
+    const bars = [];
+    const labels = [];
+    const values = [];
+
+    let audioContext = null;
+    let microphoneStream = null;
+    let sourceNode = null;
+    let analyserNode = null;
+
+    let engine = null;
+    let stabilizer = new ChordStabilizer(3, 4);
+
+    let samples = null;
+
+    let analysisTimer = null;
+    let progressionTimer = null;
+
+    let currentMode = "idle";
+    let currentDemo = null;
+
+    let lastResult = null;
+    let lastStable = null;
+    let lastStableId = null;
+
+    let history = [];
+
+    let sessionStart = 0;
+
+    let analysisCount = 0;
+    let rateStart = 0;
+
+    let busy = false;
+
+    const french = () => $("notation").value === "fr";
+
+    const statusLabels = {
+      silence: "Silence ou signal trop faible.",
+      uncertain: "Signal insuffisant ou accord incertain.",
+      ambiguous: "Plusieurs interprétations harmoniques possibles.",
+      detected: "Profil harmonique proposé.",
+      "single-note": "Note isolée probable.",
+      interval: "Deux classes de notes détectées.",
+      complex: "Signal trop complexe pour une estimation fiable."
+    };
+
+    $("profileCount").textContent = String(TEMPLATES.length);
+
+    function configureEngine(sampleRate) {
+      engine = new ChordEngine({
+        sampleRate,
+        fftSize: FFT_SIZE,
+        silenceDb: Number($("silenceThreshold").value),
+        tuning: Number($("tuning").value)
+      });
+
+      stabilizer = new ChordStabilizer(
+        Number($("stability").value),
+        4
+      );
+
+      samples = new Float32Array(FFT_SIZE);
+
+      $("sampleRate").textContent =
+        sampleRate.toLocaleString("fr-FR") + " Hz";
+
+      $("window").textContent =
+        engine.windowMs.toFixed(1) + " ms";
+
+      sessionStart = performance.now();
+      rateStart = sessionStart;
+      analysisCount = 0;
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+
+      const badge = $("modeBadge");
+
+      badge.classList.toggle("active", mode !== "idle");
+
+      if (mode === "mic") {
+        badge.textContent = "Microphone actif";
+      } else if (mode === "demo") {
+        badge.textContent = "Démonstration DSP";
+      } else {
+        badge.textContent = "Inactif";
+      }
+
+      updateControls();
+    }
+
+    function updateControls() {
+      $("start").disabled = busy || currentMode === "mic";
+      $("stop").disabled = busy || currentMode === "idle";
+      $("progression").disabled = busy;
+
+      for (const button of $("demoButtons").querySelectorAll("button")) {
+        button.disabled = busy;
+      }
+    }
+
+    function createChroma() {
+      for (let i = 0; i < 12; i++) {
+        const column = document.createElement("div");
+        const bar = document.createElement("div");
+        const label = document.createElement("div");
+        const value = document.createElement("div");
+
+        column.className = "chroma-column";
+        bar.className = "bar";
+        label.className = "note-label";
+        value.className = "note-value";
+
+        label.textContent = noteName(i, french());
+        value.textContent = "0";
+
+        column.append(value, bar, label);
+
+        $("chroma").append(column);
+
+        bars.push(bar);
+        labels.push(label);
+        values.push(value);
+      }
+    }
+
+    function createDemoButtons() {
+      for (const demo of DEMOS) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = demo.id;
+
+        button.addEventListener("click", () => {
+          void runExclusive(() => startDemo(demo));
+        });
+
+        $("demoButtons").append(button);
+      }
+    }
+
+    function renderHistory() {
+      const container = $("history");
+
+      container.replaceChildren();
+
+      if (history.length === 0) {
+        const empty = document.createElement("span");
+
+        empty.className = "hint";
+
+        empty.textContent =
+          "Les changements d'accords apparaîtront ici.";
+
+        container.append(empty);
+
+        return;
+      }
+
+      for (const record of history) {
+        const item = document.createElement("div");
+        const name = document.createElement("div");
+        const time = document.createElement("div");
+
+        item.className = "history-item";
+        name.className = "history-name";
+        time.className = "history-time";
+
+        name.textContent =
+          chordName(record.chord, french()) +
+          (record.ambiguous ? " ?" : "");
+
+        time.textContent =
+          record.time.toFixed(1) +
+          " s · " +
+          (record.mode === "mic" ? "Micro" : "DSP");
+
+        item.append(name, time);
+
+        container.append(item);
+      }
+
+      container.scrollLeft = container.scrollWidth;
+    }
+
+    function renderChroma(chroma) {
+      for (let i = 0; i < 12; i++) {
+        const value = Math.max(
+          0,
+          Math.min(1, chroma[i])
+        );
+
+        bars[i].style.height =
+          Math.max(2, value * 125) + "px";
+
+        bars[i].style.background =
+          value >= 0.24 ? "#38e6b8" : "#324d71";
+
+        labels[i].textContent = noteName(i, french());
+
+        values[i].textContent =
+          String(Math.round(value * 100));
+      }
+    }
+
+    function renderAlternatives(alternatives) {
+      const container = $("alternatives");
+
+      container.replaceChildren();
+
+      if (alternatives.length === 0) {
+        container.textContent = "—";
+        return;
+      }
+
+      for (const candidate of alternatives.slice(0, 4)) {
+        const row = document.createElement("div");
+        const name = document.createElement("span");
+        const score = document.createElement("span");
+
+        row.className = "candidate";
+        score.className = "candidate-score";
+
+        name.textContent = chordName(candidate, french());
+
+        score.textContent = candidate.score.toFixed(3);
+
+        row.append(name, score);
+        container.append(row);
+      }
+    }
+
+    function render(result, stable) {
+      const db = result.db;
+
+      $("db").textContent = db < -100
+        ? "< -100 dBFS"
+        : db.toFixed(1) + " dBFS";
+
+      const level = Math.max(
+        0,
+        Math.min(100, (db + 70) / 70 * 100)
+      );
+
+      $("level").style.width = level + "%";
+
+      $("meter").setAttribute(
+        "aria-valuenow",
+        String(Math.round(level))
+      );
+
+      $("chord").textContent = chordName(stable, french());
+
+      $("chordType").textContent = stable
+        ? stable.type
+        : "Aucun accord stabilisé";
+
+      $("chordNotes").textContent = stable
+        ? chordNotes(stable, french()).join(" · ")
+        : "—";
+
+      $("chordIntervals").textContent = stable
+        ? "Demi-tons : " + stable.intervals.join(" · ")
+        : "Intervalles : —";
+
+      $("score").textContent = result.alternatives.length
+        ? result.score.toFixed(3)
+        : "—";
+
+      $("margin").textContent = result.alternatives.length
+        ? result.margin.toFixed(3)
+        : "—";
+
+      $("observed").textContent =
+        result.active
+          .map(pc => noteName(pc, french()))
+          .join(" · ") || "—";
+
+      let message =
+        statusLabels[result.state] ??
+        "Analyse en cours.";
+
+      if (stable && result.chord?.id !== stable.id) {
+        message += " Dernier accord maintenu temporairement.";
+      } else if (!stable && result.chord) {
+        message += " Stabilisation en cours.";
+      }
+
+      $("status").textContent = message;
+
+      renderChroma(result.chroma);
+      renderAlternatives(result.alternatives);
+    }
+
+    function processFrame(frame) {
+      if (!engine) {
+        return;
+      }
+
+      const before = performance.now();
+
+      const result = engine.analyze(frame);
+      const stable = stabilizer.update(result);
+
+      const elapsed = performance.now() - before;
+
+      $("compute").textContent =
+        elapsed.toFixed(2) + " ms";
+
+      analysisCount++;
+
+      const now = performance.now();
+      const rateElapsed = now - rateStart;
+
+      if (rateElapsed >= 1000) {
+        const rate = 1000 * analysisCount / rateElapsed;
+
+        $("analysisRate").textContent =
+          rate.toFixed(1) + " Hz";
+
+        analysisCount = 0;
+        rateStart = now;
+      }
+
+      if (stable && stable.id !== lastStableId) {
+        history.push({
+          chord: stable,
+          time: (now - sessionStart) / 1000,
+          ambiguous: result.state === "ambiguous",
+          mode: currentMode
+        });
+
+        if (history.length > 100) {
+          history.shift();
+        }
+
+        renderHistory();
+      }
+
+      lastStableId = stable?.id ?? null;
+      lastResult = result;
+      lastStable = stable;
+
+      render(result, stable);
+    }
+
+    function handleAnalysisFailure(error) {
+      const message =
+        error instanceof Error ? error.message : String(error);
+
+      $("error").textContent =
+        "Erreur d'analyse : " + message;
+
+      void runExclusive(stopAudio);
+    }
+
+    function analyzeMicrophone() {
+      if (
+        currentMode !== "mic" ||
+        !analyserNode ||
+        !audioContext ||
+        audioContext.state !== "running" ||
+        !samples
+      ) {
+        return;
+      }
+
+      try {
+        analyserNode.getFloatTimeDomainData(samples);
+
+        processFrame(samples);
+      } catch (error) {
+        handleAnalysisFailure(error);
+      }
+    }
+
+    function analyzeDemo() {
+      if (
+        currentMode !== "demo" ||
+        !samples ||
+        !engine
+      ) {
+        return;
+      }
+
+      try {
+        processFrame(samples);
+      } catch (error) {
+        handleAnalysisFailure(error);
+      }
+    }
+
+    function setDemoSignal(demo) {
+      currentDemo = demo;
+
+      samples = synthesize(demo.notes, {
+        sampleRate: DEMO_SAMPLE_RATE,
+        length: FFT_SIZE,
+        tuning: 440,
+        partials: [1, 0.35, 0.18, 0.09],
+        seed: 123456789
+      });
+
+      $("source").textContent =
+        "Signal numérique synthétique";
+
+      $("demoInfo").textContent =
+        "Signal de référence : " + demo.id +
+        " · Analyse réelle par le moteur DSP.";
+    }
+
+    function resetDisplay() {
+      $("level").style.width = "0%";
+
+      $("meter").setAttribute("aria-valuenow", "0");
+
+      $("chord").textContent = "—";
+      $("chordType").textContent = "Analyse inactive";
+      $("chordNotes").textContent = "—";
+      $("chordIntervals").textContent = "Intervalles : —";
+
+      $("status").textContent = "Analyse arrêtée.";
+
+      $("source").textContent = "Aucune source audio";
+
+      $("demoInfo").textContent =
+        "Aucune démonstration active.";
+
+      for (const id of [
+        "db",
+        "sampleRate",
+        "window",
+        "score",
+        "margin",
+        "compute",
+        "analysisRate",
+        "observed",
+        "alternatives"
+      ]) {
+        $(id).textContent = "—";
+      }
+
+      renderChroma(new Float64Array(12));
+    }
+
+    async function stopAudio() {
+      if (
+        fileController &&
+        !stoppingForFile
+      ) {
+        fileController.clear();
+      }
+
+      clearInterval(analysisTimer);
+      clearInterval(progressionTimer);
+
+      analysisTimer = null;
+      progressionTimer = null;
+
+      const previousContext = audioContext;
+      const previousStream = microphoneStream;
+      const previousSource = sourceNode;
+      const previousAnalyser = analyserNode;
+
+      audioContext = null;
+      microphoneStream = null;
+      sourceNode = null;
+      analyserNode = null;
+
+      engine = null;
+      samples = null;
+
+      currentDemo = null;
+
+      lastResult = null;
+      lastStable = null;
+      lastStableId = null;
+
+      stabilizer.reset();
+
+      setMode("idle");
+
+      if (previousSource) {
+        previousSource.disconnect();
+      }
+
+      if (previousAnalyser) {
+        previousAnalyser.disconnect();
+      }
+
+      if (previousStream) {
+        for (const track of previousStream.getTracks()) {
+          track.stop();
+        }
+      }
+
+      if (
+        previousContext &&
+        previousContext.state !== "closed"
+      ) {
+        try {
+          await previousContext.close();
+        } catch (error) {
+          console.warn(
+            "Fermeture du contexte audio :",
+            error
+          );
+        }
+      }
+
+      resetDisplay();
+    }
+
+    async function startMicrophone() {
+      await stopAudio();
+
+      $("error").textContent = "";
+
+      if (!window.isSecureContext) {
+        throw new Error(
+          "Le microphone nécessite HTTPS ou localhost."
+        );
+      }
+
+      if (!navigator.mediaDevices?.getUserMedia) {
+        throw new Error(
+          "La capture audio n'est pas disponible dans ce navigateur."
+        );
+      }
+
+      const AudioContextClass =
+        window.AudioContext || window.webkitAudioContext;
+
+      if (!AudioContextClass) {
+        throw new Error(
+          "Web Audio API n'est pas disponible."
+        );
+      }
+
+      audioContext = new AudioContextClass({
+        latencyHint: "interactive"
+      });
+
+      await audioContext.resume();
+
+      microphoneStream =
+        await navigator.mediaDevices.getUserMedia({
+          audio: {
+            channelCount: 1,
+            echoCancellation: false,
+            noiseSuppression: false,
+            autoGainControl: false
+          },
+          video: false
+        });
+
+      sourceNode =
+        audioContext.createMediaStreamSource(
+          microphoneStream
+        );
+
+      analyserNode = audioContext.createAnalyser();
+
+      analyserNode.fftSize = FFT_SIZE;
+      analyserNode.smoothingTimeConstant = 0;
+
+      sourceNode.connect(analyserNode);
+
+      configureEngine(audioContext.sampleRate);
+
+      const track = microphoneStream.getAudioTracks()[0];
+
+      if (track) {
+        $("source").textContent =
+          track.label || "Microphone du système";
+
+        track.addEventListener("ended", () => {
+          if (
+            currentMode === "mic" &&
+            microphoneStream &&
+            microphoneStream.getTracks().includes(track)
+          ) {
+            $("error").textContent =
+              "Le périphérique audio a été déconnecté.";
+
+            void runExclusive(stopAudio);
+          }
+        });
+      }
+
+      setMode("mic");
+
+      $("status").textContent = "Écoute en cours.";
+
+      const intervalMs =
+        1000 * HOP_SIZE / audioContext.sampleRate;
+
+      analysisTimer = setInterval(
+        analyzeMicrophone,
+        intervalMs
+      );
+    }
+
+    async function startDemo(demo) {
+      await stopAudio();
+
+      $("error").textContent = "";
+
+      configureEngine(DEMO_SAMPLE_RATE);
+
+      setMode("demo");
+
+      setDemoSignal(demo);
+
+      const intervalMs =
+        1000 * HOP_SIZE / DEMO_SAMPLE_RATE;
+
+      analyzeDemo();
+
+      analysisTimer = setInterval(
+        analyzeDemo,
+        intervalMs
+      );
+    }
+
+    async function startProgression() {
+      const first = DEMOS.find(
+        demo => demo.id === PROGRESSION[0]
+      );
+
+      await startDemo(first);
+
+      let position = 0;
+
+      progressionTimer = setInterval(() => {
+        if (currentMode !== "demo") {
+          return;
+        }
+
+        position = (position + 1) % PROGRESSION.length;
+
+        const demo = DEMOS.find(
+          item => item.id === PROGRESSION[position]
+        );
+
+        if (demo) {
+          setDemoSignal(demo);
+        }
+      }, 2200);
+    }
+
+    async function runExclusive(action) {
+      if (busy) {
+        return;
+      }
+
+      busy = true;
+
+      updateControls();
+
+      try {
+        await action();
+      } catch (error) {
+        await stopAudio();
+
+        const name = error?.name ?? "";
+        const message =
+          error instanceof Error
+            ? error.message
+            : String(error);
+
+        if (name === "NotAllowedError") {
+          $("error").textContent =
+            "Accès au microphone refusé. Vérifie les autorisations du navigateur.";
+        } else if (name === "NotFoundError") {
+          $("error").textContent =
+            "Aucun microphone compatible n'a été trouvé.";
+        } else if (name === "NotReadableError") {
+          $("error").textContent =
+            "Le microphone est indisponible ou utilisé par une autre application.";
+        } else {
+          $("error").textContent =
+            "Erreur : " + message;
+        }
+      } finally {
+        busy = false;
+        updateControls();
+      }
+    }
+
+    $("start").addEventListener("click", () => {
+      void runExclusive(startMicrophone);
+    });
+
+    $("stop").addEventListener("click", () => {
+      void runExclusive(stopAudio);
+    });
+
+    $("progression").addEventListener("click", () => {
+      void runExclusive(startProgression);
+    });
+
+    $("clearHistory").addEventListener("click", () => {
+      history = [];
+      lastStableId = null;
+
+      renderHistory();
+    });
+
+    $("notation").addEventListener("change", () => {
+      for (let i = 0; i < labels.length; i++) {
+        labels[i].textContent = noteName(
+          i,
+          french()
+        );
+      }
+
+      if (lastResult) {
+        render(lastResult, lastStable);
+      }
+
+      renderHistory();
+    });
+
+    $("silenceThreshold").addEventListener("input", () => {
+      const value = Number($("silenceThreshold").value);
+
+      $("silenceValue").textContent =
+        value + " dBFS";
+
+      if (engine) {
+        engine.silenceDb = value;
+      }
+    });
+
+    $("stability").addEventListener("input", () => {
+      const value = Number($("stability").value);
+
+      $("stabilityValue").textContent =
+        value + (value === 1 ? " analyse" : " analyses");
+
+      stabilizer = new ChordStabilizer(value, 4);
+
+      lastStable = null;
+      lastStableId = null;
+    });
+
+    $("tuning").addEventListener("input", () => {
+      const value = Number($("tuning").value);
+
+      $("tuningValue").textContent =
+        value + " Hz";
+
+      if (engine) {
+        engine.tuning = value;
+
+        stabilizer.reset();
+
+        lastStable = null;
+        lastStableId = null;
+      }
+    });
+
+    window.addEventListener("pagehide", () => {
+      if (fileController) {
+        fileController.clear();
+      }
+
+      clearInterval(analysisTimer);
+      clearInterval(progressionTimer);
+
+      if (microphoneStream) {
+        for (const track of microphoneStream.getTracks()) {
+          track.stop();
+        }
+      }
+
+      if (audioContext && audioContext.state !== "closed") {
+        void audioContext.close().catch(() => {});
+      }
+    });
+
+
+    let fileController = null;
+
+    let stoppingForFile = false;
+
+    const fileModule = await import("./file-player.mjs");
+
+    fileController = fileModule.installFilePlayer({
+      canStart() {
+        return !busy && !stoppingForFile;
+      },
+
+      async stopOtherSources() {
+        stoppingForFile = true;
+        busy = true;
+
+        updateControls();
+
+        try {
+          await stopAudio();
+        } finally {
+          stoppingForFile = false;
+          busy = false;
+
+          updateControls();
+        }
+      },
+
+      setFileMode() {
+        setMode("file");
+
+        $("modeBadge").textContent = "Fichier audio";
+
+        $("source").textContent =
+          "Analyse d'un fichier local";
+
+        $("status").textContent =
+          "Analyse harmonique du fichier en cours.";
+      },
+
+      leaveFileMode() {
+        if (currentMode === "file") {
+          setMode("idle");
+
+          lastResult = null;
+          lastStable = null;
+          lastStableId = null;
+
+          resetDisplay();
+        }
+      },
+
+      setSampleRate(rate) {
+        $("sampleRate").textContent =
+          rate.toLocaleString("fr-FR") + " Hz";
+
+        $("window").textContent =
+          (1000 * 8192 / rate).toFixed(1) + " ms";
+
+        $("source").textContent =
+          "Fichier audio local";
+      },
+
+      showObservation(segment) {
+        if (currentMode !== "file") {
+          return;
+        }
+
+        const observation = {
+          ...segment.observation,
+          chord: segment.chord
+        };
+
+        lastResult = observation;
+        lastStable = segment.chord;
+
+        render(observation, segment.chord);
+
+        $("compute").textContent = "Préanalysé";
+        $("analysisRate").textContent = "Hors ligne";
+
+        $("db").textContent =
+          "Trame de référence : " +
+          observation.db.toFixed(1) +
+          " dBFS";
+
+        if (!segment.chord) {
+          $("status").textContent =
+            "Silence ou passage non reconnu.";
+        } else if (segment.ambiguous) {
+          $("status").textContent =
+            "Accord estimé · Interprétation ambiguë.";
+        } else {
+          $("status").textContent =
+            "Accord estimé depuis le fichier audio.";
+        }
+      },
+
+      clearObservation() {
+        if (currentMode !== "file") {
+          return;
+        }
+
+        lastResult = null;
+        lastStable = null;
+
+        $("chord").textContent = "—";
+        $("chordType").textContent = "Fin du segment";
+        $("chordNotes").textContent = "—";
+        $("chordIntervals").textContent = "Intervalles : —";
+
+        $("score").textContent = "—";
+        $("margin").textContent = "—";
+        $("observed").textContent = "—";
+        $("alternatives").textContent = "—";
+        $("db").textContent = "—";
+
+        $("level").style.width = "0%";
+
+        renderChroma(new Float64Array(12));
+      }
+    });
+
+
+    createChroma();
+    createDemoButtons();
+    renderHistory();
+    updateControls();
+  </script>
+</body>
+</html>

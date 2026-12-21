@@ -1,0 +1,260 @@
+{
+  "letItBe": {
+    "duration": 12.856,
+    "key": "C maj",
+    "rhythm": {
+      "bpm": 72.96,
+      "offset": 0.0642,
+      "confidence": 0.696
+    },
+    "profiles": {
+      "astra": {
+        "segments": 8,
+        "coverage": 1,
+        "chord": 0.945,
+        "root": 0.945,
+        "changes": {
+          "matched": 7,
+          "reference": 7,
+          "predicted": 7,
+          "F1": 1,
+          "maeMs": 100.744
+        }
+      },
+      "original": {
+        "segments": 16,
+        "coverage": 0.851,
+        "chord": 0.638,
+        "root": 0.704,
+        "changes": {
+          "matched": 7,
+          "reference": 7,
+          "predicted": 15,
+          "F1": 0.636,
+          "maeMs": 39.351
+        }
+      },
+      "studio": {
+        "segments": 15,
+        "coverage": 0.987,
+        "chord": 0.724,
+        "root": 0.836,
+        "changes": {
+          "matched": 7,
+          "reference": 7,
+          "predicted": 14,
+          "F1": 0.667,
+          "maeMs": 88.554
+        }
+      },
+      "beat": {
+        "segments": 8,
+        "coverage": 0.872,
+        "chord": 0.704,
+        "root": 0.704,
+        "changes": {
+          "matched": 6,
+          "reference": 7,
+          "predicted": 7,
+          "F1": 0.857,
+          "maeMs": 128.168
+        }
+      }
+    }
+  },
+  "madmom": {
+    "duration": 2.8,
+    "key": "G# maj",
+    "rhythm": {
+      "bpm": 87.04,
+      "offset": 0.0754,
+      "confidence": 0.55,
+      "alternative": 174.08
+    },
+    "profiles": {
+      "astra": {
+        "segments": 1,
+        "coverage": 1
+      },
+      "original": {
+        "segments": 1,
+        "coverage": 0
+      },
+      "studio": {
+        "segments": 2,
+        "coverage": 1
+      },
+      "beat": {
+        "segments": 1,
+        "coverage": 1
+      }
+    },
+    "timing": {
+      "v4": {
+        "bpm": 87.04,
+        "errorBpm": 0.46,
+        "beats": {
+          "matched": 4,
+          "reference": 4,
+          "predicted": 4,
+          "F1": 1,
+          "maeMs": 20.443
+        },
+        "downbeats": {
+          "matched": 1,
+          "reference": 1,
+          "predicted": 1,
+          "F1": 1,
+          "maeMs": 15.9
+        }
+      },
+      "legacy": {
+        "bpm": 174.17,
+        "errorBpm": 86.67,
+        "beats": {
+          "matched": 4,
+          "reference": 4,
+          "predicted": 8,
+          "F1": 0.667,
+          "maeMs": 20.977
+        },
+        "downbeats": {
+          "matched": 1,
+          "reference": 1,
+          "predicted": 2,
+          "F1": 0.667,
+          "maeMs": 15.9
+        }
+      }
+    }
+  },
+  "refais": {
+    "duration": 184.974,
+    "key": "B maj",
+    "rhythm": {
+      "bpm": 83.97,
+      "offset": 0.2735,
+      "confidence": 0.658,
+      "alternative": 167.93
+    },
+    "profiles": {
+      "astra": {
+        "segments": 149,
+        "coverage": 0.991
+      },
+      "original": {
+        "segments": 244,
+        "coverage": 0.459
+      },
+      "studio": {
+        "segments": 413,
+        "coverage": 0.756
+      },
+      "beat": {
+        "segments": 38,
+        "coverage": 0.202
+      }
+    }
+  },
+  "horizons": {
+    "duration": 64,
+    "key": "C maj",
+    "rhythm": {
+      "bpm": 120.03,
+      "offset": 0.0078,
+      "confidence": 0.911
+    },
+    "profiles": {
+      "astra": {
+        "segments": 31,
+        "coverage": 1,
+        "chord": 0.979,
+        "root": 0.979,
+        "changes": {
+          "matched": 30,
+          "reference": 30,
+          "predicted": 30,
+          "F1": 1,
+          "maeMs": 44.089
+        }
+      },
+      "original": {
+        "segments": 42,
+        "coverage": 0.984,
+        "chord": 0.939,
+        "root": 0.939,
+        "changes": {
+          "matched": 30,
+          "reference": 30,
+          "predicted": 41,
+          "F1": 0.845,
+          "maeMs": 101.689
+        }
+      },
+      "studio": {
+        "segments": 31,
+        "coverage": 1,
+        "chord": 0.982,
+        "root": 0.982,
+        "changes": {
+          "matched": 30,
+          "reference": 30,
+          "predicted": 30,
+          "F1": 1,
+          "maeMs": 39.467
+        }
+      },
+      "beat": {
+        "segments": 32,
+        "coverage": 1,
+        "chord": 0.998,
+        "root": 0.998,
+        "changes": {
+          "matched": 30,
+          "reference": 30,
+          "predicted": 31,
+          "F1": 0.984,
+          "maeMs": 3.999
+        }
+      }
+    },
+    "timing": {
+      "v4": {
+        "bpm": 120.03,
+        "errorBpm": 0.03,
+        "beats": {
+          "matched": 128,
+          "reference": 128,
+          "predicted": 129,
+          "F1": 0.996,
+          "maeMs": 4
+        },
+        "downbeats": {
+          "matched": 32,
+          "reference": 32,
+          "predicted": 33,
+          "F1": 0.985,
+          "maeMs": 3.999
+        }
+      },
+      "legacy": {
+        "bpm": 120.03,
+        "errorBpm": 0.03,
+        "beats": {
+          "matched": 128,
+          "reference": 128,
+          "predicted": 129,
+          "F1": 0.996,
+          "maeMs": 4
+        },
+        "downbeats": {
+          "matched": 32,
+          "reference": 32,
+          "predicted": 33,
+          "F1": 0.985,
+          "maeMs": 3.999
+        }
+      }
+    }
+  }
+}

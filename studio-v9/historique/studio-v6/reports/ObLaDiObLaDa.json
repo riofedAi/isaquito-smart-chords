@@ -1,0 +1,97 @@
+{
+  "duration": 188.8391875,
+  "reference": "FMP simplified major/minor; slash bass ignored",
+  "scores": {
+    "v6": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 126,
+        "matches": 53,
+        "F1": 0.507177033492823
+      },
+      "segments": 295,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.8205946181981215,
+      "majmin": 0.8447082545266819,
+      "root": 0.8447082545266819
+    },
+    "v51": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 123,
+        "matches": 53,
+        "F1": 0.5145631067961165
+      },
+      "segments": 124,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.843477909654389,
+      "majmin": 0.843477909654389,
+      "root": 0.843477909654389
+    },
+    "bass": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 141,
+        "matches": 53,
+        "F1": 0.4732142857142857
+      },
+      "segments": 142,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.7976408784326076,
+      "majmin": 0.7976408784326076,
+      "root": 0.7976408784326076
+    },
+    "v5": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 155,
+        "matches": 58,
+        "F1": 0.48739495798319327
+      },
+      "segments": 221,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.7771848241686243,
+      "majmin": 0.7967835563791549,
+      "root": 0.7983786490290848
+    },
+    "v4": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 155,
+        "matches": 56,
+        "F1": 0.47058823529411764
+      },
+      "segments": 156,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.794249878528699,
+      "majmin": 0.794249878528699,
+      "root": 0.794249878528699
+    },
+    "studio": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 540,
+        "matches": 80,
+        "F1": 0.2568218298555377
+      },
+      "segments": 541,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.44284024645749637,
+      "majmin": 0.6176738391936435,
+      "root": 0.6747948289776099
+    },
+    "original": {
+      "boundary200ms": {
+        "reference": 83,
+        "predicted": 207,
+        "matches": 31,
+        "F1": 0.21379310344827587
+      },
+      "segments": 208,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.17202405424103728,
+      "majmin": 0.23620823034943483,
+      "root": 0.27569525154835867
+    }
+  }
+}

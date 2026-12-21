@@ -1,0 +1,41 @@
+ISAQUITO SMART CHORDS – ASTRA 6 CPU, prototype expérimental
+Base : studio-v51, riofedAi/isaquito-smart-chords, f7f307d. Les versions historiques sont conservées.
+
+CONCLUSION
+Pour les triades, préférer ASTRA 5.1. Pour les accords complexes, vérifier à l’oreille les suggestions de la V6 et les comparer à ASTRA 5 enrichi. Aucun score de confiance calibré. L’objectif de 99 % n’est pas atteint. Aucune publication distante confirmée.
+
+ENREGISTREMENTS RÉELS
+Source des WAV et des annotations : AudioLabs Erlangen FMP C5
+https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S3_ChordRec_Beatles.html
+Les annotations sont externes au moteur, mais les quatre morceaux du même groupe ont déjà servi au développement. Aucun test aveugle ni corpus jazz indépendant. WAV et CSV de test non redistribués. Conversion mono PCM 48 kHz, aucune annotation passée au moteur. Les résultats utilisent les intersections de segments pondérées en secondes, pas une moyenne des titres ni les cases de la grille. N inclus. Les notes de basse sont ignorées sur la référence simplifiée. Réduction des extensions à la triade majeure/mineure quand possible, cf. tests/fmp6.mjs, champ majmin.
+
+Titre                        ASTRA 5.1   ASTRA 6
+Let It Be                       83,10 %   81,88 %
+Here Comes the Sun              79,71 %   79,47 %
+Ob-La-Di, Ob-La-Da              84,35 %   84,47 %
+Penny Lane                      69,63 %   69,32 %
+Total pondéré (801,001 s)       79,52 %   79,05 %
+
+Étiquettes strictes sur cette même référence simplifiée sans réduction et sans basse : 79,52 % vs 74,00 %. F1 des changements dans une fenêtre ±200 ms : 67,64 % vs 65,21 % (appariement un à un, basse ignorée, toutes qualités confondues). Il ne s’agit pas d’une validation des temps forts. La grille emploie un tempo global ajustable et un décalage manuel ; le suivi dynamique reste à développer.
+
+LET IT BE – référence détaillée, correspondance du symbole complet, basse comprise
+                                    5.1       5 enrichi     6
+Tout le morceau, 243,28 s        78,41 %      70,46 %    69,38 %
+Basses spécifiées, 16,98 s        0,00 %       0,00 %     2,30 %
+F6 et F6/C, 5,64 s                0,00 %      58,21 %    18,38 %
+Fmaj7, 5,74 s                     0,00 %      14,36 %    14,36 %
+Groupes chevauchants. Les passages avec basse spécifiée exigent à la fois le bon accord et la bonne basse ; ce n’est pas la justesse de la basse seule. Sans /, le test compare les symboles : il ne prouve pas qu’une basse fondamentale a été mesurée. Les basses et le jazz restent des limites importantes.
+
+MÉTHODE
+Le profil V6 réutilise V5.1 pour le contexte et V5 pour les extensions. Deuxième passe sur CPU, FFT 16 384, saut 100 ms, filtrage des pics, estimation grave séparée et vote temporel. Registre supérieur de basse accepté sous condition de séparation. Appariement des ensembles persistants de notes et liste d’alternatives en cas d’équivalence. L’observation locale et la validation sur le segment sont distinctes : les notes d’un arpège peuvent arriver successivement. Une dyade isolée ne suffit pas. N = silence ou information insuffisante ; bass = null si non déterminée. Aucun score individuel n’est une probabilité. Recalage sur une pulsation à 80 ms maximum. La grille résume chaque temps à 46 % ; le lecteur suit les segments complets, y compris les passages brefs.
+
+SIGNAUX CONTRÔLÉS – pas une estimation de la précision sur des chansons
+432 voicings sinusoïdaux, 12 fondamentales, basse isolée, lecture au milieu de chaque accord de 1,5 s : V6 348/432 symboles exacts, basse 432/432. Triades majeures et mineures 72/72, septièmes de dominante 48/48, maj7 48/48, maj9 et m9 120/120, m7 12/48, sixièmes 36/48, m7b5 12/48. Les mêmes hauteurs peuvent correspondre à plusieurs noms. Tests vus pendant le développement.
+Interférences : suite de 24 s avec puis sans mélodie sinusoïdale modulée et impacts synthétiques. Exact sans basse V6 : 99,19 % avec et 99,07 % sans. Basse V6 seule : 61,78 % avec et 99,07 % sans. Ces stimuli très simples ne démontrent pas la résistance aux chanteurs, batteries ou bruits réels.
+627 tests historiques, 20 tests de fichiers, rythme synthétique 119,98 pour 120 BPM. 6 décisions et 3 signaux unitaires V6, 8 vérifications de notation. Micro simulé : perturbation de 120 ms ignorée, transition durable confirmée au 5e envoi (~480 ms). Téléphone réel et latence matérielle non testés. Chromium 1366 × 844 et 390 × 844 : lecture, grille, piano, 3D, bibliothèque, import WAV, export JSON. API locale testée après compilation.
+
+PISTES DU STUDIO
+Il nous appartient tous : Si majeur estimé, 86,95 BPM. Refais ma vie : Si majeur estimé, 167,93 BPM. Caches recalculés sur les deux M4A du dépôt. Aucune référence validée, donc aucun pourcentage. Aucune inférence ChordMini comparable disponible, aucun morceau envoyé à un tiers.
+
+SUITE
+Geler ce profil, constituer un test inédit multi-artistes avec jazz, voix et percussions, double annotation des basses et mesures, mesurer la couverture des abstentions, les erreurs par famille et la latence micro physique. Comparer ChordMini sur les mêmes fichiers et métriques. Ne pas confondre accord plausible, accord exact et confiance calibrée.

@@ -1,0 +1,84 @@
+{
+  "duration": 243.330625,
+  "reference": "FMP simplified major/minor; slash bass ignored",
+  "scores": {
+    "v51": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 156,
+        "matches": 104,
+        "F1": 0.7298245614035088
+      },
+      "segments": 157,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.8309816049061292,
+      "majmin": 0.8309816049061292,
+      "root": 0.8309816049061292
+    },
+    "bass": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 165,
+        "matches": 107,
+        "F1": 0.7278911564625851
+      },
+      "segments": 166,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.8231836783827153,
+      "majmin": 0.8231836783827153,
+      "root": 0.8231836783827153
+    },
+    "v5": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 194,
+        "matches": 108,
+        "F1": 0.6687306501547987
+      },
+      "segments": 234,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.7347855211815737,
+      "majmin": 0.824255322594778,
+      "root": 0.8288295598486812
+    },
+    "v4": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 166,
+        "matches": 107,
+        "F1": 0.7254237288135593
+      },
+      "segments": 167,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.8265150327265092,
+      "majmin": 0.8265150327265092,
+      "root": 0.8265150327265092
+    },
+    "studio": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 555,
+        "matches": 117,
+        "F1": 0.34210526315789475
+      },
+      "segments": 556,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.5185349157669429,
+      "majmin": 0.6259230044890151,
+      "root": 0.6613808804059361
+    },
+    "original": {
+      "boundary200ms": {
+        "reference": 129,
+        "predicted": 380,
+        "matches": 66,
+        "F1": 0.2593320235756385
+      },
+      "segments": 381,
+      "annotatedSeconds": 243.2822359,
+      "exact": 0.3091022560215903,
+      "majmin": 0.3953860774537003,
+      "root": 0.42634129690135253
+    }
+  }
+}

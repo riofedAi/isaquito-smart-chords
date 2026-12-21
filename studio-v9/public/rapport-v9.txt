@@ -1,0 +1,280 @@
+ISAQUITO SMART CHORDS · ASTRA 9 RC — NON VALIDÉE
+
+Correction fonctionnelle, pas une autorisation de mise en production. Base : https://github.com/riofedAi/isaquito-smart-chords à 7a724e36f2224daf16113634a35c5ff6d3de1510, studio-v8. Le ZIP « development (3) » et les captures annoncées n'étaient pas joints. Impossible d'attester l'identité du ZIP. Les deux M4A du dépôt reproduisent exactement les sept profils en cache de chacun des deux morceaux (comparaison JSON après nouveau décodage). Jamais de MP3 dans les mesures. Le lecteur peut utiliser la copie MP3 historique en secours si le navigateur ne sait pas lire AAC.
+
+1. DIAGNOSTIC REPRODUCTIBLE
+Les rapports historiques recommandent déjà la branche 5.1 pour les triades. Dans le rapport V8, 54,84 % de symboles avec basse sur quatre arrangements générés ne valident pas les chansons. Le gain V8 par rapport à V7 sur ces exemples est reproductible (public/tests/compare8.txt). Sur les deux M4A, V9 rétablit les triades mais ne dépasse pas V5.1. Les résultats des deux outils sont des comparateurs, pas des vérités de terrain.
+
+Chemin actif : studio.mjs:extract → dsp.mjs:ChordEngine.analyze, FFT 8192 centrée, pas 2048 à 48 kHz, chroma, basse sous 190 Hz. buildChroma atténue les harmoniques. Les utilitaires harmonic-v3.mjs:analyzeDiagnosticFrames et file-analysis.mjs:analyzeTrack ne sont pas des étapes du décodage 5.1 de analyzeV8. rhythm.mjs:estimateRhythm fournit une grille à tempo constant, pas les frontières des triades.
+V5.1 = v5.mjs:analyzeV5 → v4.mjs:triads(...,'context'), pas decodeV5 (profil v5 enrichi). Deux passes, groupes de 4 trames ≈ 171 ms, 24 triades + N, chemin dynamique pénalisant les changements de 0,34, pondération racine/tierce/quinte 1,12/1/0,88 et bonus basse 0,21, a priori de durée borné à 0,085. Énergie < −55 dB écartée. Les notes n'ont pas besoin d'être simultanées. Une mauvaise triade fréquente peut se renforcer.
+V6 = v6.mjs:analyzeV6, observations FFT 16384 toutes les 100 ms, snap à moins de min(80 ms, 16 % du temps), sous-segmentation au battement. observe retient une classe si chroma > 11 % du pic. decide exige ≥2 notes locales à 33 %, ≥3 dans le contexte à 16 % et au moins 3 du modèle. Reprise possible sur ensemble exact soutenu à 76 %. Cette porte annule une ancre pourtant soutenue par la trajectoire entière. Le vote de basse à 64 % n'est pas une condition nécessaire à la triade.
+Refais ma vie : B de 0 à 1,024 s, observations B 10/11, D# 0/11, F# 3/11. F# jusqu'à 2,901333 s : F# et C# 19/19, A# 2/19, sous 16 %. La tierce manque dans les deux cas. Les 7 N contigus ne sont pas sept silences acoustiques. Contre-épreuve : decide avec fenêtre complète non découpée et candidat identique à l'ancre renvoie N puis N, également sans basse et, séparément, en recalculant buildChroma sans atténuation. Ces facteurs ne suffisent pas à expliquer ni à réparer l'ouverture. Ne pas généraliser ce résultat à toutes les transitions. Le premier découpage à 0,631 s puis 0,988 s montre que la grille déplace certaines frontières. Voir results.json, audit.
+V7 = v7.mjs:refine ne reprend pas N ; si ≥4 notes la basse peut privilégier une autre lecture. stabilize replie certaines sus4 entre deux symboles identiques (< min(360 ms, 0,65 temps)), conservées dans raw7. V8 = v8.mjs:evidence/resolve, pics ≥38 et <1250 Hz, amplitude >20 %, filtrage de partiels, présence ≥60 %, ensemble exact de 3 à 5 notes, basse prioritaire. Cela peut reprendre N ou changer la racine mais pas restaurer une tierce absente. Les désaccords ne permettent pas d'attribuer une faute musicale certaine au filtre. Voir changements ci-dessous.
+V9 = public/astra/v9.mjs:project, un calcul partagé. Niveau A copie la trajectoire V5.1 non quantifiée au tempo. Sur une prise entière avec moins de deux classes observées, abstention (test si isolé, initialement classé B). Ce garde-fou global ne résout pas la monophonie intermittente. Niveau B intersecte les événements V8 avec les frontières A, rétablit raw7 sur ornement, conserve basses et alternatives ; sur N détaillé, expose l'ancre marquée « structure seule », sans inventer une extension. Les divergences restent visibles sans changer A. Les deux vues ne sont pas deux votes indépendants. Les durées expertes peuvent contenir plusieurs fenêtres d'un même symbole. Pas de confiance calibrée. Aucun seuil historique modifié. Ni réglage ni entraînement sur annotations.
+
+2. OUTILS
+Swaram : https://ecoliving-tips.github.io/js/chord-finder.js → POST file original à https://vineethwilson-swaram-chord-service.hf.space/analyze, réponses *.m4a.json sans préfixe dans public/bench. /health : 3.0.4 BTC-large-voca. Sources consultées : https://huggingface.co/spaces/vineethwilson/swaram-chord-service/tree/114601f126f8959fae6cf2735bf68551ef46adc5, app.py, inference_utils.py, postprocess.py. Pipeline constaté : log-CQT, classifieur BTC appris, lissage HMM/Viterbi de persistance indépendant de la tonalité, fusion. Pas de preuve que HPSS, chromagramme à gabarits ou estimation de tonalité dirigent ce décodage. Ne pas confondre descriptions d'autres versions et service actif. Durées rapportées du service 2,225 et 1,064 s, matériel distant inconnu, pas un benchmark CPU comparable. Une CQT offre une résolution fréquentielle musicale avec coût multirésolution, HPSS impose filtrage temps/fréquence supplémentaire, Viterbi dense coûte O(T K²) contre O(T K) pour le meilleur prédécesseur global V5.1. Pas d'ablation isolant leur gain dans ASTRA : aucun ajouté. Le coût du niveau B local vient surtout de la seconde FFT V6. Pas de GPU ni appel externe dans le studio V9.
+ChordMiniApp : endpoints web recognize-chords et recognize-chords-btc-sl en erreur 500/503, réponses conservées (mini- et btc-). Comparaison effective avec le dépôt officiel https://github.com/ptnghia-j/ChordMini, commit aa6e3a8d7b017f082fd2aaff9329d5c26af49c03, ChordNet 2E1D, options publiées overlap, gaussienne, agrégation logit, smooth_predictions. Extraction CQT et predict_sliding_windows officielles sur les mêmes fichiers. Le sous-module pointé par l'application (3d186fc9) ne contenait pas ces poids. Pas d'identité postulée avec le site, ses réglages ou les captures. ChordNet : double encodeur, pas un oracle ; les deux comparateurs peuvent partager des biais. Sorties chordnet-*.json, vocabulaire original, pas 2048/22050 s. Pour comparer les captures elles-mêmes fournir les exports originaux minutés avec modèle, options et empreinte. Référence : Phan & Jin, Enhancing Automatic Chord Recognition via Pseudo-Labeling and Knowledge Distillation, arXiv:2602.19778.
+
+3. MÉTHODE
+Intersections temporelles réelles, pas de moyenne des trames. Bornes Swaram = débuts suivants (arrondis au centième), dernière fin = début + durée. Pas d'extrapolation aux queues audio. ChordNet tronqué à la durée source. Enharmoniques normalisées, pas de recalage appris. Racine sur référence non N. Maj/min = racine ET tierce du modèle quand définie, non applicable à sus et aux étiquettes non modélisées. Symbole = chaîne exacte (slash inclus, N inclus), plus basse observée exigée si explicitement annotée. Les slashs prédits face aux références simplifiées sont pénalisés ; ne pas assimiler à une erreur de basse prouvée. Extensions = symbole sans slash pour familles autres que maj/m/N, y compris sus, dim et hors vocabulaire. Basse uniquement sur annotation explicite, sinon —. Couverture = 100 − N. Transitions de symbole, hors première, appariement chronologique un-à-un à ±200 ms, sans exiger l'identité des accords ; F1 événementiel, retard moyen signé en ms sur paires. Manqué = segment de référence sonore sans la bonne racine à aucun instant ; faux + / − = transitions non appariées. N raté = secondes d'abstention sur référence sonore ; substitution = secondes de mauvaise racine hors N. Voir results.json pour les intervalles, références manquées et durées par famille. Comparaisons externes sans référence humaine sur les M4A. Les lignes « ChordMini » et « Swaram » sont deux lectures des mêmes prises, pas quatre morceaux.
+
+
+Swaram · refais-ma-vie · 184.974 s
+SHA256 source 33a7a5697219a71a9af936d4eb3942ac05a2c85e0b2f4870795ede6086606d07
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 77.172 | 76.519 | 69.707 | 0.000 | — | 70.683 | 99.726 | 0.274 | 8 | 54 | 19 | 42.091 | 0.504 | 41.454
+v6 | 68.583 | 67.735 | 53.239 | 22.174 | — | 60.606 | 89.475 | 10.525 | 16 | 100 | 17 | 36.835 | 19.344 | 38.401
+v7 | 68.583 | 67.735 | 52.850 | 22.174 | — | 60.667 | 89.475 | 10.525 | 16 | 102 | 16 | 35.853 | 19.344 | 38.401
+v8 | 69.811 | 65.819 | 44.995 | 20.989 | — | 51.124 | 89.475 | 10.525 | 12 | 158 | 16 | 28.001 | 19.344 | 36.144
+v9 | 77.172 | 76.519 | 69.707 | 0.000 | — | 70.683 | 99.726 | 0.274 | 8 | 54 | 19 | 42.091 | 0.504 | 41.454
+expert | 78.394 | 74.402 | 53.578 | 20.989 | — | 52.222 | 99.726 | 0.274 | 5 | 159 | 13 | 26.993 | 0.504 | 39.207
+chordmini | 87.960 | 85.228 | 78.053 | 86.620 | — | 70.536 | 99.899 | 0.101 | 7 | 38 | 28 | 41.357 | 0.186 | 21.943
+Consensus des deux racines non N : profil | durée commune | consensus s | % retrouvé | N contigus | N s | autre racine que les deux sur durée commune s
+v51 | 183.800 | 161.671 | 83.035 | 1 | 0.504 | 30.000
+v6 | 183.800 | 161.671 | 73.850 | 14 | 17.678 | 27.083
+v7 | 183.800 | 161.671 | 73.850 | 14 | 17.678 | 27.083
+v8 | 183.800 | 161.671 | 75.349 | 14 | 17.678 | 24.812
+v9 | 183.800 | 161.671 | 83.035 | 1 | 0.504 | 30.000
+expert | 183.800 | 161.671 | 84.543 | 1 | 0.504 | 27.681
+Changements racine V7 → V8 (N inclus) : 14
+11.605 | 11.947 | C#m/A → A | swaram B | chordmini B
+30.549 | 31.232 | D#m/F# → F#6 | swaram F# | chordmini F#
+33.144 | 33.502 | B → E/B | swaram B | chordmini Bsus4
+53.589 | 54.225 | G#m → C#7sus4/G# | swaram G#m7 | chordmini G#m7
+57.440 | 57.856 | D#m → Bmaj9 | swaram D#m7 | chordmini D#m7
+65.024 | 65.536 | D#m → B | swaram B | chordmini B
+90.795 | 91.383 | D#m → Bmaj7/D# | swaram B | chordmini B
+108.176 | 108.533 | D#m → Bmaj9 | swaram B | chordmini B
+108.533 | 108.890 | D#m → Bmaj9/D# | swaram B | chordmini B
+131.042 | 131.400 | B/G# → C#7sus4/G# | swaram B | chordmini B
+155.695 | 156.053 | C# → F#add9 | swaram F# | chordmini F#
+166.229 | 166.771 | D#m → Bmaj9/D# | swaram B | chordmini B
+174.989 | 175.346 | D#m → B/D# | swaram B | chordmini B
+175.346 | 175.616 | D#m → Badd9/D# | swaram B | chordmini B
+Voir consensus-refais-ma-vie.json : missed = racine commune perdue, unexpected = racine sonore ASTRA absente des deux, disagreements = désaccords des outils. Les CSV donnent toutes les bornes et les basses.
+
+Swaram · il-nous-appartient-tous · 88.933 s
+SHA256 source 9c89b21a79472c2f3478e5d352841a472e9d3e307c79788dd02d10ae6beb4136
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 83.324 | 83.324 | 78.224 | 0.000 | — | 69.159 | 99.404 | 0.596 | 1 | 28 | 5 | 31.009 | 0.527 | 14.218
+v6 | 71.241 | 68.998 | 61.266 | 0.000 | — | 64.286 | 81.182 | 18.818 | 2 | 34 | 6 | 37.036 | 16.639 | 8.790
+v7 | 71.241 | 68.998 | 61.266 | 0.000 | — | 64.286 | 81.182 | 18.818 | 2 | 34 | 6 | 37.036 | 16.639 | 8.790
+v8 | 72.547 | 63.250 | 54.972 | 0.000 | — | 57.143 | 83.515 | 16.485 | 2 | 48 | 6 | 37.036 | 14.576 | 9.698
+v9 | 83.324 | 83.324 | 78.224 | 0.000 | — | 69.159 | 99.404 | 0.596 | 1 | 28 | 5 | 31.009 | 0.527 | 14.218
+expert | 83.024 | 73.726 | 65.449 | 0.000 | — | 55.385 | 99.404 | 0.596 | 1 | 52 | 6 | 35.465 | 0.527 | 14.484
+chordmini | 92.308 | 92.308 | 86.635 | 87.367 | — | 87.640 | 100.000 | 0.000 | 0 | 8 | 3 | 80.772 | 0.000 | 6.801
+Consensus des deux racines non N : profil | durée commune | consensus s | % retrouvé | N contigus | N s | autre racine que les deux sur durée commune s
+v51 | 88.420 | 81.619 | 87.626 | 1 | 0.527 | 11.421
+v6 | 88.420 | 81.619 | 75.242 | 16 | 15.463 | 6.554
+v7 | 88.420 | 81.619 | 75.242 | 16 | 15.463 | 6.554
+v8 | 88.420 | 81.619 | 76.771 | 15 | 13.478 | 7.384
+v9 | 88.420 | 81.619 | 87.626 | 1 | 0.527 | 11.421
+expert | 88.420 | 81.619 | 87.839 | 1 | 0.527 | 11.390
+Changements racine V7 → V8 (N inclus) : 11
+23.040 | 23.552 | F#/B → Bsus2 | swaram B | chordmini B
+32.256 | 32.616 | N → Bsus2 | swaram B | chordmini B
+32.616 | 32.939 | N → F#7sus4/B | swaram B | chordmini B
+44.347 | 44.715 | D#/B → Baug | swaram B | chordmini B
+51.541 | 51.937 | F#/B → Bsus2 | swaram B | chordmini B
+51.937 | 52.224 | F#/B → Bsus2 | swaram B | chordmini B
+52.627 | 53.317 | N → Bsus2 | swaram B | chordmini B
+58.148 | 58.838 | F# → C#7sus4/F# | swaram F# | chordmini F#
+65.048 | 65.738 | F# → D#m/F# | swaram F# | chordmini F#
+71.259 | 71.949 | N → Bsus2 | swaram B | chordmini B
+81.609 | 82.299 | F#6 → D#m/F# | swaram F# | chordmini F#
+Voir consensus-il-nous-appartient-tous.json : missed = racine commune perdue, unexpected = racine sonore ASTRA absente des deux, disagreements = désaccords des outils. Les CSV donnent toutes les bornes et les basses.
+
+Synthèse · jazz · 17.455 s
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 74.422 | 74.422 | 0.000 | 0.000 | 0.000 | 100.000 | 100.000 | 0.000 | 1 | 0 | 0 | 49.870 | 0.000 | 4.464
+v6 | 74.510 | 74.510 | 17.615 | 17.615 | 54.558 | 73.684 | 75.124 | 24.876 | 1 | 5 | 0 | 32.086 | 4.342 | 0.107
+v7 | 74.510 | 74.510 | 17.615 | 17.615 | 54.558 | 73.684 | 75.124 | 24.876 | 1 | 5 | 0 | 32.086 | 4.342 | 0.107
+v8 | 87.010 | 87.010 | 42.673 | 73.733 | 57.682 | 70.000 | 88.201 | 11.799 | 0 | 6 | 0 | 32.086 | 2.060 | 0.208
+v9 | 74.422 | 74.422 | 0.000 | 0.000 | 0.000 | 100.000 | 100.000 | 0.000 | 1 | 0 | 0 | 49.870 | 0.000 | 4.464
+expert | 87.010 | 87.010 | 42.673 | 73.733 | 57.682 | 66.667 | 100.000 | 0.000 | 0 | 7 | 0 | 30.437 | 0.000 | 2.267
+
+Synthèse · voix · 20.426 s
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 74.233 | 74.233 | 0.000 | 0.000 | 0.000 | 100.000 | 100.000 | 0.000 | 2 | 0 | 0 | 27.234 | 0.000 | 5.263
+v6 | 77.796 | 77.796 | 34.234 | 16.467 | 65.353 | 73.684 | 78.132 | 21.868 | 1 | 5 | 0 | -13.253 | 4.467 | 0.069
+v7 | 77.796 | 77.796 | 34.234 | 16.467 | 65.353 | 73.684 | 78.132 | 21.868 | 1 | 5 | 0 | -13.253 | 4.467 | 0.069
+v8 | 99.546 | 99.546 | 59.105 | 82.777 | 65.353 | 63.636 | 100.000 | 0.000 | 0 | 8 | 0 | -13.253 | 0.000 | 0.093
+v9 | 74.233 | 74.233 | 0.000 | 0.000 | 0.000 | 100.000 | 100.000 | 0.000 | 2 | 0 | 0 | 27.234 | 0.000 | 5.263
+expert | 99.546 | 99.546 | 59.105 | 82.777 | 65.353 | 63.636 | 100.000 | 0.000 | 0 | 8 | 0 | -13.253 | 0.000 | 0.093
+
+Synthèse · rubato · 24.614 s
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 64.274 | 64.274 | 0.000 | 0.000 | 0.000 | 92.308 | 100.000 | 0.000 | 3 | 0 | 1 | -2.855 | 0.000 | 8.794
+v6 | 89.133 | 89.133 | 78.991 | 69.087 | 90.144 | 66.667 | 93.544 | 6.456 | 0 | 7 | 0 | -13.961 | 1.589 | 1.086
+v7 | 89.133 | 89.133 | 78.991 | 69.087 | 90.144 | 66.667 | 93.544 | 6.456 | 0 | 7 | 0 | -13.961 | 1.589 | 1.086
+v8 | 95.588 | 95.588 | 85.447 | 82.260 | 90.144 | 73.684 | 96.986 | 3.014 | 0 | 5 | 0 | -13.961 | 0.742 | 0.344
+v9 | 64.274 | 64.274 | 0.000 | 0.000 | 0.000 | 92.308 | 100.000 | 0.000 | 3 | 0 | 1 | -2.855 | 0.000 | 8.794
+expert | 98.603 | 98.603 | 85.447 | 82.260 | 90.144 | 73.684 | 100.000 | 0.000 | 0 | 5 | 0 | -13.961 | 0.000 | 0.344
+
+Synthèse · mix · 16.121 s
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 74.625 | 74.625 | 0.000 | 0.000 | 0.000 | 92.308 | 100.000 | 0.000 | 2 | 0 | 1 | -0.917 | 0.000 | 4.091
+v6 | 80.878 | 80.878 | 7.652 | 32.222 | 24.239 | 44.444 | 94.711 | 5.289 | 1 | 14 | 1 | -16.125 | 0.853 | 2.230
+v7 | 80.878 | 80.878 | 7.652 | 32.222 | 24.239 | 44.444 | 94.711 | 5.289 | 1 | 14 | 1 | -16.125 | 0.853 | 2.230
+v8 | 93.388 | 93.388 | 15.892 | 70.257 | 24.239 | 54.545 | 97.769 | 2.231 | 0 | 9 | 1 | -16.125 | 0.360 | 0.706
+v9 | 74.625 | 74.625 | 0.000 | 0.000 | 0.000 | 92.308 | 100.000 | 0.000 | 2 | 0 | 1 | -0.917 | 0.000 | 4.091
+expert | 93.388 | 93.388 | 15.892 | 70.257 | 24.239 | 54.545 | 100.000 | 0.000 | 0 | 9 | 1 | -16.125 | 0.000 | 1.066
+
+FMP développement · HereComesTheSun · 185.574 s
+SHA256 source 85237022197d109556d7ec3501c257a5de37130b5a1e832c908a0cd3bddcb349
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 79.574 | 79.495 | 79.711 | — | — | 73.600 | 98.798 | 1.202 | 17 | 44 | 22 | -7.478 | 0.000 | 37.426
+v6 | 79.389 | 79.311 | 75.036 | — | — | 70.849 | 97.238 | 2.762 | 17 | 61 | 18 | -12.651 | 3.009 | 34.755
+v7 | 79.389 | 79.311 | 74.401 | — | — | 70.330 | 97.238 | 2.762 | 17 | 63 | 18 | -12.651 | 3.009 | 34.755
+v8 | 77.798 | 77.240 | 70.957 | — | — | 67.123 | 97.238 | 2.762 | 16 | 80 | 16 | -12.710 | 3.009 | 37.671
+v9 | 79.574 | 79.495 | 79.711 | — | — | 73.600 | 98.798 | 1.202 | 17 | 44 | 22 | -7.478 | 0.000 | 37.426
+expert | 77.834 | 77.277 | 70.993 | — | — | 66.894 | 98.860 | 1.140 | 16 | 81 | 16 | -12.908 | 0.000 | 40.614
+
+FMP développement · LetItBe · 243.331 s
+SHA256 source e5c7e4250ef2091ea1e5d5a77ae0b3be95684780c7c896b50f4235f477d51058
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 83.130 | 83.130 | 83.098 | — | — | 72.982 | 99.195 | 0.805 | 10 | 52 | 25 | 49.788 | 0.000 | 40.629
+v6 | 81.896 | 81.896 | 70.703 | — | — | 64.535 | 98.225 | 1.775 | 12 | 104 | 18 | 37.001 | 2.358 | 41.243
+v7 | 81.896 | 81.896 | 69.803 | — | — | 64.723 | 98.225 | 1.775 | 12 | 103 | 18 | 37.001 | 2.358 | 41.243
+v8 | 80.823 | 78.490 | 58.669 | — | — | 51.598 | 98.403 | 1.597 | 12 | 196 | 16 | 32.672 | 1.926 | 44.257
+v9 | 83.130 | 83.130 | 83.098 | — | — | 72.982 | 99.195 | 0.805 | 10 | 52 | 25 | 49.788 | 0.000 | 40.629
+expert | 81.357 | 79.024 | 59.198 | — | — | 51.835 | 99.195 | 0.805 | 11 | 194 | 16 | 32.672 | 0.000 | 44.897
+
+FMP développement · ObLaDiObLaDa · 188.839 s
+SHA256 source d5727cb169047cac611bb693e7f7d5446de02aebc02a7e8693d8d164a747edf9
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 84.293 | 84.293 | 84.348 | — | — | 51.456 | 99.234 | 0.766 | 7 | 70 | 30 | -32.981 | 0.000 | 29.411
+v6 | 84.375 | 84.375 | 80.156 | — | — | 48.624 | 98.609 | 1.391 | 7 | 82 | 30 | -38.203 | 1.101 | 28.155
+v7 | 84.375 | 84.375 | 79.523 | — | — | 47.964 | 98.609 | 1.391 | 7 | 85 | 30 | -38.203 | 1.101 | 28.155
+v8 | 80.026 | 75.367 | 64.113 | — | — | 40.441 | 98.609 | 1.391 | 8 | 134 | 28 | -33.409 | 1.101 | 36.299
+v9 | 84.293 | 84.293 | 84.348 | — | — | 51.456 | 99.234 | 0.766 | 7 | 70 | 30 | -32.981 | 0.000 | 29.411
+expert | 80.047 | 75.388 | 64.092 | — | — | 41.026 | 99.234 | 0.766 | 8 | 134 | 27 | -31.420 | 0.000 | 37.362
+
+FMP développement · PennyLane · 183.380 s
+SHA256 source f96e544d7545c8c37febf9cbb44e42f143c00a61b7f341652e3fbb8818b3cb7c
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 77.066 | 68.912 | 69.626 | — | — | 69.124 | 97.270 | 2.730 | 25 | 64 | 3 | -7.274 | 0.000 | 40.819
+v6 | 73.771 | 68.472 | 62.200 | — | — | 64.935 | 91.253 | 8.747 | 27 | 78 | 3 | -6.966 | 10.816 | 35.868
+v7 | 73.771 | 68.472 | 61.623 | — | — | 64.103 | 91.253 | 8.747 | 27 | 81 | 3 | -6.966 | 10.816 | 35.868
+v8 | 75.650 | 67.653 | 56.064 | — | — | 54.676 | 91.253 | 8.747 | 21 | 124 | 2 | -6.021 | 10.816 | 32.524
+v9 | 77.066 | 68.912 | 69.626 | — | — | 69.124 | 97.270 | 2.730 | 25 | 64 | 3 | -7.274 | 0.000 | 40.819
+expert | 78.885 | 68.070 | 56.327 | — | — | 54.093 | 97.294 | 2.706 | 20 | 127 | 2 | -7.057 | 0.000 | 37.582
+
+SWD indépendant · Schubert_D911-04_HU33 · 178.608 s
+SHA256 source 4194489027aa84a167e84cdb98f8328a9f65c529dbfc070114b4864e9a262fef
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 35.088 | 32.499 | 15.371 | 0.000 | 0.000 | 54.275 | 97.051 | 2.949 | 56 | 79 | 44 | 31.726 | 5.147 | 108.125
+v6 | 35.085 | 32.448 | 14.436 | 4.085 | 23.045 | 46.703 | 95.779 | 4.221 | 56 | 162 | 32 | 20.955 | 7.365 | 105.912
+v7 | 35.085 | 32.448 | 14.068 | 4.085 | 26.549 | 47.872 | 95.779 | 4.221 | 56 | 169 | 27 | 14.138 | 7.365 | 105.912
+v8 | 37.766 | 35.190 | 11.101 | 4.601 | 27.111 | 46.455 | 95.779 | 4.221 | 46 | 197 | 22 | 17.914 | 7.365 | 101.232
+v9 | 35.088 | 32.499 | 15.371 | 0.000 | 0.000 | 54.275 | 97.051 | 2.949 | 56 | 79 | 44 | 31.726 | 5.147 | 108.125
+expert | 37.766 | 35.190 | 11.101 | 4.601 | 27.111 | 46.341 | 97.051 | 2.949 | 46 | 198 | 22 | 17.914 | 5.147 | 103.451
+
+SWD indépendant · Schubert_D911-05_HU33 · 274.413 s
+SHA256 source 8bf3910a59742e39349fbd9d6002cfea9f94f738ce674de0e0a35e29af83433f
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 74.124 | 75.195 | 36.281 | 0.000 | 0.000 | 46.377 | 94.450 | 5.550 | 28 | 102 | 46 | 17.583 | 14.936 | 54.705
+v6 | 72.699 | 74.448 | 29.857 | 6.896 | 33.629 | 35.266 | 89.842 | 10.158 | 29 | 231 | 37 | 3.381 | 27.338 | 46.141
+v7 | 72.699 | 74.448 | 29.460 | 6.896 | 36.752 | 35.577 | 89.842 | 10.158 | 29 | 232 | 36 | 4.626 | 27.338 | 46.141
+v8 | 71.152 | 72.465 | 26.940 | 7.763 | 35.884 | 32.900 | 89.842 | 10.158 | 29 | 276 | 34 | 3.192 | 27.338 | 50.303
+v9 | 74.124 | 75.195 | 36.281 | 0.000 | 0.000 | 46.377 | 94.450 | 5.550 | 28 | 102 | 46 | 17.583 | 14.936 | 54.705
+expert | 72.335 | 72.942 | 26.979 | 7.763 | 35.884 | 32.068 | 94.469 | 5.531 | 28 | 288 | 34 | 4.491 | 14.886 | 59.572
+
+ChordMini · refais-ma-vie · 184.974 s
+SHA256 source 33a7a5697219a71a9af936d4eb3942ac05a2c85e0b2f4870795ede6086606d07
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 79.306 | 79.155 | 62.359 | 0.000 | — | 72.308 | 99.093 | 0.907 | 8 | 48 | 24 | -4.854 | 0.606 | 37.412
+v6 | 71.149 | 71.545 | 48.298 | 12.109 | — | 62.338 | 88.908 | 11.092 | 15 | 94 | 22 | -12.549 | 19.261 | 33.744
+v7 | 71.149 | 71.545 | 47.489 | 12.109 | — | 62.379 | 88.908 | 11.092 | 15 | 96 | 21 | -13.444 | 19.261 | 33.744
+v8 | 72.476 | 69.867 | 40.832 | 13.752 | — | 54.496 | 88.908 | 11.092 | 12 | 149 | 18 | -13.693 | 19.261 | 31.306
+v9 | 79.306 | 79.155 | 62.359 | 0.000 | — | 72.308 | 99.093 | 0.907 | 8 | 48 | 24 | -4.854 | 0.606 | 37.412
+expert | 80.672 | 77.289 | 47.858 | 13.752 | — | 54.987 | 99.093 | 0.907 | 6 | 151 | 16 | -13.015 | 0.606 | 34.902
+swaram | 88.049 | 88.261 | 78.053 | 35.643 | — | 70.536 | 100.000 | 0.000 | 15 | 28 | 38 | -41.357 | 0.000 | 21.943
+
+ChordMini · il-nous-appartient-tous · 88.933 s
+SHA256 source 9c89b21a79472c2f3478e5d352841a472e9d3e307c79788dd02d10ae6beb4136
+Profil | Racine % | Maj/min % | Symbole % | Ext % | Basse % | F1 % | Couv % | N % | Manqués | Faux + | Faux − | Retard ms | N raté s | Substitution s
+v51 | 83.872 | 83.872 | 73.861 | 0.000 | — | 76.106 | 98.830 | 1.170 | 2 | 22 | 5 | -40.203 | 0.714 | 13.577
+v6 | 71.832 | 69.594 | 57.724 | 0.000 | — | 72.881 | 80.713 | 19.287 | 5 | 27 | 5 | -33.562 | 16.826 | 8.133
+v7 | 71.832 | 69.594 | 57.724 | 0.000 | — | 72.881 | 80.713 | 19.287 | 5 | 27 | 5 | -33.562 | 16.826 | 8.133
+v8 | 73.327 | 63.816 | 51.389 | 0.000 | — | 65.152 | 83.033 | 16.967 | 5 | 41 | 5 | -33.562 | 14.763 | 8.871
+v9 | 83.872 | 83.872 | 73.861 | 0.000 | — | 76.106 | 98.830 | 1.170 | 2 | 22 | 5 | -40.203 | 0.714 | 13.577
+expert | 84.402 | 74.891 | 62.424 | 0.000 | — | 63.235 | 98.830 | 1.170 | 2 | 45 | 5 | -34.217 | 0.714 | 13.107
+swaram | 92.308 | 92.308 | 86.635 | 48.964 | — | 87.640 | 100.000 | 0.000 | 3 | 3 | 8 | -80.772 | 0.000 | 6.801
+
+4. FAMILLES · secondes annotées, paires % racine / symbole (N : symbole seulement)
+Swaram | s | v51 | v6 | v7 | v8 | v9 | expert
+maj | 228.760 | 77.58/77.58 | 66.52/57.01 | 66.52/56.69 | 68.43/48.80 | 77.58/77.58 | 79.15/59.52
+m | 22.610 | 92.96/87.65 | 87.86/80.87 | 87.86/80.87 | 87.86/73.10 | 92.96/87.65 | 90.14/75.39
+m7 | 10.950 | 94.49/0.00 | 94.58/3.79 | 94.58/3.79 | 85.87/3.79 | 94.49/0.00 | 85.87/3.79
+maj7 | 7.130 | 68.80/0.00 | 68.27/40.89 | 68.27/40.89 | 68.27/38.39 | 68.80/0.00 | 68.27/38.39
+7 | 2.770 | 64.24/0.00 | 64.24/0.00 | 64.24/0.00 | 64.24/0.00 | 64.24/0.00 | 64.24/0.00
+Synthèse | s | v51 | v6 | v7 | v8 | v9 | expert
+6 | 4.233 | 51.07/0.00 | 51.07/0.00 | 51.07/0.00 | 51.07/11.65 | 51.07/0.00 | 51.07/11.65
+7 | 12.283 | 40.78/0.00 | 67.09/34.43 | 67.09/34.43 | 95.76/45.88 | 40.78/0.00 | 95.76/45.88
+9 | 4.182 | 99.12/0.00 | 98.86/23.10 | 98.86/23.10 | 98.86/36.38 | 99.12/0.00 | 98.86/36.38
+m9 | 4.149 | 97.83/0.00 | 99.64/0.00 | 99.64/0.00 | 99.64/13.14 | 97.83/0.00 | 99.64/13.14
+maj9 | 2.182 | 96.62/0.00 | 96.62/46.14 | 96.62/46.14 | 96.62/71.13 | 96.62/0.00 | 96.62/71.13
+maj7 | 9.580 | 77.47/0.00 | 75.48/52.56 | 75.48/52.56 | 91.39/58.25 | 77.47/0.00 | 91.39/58.25
+m7 | 11.247 | 98.75/0.00 | 98.85/0.00 | 98.85/0.00 | 98.85/44.43 | 98.75/0.00 | 98.85/44.43
+maj | 14.988 | 65.48/0.00 | 70.03/40.02 | 70.03/40.02 | 99.67/56.98 | 65.48/0.00 | 99.67/56.98
+m | 12.808 | 56.83/0.00 | 93.91/88.12 | 93.91/88.12 | 99.71/93.91 | 56.83/0.00 | 99.71/93.91
+m7b5 | 2.963 | 97.86/0.00 | 74.96/74.96 | 74.96/74.96 | 74.96/74.96 | 97.86/0.00 | 100.00/74.96
+FMP développement | s | v51 | v6 | v7 | v8 | v9 | expert
+N | 11.710 | —/90.89 | —/92.41 | —/92.41 | —/92.41 | —/90.89 | —/89.52
+maj | 715.716 | 82.47/80.53 | 81.23/73.04 | 81.23/72.31 | 80.05/62.63 | 82.47/80.53 | 81.05/62.93
+m | 73.575 | 68.96/67.93 | 68.76/58.50 | 68.76/57.93 | 66.22/53.26 | 68.96/67.93 | 66.22/53.26
+SWD indépendant | s | v51 | v6 | v7 | v8 | v9 | expert
+7 | 79.420 | 66.38/0.00 | 65.71/11.98 | 65.71/11.53 | 63.34/11.33 | 66.38/0.00 | 63.83/11.33
+m | 93.360 | 44.10/35.71 | 42.27/22.66 | 42.27/22.46 | 42.88/16.76 | 44.10/35.71 | 44.70/16.76
+maj7 | 1.640 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 56.45/56.45 | 0.00/0.00 | 56.45/56.45
+dim7 | 20.460 | 0.68/0.00 | 0.68/0.00 | 0.68/0.00 | 0.68/0.00 | 0.68/0.00 | 0.68/0.00
+maj | 167.840 | 77.99/54.29 | 77.23/44.61 | 77.23/43.92 | 77.41/39.50 | 77.99/54.29 | 77.85/39.56
+m7b5 | 13.580 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 8.33/0.00 | 0.00/0.00 | 8.33/0.00
+(3,5,b7,b9) | 50.080 | 54.19/0.00 | 54.33/0.00 | 54.33/0.00 | 53.98/0.00 | 54.19/0.00 | 53.98/0.00
+m7 | 1.920 | 73.33/0.00 | 71.24/0.00 | 71.24/0.00 | 71.24/0.00 | 73.33/0.00 | 71.24/0.00
+(3,5,b9) | 11.840 | 55.56/0.00 | 52.50/0.00 | 52.50/0.00 | 49.59/0.00 | 55.56/0.00 | 52.54/0.00
+(3,b5,b9) | 0.680 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00
+dim | 1.800 | 37.56/0.00 | 37.56/0.00 | 37.56/0.00 | 37.56/0.00 | 37.56/0.00 | 37.56/0.00
+(b5,b7) | 1.020 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00 | 0.00/0.00
+ChordMini | s | v51 | v6 | v7 | v8 | v9 | expert
+N | 1.583 | —/88.27 | —/100.00 | —/100.00 | —/100.00 | —/88.27 | —/88.27
+maj | 223.469 | 79.53/79.53 | 69.13/59.43 | 69.13/58.80 | 71.33/50.66 | 79.53/79.53 | 81.62/60.95
+sus4 | 4.551 | 78.04/0.00 | 37.84/0.00 | 37.84/0.00 | 31.41/0.00 | 78.04/0.00 | 72.66/0.00
+m7 | 27.400 | 96.67/0.00 | 94.76/3.49 | 94.76/3.13 | 91.61/5.74 | 96.67/0.00 | 91.61/5.74
+sus2 | 1.579 | 100.00/0.00 | 100.00/0.00 | 100.00/0.00 | 100.00/0.00 | 100.00/0.00 | 100.00/0.00
+maj7 | 10.588 | 68.36/0.00 | 68.23/32.71 | 68.23/32.71 | 68.23/31.62 | 68.36/0.00 | 68.23/31.62
+m | 1.950 | 97.56/97.56 | 96.06/96.06 | 96.06/96.06 | 96.06/77.74 | 97.56/97.56 | 96.06/77.74
+7 | 2.786 | 54.62/0.00 | 54.62/0.00 | 54.62/0.00 | 54.62/0.00 | 54.62/0.00 | 54.62/0.00
+
+5. COÛTS ET TESTS
+v20.20.2 · Intel(R) Xeon(R) Processor @ 2.60GHz. Un processus neuf par moteur et M4A, CPU utilisateur + système, temps mural hors FFmpeg ; pic RSS incluant Node et le PCM. Une passe, bruit JIT : ne pas inférer un avantage de quelques ms. v51 inclut la construction de tous les profils analyzeV5. V9 inclut Expert. Pour les autres prises results.json indique le pic cumulatif, non isolé.
+Piste | moteur | CPU ms | mur ms | pic Mio
+refais-ma-vie | v51 | 3611.019 | 3424.972 | 105.176
+refais-ma-vie | v6 | 6487.623 | 6235.610 | 106.645
+refais-ma-vie | v7 | 6533.632 | 6291.340 | 105.266
+refais-ma-vie | v8 | 6666.463 | 6388.366 | 107.867
+refais-ma-vie | v9 | 6508.655 | 6241.119 | 105.992
+il-nous-appartient-tous | v51 | 1831.611 | 1695.989 | 74.801
+il-nous-appartient-tous | v6 | 3107.407 | 2919.771 | 82.789
+il-nous-appartient-tous | v7 | 3105.775 | 2906.801 | 83.129
+il-nous-appartient-tous | v8 | 3202.659 | 3002.450 | 84.051
+il-nous-appartient-tous | v9 | 3451.220 | 3228.732 | 84.129
+Contrôles synthétiques séparés, sinusoïdes 2 s par accord, arpège à 6 notes/s. Pas une validation du chant, de la guitare ni des suspensions très brèves.
+B Bsus4 B | B@0.000 | B@0.000 Bsus4@2.007 B@3.969
+B Bsus2 E | B@0.000 E@3.925 | B@0.000 Bsus2@2.029 E@3.997
+E Emaj7 B | E@0.000 B@4.096 | E@0.000 Emaj7@2.008 B@4.096
+F# F#7 | F#@0.000 | F#@0.000 F#7@1.968
+E Em6 E | E@0.000 Em@2.048 E@4.096 | E@0.000 Em6@2.005 E@4.096
+arpège | B@0.000 | B@0.000
+note seule | N@0.000 | N@0.000
+silence | N@0.000 | N@0.000
+Scripts historiques rejoués sans modification : tests/{v5,v6,v7,compare8,rhythm}.mjs, sorties public/tests. L'intégralité des tests historiques et des fonctions live n'est pas certifiée. bench.mjs : 12 signaux, durée cumulée vérifiée pour 6 profils, égalité stricte V9 structure/V5.1 sur ces prises, silence, ouverture et contrôle des empreintes. controls.mjs : égalité des calculs indépendants et profils du pipeline, 8 contrôles. browser.mjs : scénario lecture, correction, exports et navigation, pas une certification exhaustive de parité.
+
+6. DÉCISION
+La segmentation structurelle est meilleure que V8 face aux deux outils sur les deux prises, pas meilleure que V5.1. Le mode Expert ne préserve pas tous les gains de F1. L'ouverture B, F#, G#m, D#m est rétablie ; pas la totalité de la séquence Swaram : B de 6,48 à 7,13 s manque, ChordNet prolonge D#m7 puis passe à Esus2. Sur Il nous appartient tous, la première estimation F de 171 ms contredit les deux B. La diminution des abstentions augmente aussi les propositions absentes des deux outils. Ne pas confondre couverture et précision.
+Les quatre FMP sont réels mais déjà exploités en développement. Les quatre arrangements historiques ne sont pas aveugles. SWD 2.1, Zenodo 10839767, shorthand, D911-04 et D911-05 HU33 : deux œuvres testées séparément des D911-01 à 03 du rapport V7, même corpus et interprète, pas une validation indépendante multi-styles ni un essai préenregistré. Résultat V9 structure pondéré : 58,77 % de fondamentales sur 443,64 s, sous 90 %. Régression face à V8 sur D911-04 et certains arrangements synthétiques ; erreur fréquente sur dim7, septièmes et renversements. Les comparaisons M4A ne remplacent pas une transcription humaine, surtout pour suspensions et basses. Requérir double annotation et nouveaux titres réservés avant décision. Aucune supériorité générale démontrée.
+
+7. FICHIERS
+Voir README-V9.md. Le dossier historique conserve le dépôt original. Nouveaux modules : public/astra/v9.mjs, public/v9-worker.mjs. Interface : index.html, src/App.tsx, src/index.css, src/Review.tsx, src/midi.* (copies), public/nuit.jpg, public/studio-v8.html. Outils : bench.mjs, controls.mjs, browser.mjs, corpus.py, chordmini.py, rapport.mjs, package.json et lock (npm). Sorties : public/bench, public/tests, public/rapport-v9.txt. Ressources historiques copiées sans remplacement des données de référence.

@@ -1,0 +1,110 @@
+{
+  "v51": {
+    "all": {
+      "seconds": 243.2822359,
+      "exact": 0.7841079868722692,
+      "ignoringBass": 0.797573581354391
+    },
+    "slash": {
+      "seconds": 16.97607360000002,
+      "exact": 0,
+      "ignoringBass": 0.1929739473639726
+    },
+    "extensions": {
+      "seconds": 11.37801820000003,
+      "exact": 0,
+      "ignoringBass": 0
+    },
+    "maj7": {
+      "seconds": 5.739599999999993,
+      "exact": 0,
+      "ignoringBass": 0
+    },
+    "six": {
+      "seconds": 5.638418200000037,
+      "exact": 0,
+      "ignoringBass": 0
+    }
+  },
+  "v5": {
+    "all": {
+      "seconds": 243.2822359,
+      "exact": 0.7046471580596542,
+      "ignoringBass": 0.7390639683774792
+    },
+    "slash": {
+      "seconds": 16.97607360000002,
+      "exact": 0,
+      "ignoringBass": 0.1725433671541109
+    },
+    "extensions": {
+      "seconds": 11.37801820000003,
+      "exact": 0.36091509621010465,
+      "ignoringBass": 0.36091509621010465
+    },
+    "maj7": {
+      "seconds": 5.739599999999993,
+      "exact": 0.14361784793365415,
+      "ignoringBass": 0.14361784793365415
+    },
+    "six": {
+      "seconds": 5.638418200000037,
+      "exact": 0.5821117584597238,
+      "ignoringBass": 0.5821117584597238
+    }
+  },
+  "v4": {
+    "all": {
+      "seconds": 243.2822359,
+      "exact": 0.7796414146926491,
+      "ignoringBass": 0.7931070091747712
+    },
+    "slash": {
+      "seconds": 16.97607360000002,
+      "exact": 0,
+      "ignoringBass": 0.1929739473639726
+    },
+    "extensions": {
+      "seconds": 11.37801820000003,
+      "exact": 0,
+      "ignoringBass": 0
+    },
+    "maj7": {
+      "seconds": 5.739599999999993,
+      "exact": 0,
+      "ignoringBass": 0
+    },
+    "six": {
+      "seconds": 5.638418200000037,
+      "exact": 0,
+      "ignoringBass": 0
+    }
+  },
+  "v6": {
+    "all": {
+      "seconds": 243.2822359,
+      "exact": 0.6938437575425798,
+      "ignoringBass": 0.7253661755103635
+    },
+    "slash": {
+      "seconds": 16.97607360000002,
+      "exact": 0.022958026768149925,
+      "ignoringBass": 0.17254336715411006
+    },
+    "extensions": {
+      "seconds": 11.37801820000003,
+      "exact": 0.16354161602040942,
+      "ignoringBass": 0.20156127045507555
+    },
+    "maj7": {
+      "seconds": 5.739599999999993,
+      "exact": 0.14361784793365415,
+      "ignoringBass": 0.14361784793365415
+    },
+    "six": {
+      "seconds": 5.638418200000037,
+      "exact": 0.1838229174873243,
+      "ignoringBass": 0.26054449165423166
+    }
+  }
+}

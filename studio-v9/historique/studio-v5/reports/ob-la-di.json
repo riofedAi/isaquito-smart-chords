@@ -1,0 +1,34 @@
+{
+  "duration": 188.8391875,
+  "reference": "FMP simplified major/minor; slash bass ignored",
+  "scores": {
+    "v5": {
+      "segments": 221,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.7771848241686243,
+      "majmin": 0.7967835563791549,
+      "root": 0.7983786490290848
+    },
+    "v4": {
+      "segments": 156,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.794249878528699,
+      "majmin": 0.794249878528699,
+      "root": 0.794249878528699
+    },
+    "studio": {
+      "segments": 543,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.4414980938918379,
+      "majmin": 0.61700951203962,
+      "root": 0.6757255927083461
+    },
+    "original": {
+      "segments": 208,
+      "annotatedSeconds": 188.8391875,
+      "exact": 0.17202405424103728,
+      "majmin": 0.23620823034943483,
+      "root": 0.27569525154835867
+    }
+  }
+}
