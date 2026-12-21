@@ -1,0 +1,5 @@
+# Test réservé ASTRA 7
+GuitarSet 3371780 : tous les accompagnements complets dans les 65 000 001 premiers octets de audio_mono-mic.zip, sans sélection selon le résultat. Référence JAMS des accords joués (pas la consigne), beats, tonalité. Aucune annotation en entrée. Développement : pistes du dépôt, tests synthétiques. Ne plus utiliser ce sous-ensemble comme inédit après publication.
+Objectif 95 % séparément : symbole exact avec basse, qualité + racine sans basse, basse seule si spécifiée, couverture non N, F1 des changements ±200 ms, beats et premiers temps ±70 ms (appariement chronologique un à un), tonalité exacte par piste. Micro-moyenne en durée sur intersections, N inclus, X exclu, labels non reconnus comptés faux. Enharmonies normalisées. Les clips de guitare ne valident ni les voix ni les batteries ni la généralisation à des chansons entières.
+
+Complément indépendant : SWD 2.1 (Zenodo 10839767), D911-01, 02, 03 en HU33 et SC06, 6 interprétations intégrales, sans réglage intermédiaire. Même métrique stricte (shorthand), basse explicite, changements, tonalité et positions des mesures. Pas de F1 beat sans annotation des pulsations individuelles.
