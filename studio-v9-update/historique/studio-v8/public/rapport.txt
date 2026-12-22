@@ -1,0 +1,39 @@
+ISAQUITO SMART CHORDS — ÉVALUATION ASTRA 5.1 CPU
+Base : riofedAi/isaquito-smart-chords, commit 82bdbc4, studio-v5.
+
+1. Protocole
+AudioLabs Erlangen, FMP C5, WAV et CSV fournis ensemble :
+https://www.audiolabs-erlangen.de/resources/MIR/FMP/C5/C5S3_ChordRec_Beatles.html
+Les quatre WAV ont été téléchargés pour les tests, décodés avec FFmpeg en PCM mono 48 kHz float32. Les fichiers FMP ne sont pas redistribués. Les labels proviennent d’une source extérieure au moteur. Les quatre enregistrements sont du même groupe ; le corpus ne représente ni le jazz ni toutes les conditions de mixage ou de micro.
+
+Sur la référence simplifiée, temps d’intersection des segments de même étiquette divisé par la durée annotée (N compris), sans tolérance aux frontières, sans la basse après « / ». Une extension prédite à la place d’une triade compte donc comme erreur même si elle est musicalement plausible. La colonne V5 réduit ramène plutôt les extensions à majeur/mineur si possible. Les mesures portent sur les segments horodatés, pas sur la grille d’affichage échantillonnée une fois par temps.
+
+Titre                   durée      V4   V5 exact  V5 réduit  essai basse  V5.1
+Here Comes the Sun      185,53 s  73,93    69,77      72,61       72,14   79,71 %
+Penny Lane              183,35 s  68,07    63,50      68,73       67,02   69,63 %
+Ob-La-Di, Ob-La-Da      188,84 s  79,42    77,72      79,68       79,76   84,35 %
+Let It Be               243,28 s  82,65    73,48      82,43       82,32   83,10 %
+Total pondéré           801,00 s  76,53    71,34                          79,52 %
+
+Les valeurs non arrondies sont dans reports/. Le gain V5.1 vs V4 est de 2,99 points sur ce corpus, soit environ 24 secondes supplémentaires correctement étiquetées. Penny Lane reste le cas le plus difficile. Il ne s’agit pas d’un score de généralisation. Les deux premiers morceaux avaient servi à régler V5. Ob-La-Di était déjà évalué. Let It Be était nouveau lors de l’essai basse ; les résultats de cet essai étaient connus avant l’ajout du contexte. Il ne reste donc pas de test aveugle pour la sélection finale. Ne pas publier 99 % ni d’intervalle fondé sur des trames supposées indépendantes.
+
+2. Méthode
+V4 inchangé par défaut dans triads(). Le premier essai (bass) augmente le poids de la basse de 0,21 à 0,32, le coût de transition de 0,34 à 0,44 et baisse le seuil N. Il régresse sur trois titres ; pas retenu. V5.1 effectue deux passages : les durées des triades V4 servent à calculer un bonus borné 0,085 × min(1, durée accord / 8 % du morceau) sur les trames sonores du second passage. Pas de lecture des annotations pendant la prédiction. Limites : une erreur répétée peut se renforcer et un accord rare ou une modulation disparaître. Ce profil hors ligne ne reconnaît que les triades majeures, mineures et N. V5 reste disponible pour les accords enrichis. Il n’a pas été remplacé par une réduction dans le test détaillé.
+
+3. Frontières des accords
+Débuts des changements d’étiquette (hors première, basse ignorée, N inclus), appariement chronologique un-à-un avec tolérance ±200 ms, sans condition de qualité de l’accord. F1 global = 2 × appariées / (prédites + référence).
+V4 : 335 / 615 prédites, 404 attendues ; F1 65,75 %.
+V5 : 337 / 667 prédites, 404 attendues ; F1 62,93 %.
+V5.1 : 324 / 554 prédites, 404 attendues ; F1 67,64 %.
+50 faux changements de moins qu’en V4 (230 contre 280) mais 11 changements corrects perdus. Il ne s’agit pas de précision des temps ou des débuts de mesures. La grille est à tempo constant et le placement de la première mesure est à vérifier à l’oreille.
+
+4. Test détaillé : Let It Be, CSV non simplifié
+Correspondance stricte, basse comprise ; Am/b7 = Am/G, C/7 = C/B, Em/b3 = Em/G, F:maj6/5 = F6/C. Pas d’équivalences de voicings. V5 : 70,46 % global, 73,91 % sans la basse. F6 et F6/C : 58,21 % sur 5,64 s ; Fmaj7 : 14,36 % sur 5,74 s ; ensemble : 36,09 % sur 11,38 s. Basses spécifiées : 0 % exact sur 16,98 s. Certaines basses ne font pas partie de la triade, alors que V5 impose une basse membre de l’accord. Les groupes se chevauchent. V5.1 : 78,41 % global mais 0 % sur les extensions et 0 % sur les basses par construction. Ce test ne valide pas la reconnaissance jazz. Résultats conditionnels à la référence, pas une précision des détections positives.
+
+5. Fichiers du projet et microphone
+Il nous appartient tous : 88,93 s, B majeur estimé, 86,95 BPM. Refais ma vie : 184,97 s, B majeur estimé, 167,93 BPM, alternative 83,97. Aucune grille manuelle indépendante disponible : aucun pourcentage d’exactitude annoncé pour ces titres.
+Tests synthétiques : 627/627 historiques, 20/20 fichiers, 87,1 % sur la suite V5 de dix accords simples, 119,98 BPM pour une référence à 120. Test direct simulé à 48 kHz : C stable, D isolé de 120 ms ignoré, G affiché au cinquième envoi de G (~480 ms après la première observation), N au premier silence. Les fenêtres sont synthétiques et non une vraie capture micro ; latence matérielle, écho et bruit de salle non mesurés. La confirmation plus stricte peut manquer des accords courts. Chromium : ouverture bureau et 390 × 844, lecture, import WAV et vue 3D contrôlés. Pas de téléphone physique validé.
+
+6. Comparaison externe et suite
+https://github.com/ptnghia-j/ChordMiniApp — documentation consultée : modèles d’accords et de suivi rythmique, grille, diagrammes et visualisation piano. Pas d’inférence ChordMini réalisée sur les mêmes WAV : pas de comparaison numérique possible. Aucun titre utilisateur envoyé à un service tiers. Pour comparer : figer les versions et options, exporter ses segments sur les mêmes WAV et utiliser le même référentiel, sans traiter ses sorties comme des annotations.
+Priorité : geler les paramètres, réserver des artistes et styles totalement inédits, annoter doublement les deux titres et les temps forts, mesurer par famille (7, maj7, m7, 9, sus, basses), puis tester un chemin de basse indépendant et des temps non uniformes. Mesurer micro sur appareils iOS/Android en HTTPS : délai médian et p95, transitions parasites/minute, consommation CPU.

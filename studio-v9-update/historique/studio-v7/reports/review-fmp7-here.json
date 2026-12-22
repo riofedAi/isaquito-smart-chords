@@ -1,0 +1,16 @@
+{
+  "duration": 185.57389583333332,
+  "reference": "FMP simplifiée, basse ignorée",
+  "scores": {
+    "v51": {
+      "annotatedSeconds": 185.5266208,
+      "exactNoBass": 0.7971137861275249,
+      "majmin": 0.7971137861275249
+    },
+    "v7": {
+      "annotatedSeconds": 185.5266208,
+      "exactNoBass": 0.7706284759592141,
+      "majmin": 0.7946652014391863
+    }
+  }
+}
