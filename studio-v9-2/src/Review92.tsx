@@ -26,9 +26,9 @@ export default function Review92({tab,song}: {tab:number;data:Analysis; song:str
         <td>{k}</td>{[s.root,s.exact,s.precision,s.recall,s.F1,s.boundaryF1,s.bass].map((v,i)=><td key={i}>{pct(v)}</td>)}
       </tr>)}</tbody></table></div>
       {agreement[r.name] && <div>
-        <p>Concordance des fondamentales entre moteurs sur leurs durées communes. Cette mesure ne donne pas la précision réelle.</p>
+        <p>Concordance des fondamentales entre moteurs sur leurs durÃ©es communes. Cette mesure ne donne pas la prÃ©cision rÃ©elle.</p>
         <ul>{Object.entries(agreement[r.name]).filter(([k])=>k.startsWith("v92 /")).map(([k,a])=>
-          <li key={k}>{k} · {pct(a.rootAgreement)} · {a.commonVoicedSeconds.toFixed(1)} s</li>)}</ul>
+          <li key={k}>{k} Â· {pct(a.rootAgreement)} Â· {a.commonVoicedSeconds.toFixed(1)} s</li>)}</ul>
       </div>}
       {tab===2 && <p>{Object.entries(r.resources).map(([k,s])=>k+" Â· "+Math.round(s.cpuMs)+" ms CPU Â· "+s.peakMiB.toFixed(1)+" MiB").join(" | ")}</p>}
       <a href={"/review92/"+r.name+".csv"} download>Timeline CSV</a>{" Â· "}
