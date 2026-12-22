@@ -3,29 +3,34 @@
     "name": "refais-ma-vie",
     "cost": {
       "spectre": {
-        "wallMs": 2902.6364999999996,
-        "cpuMs": 2968,
-        "rssMiB": 129.07421875
+        "wallMs": 1479.7930999999999,
+        "cpuMs": 1532,
+        "rssMiB": 133.359375
       },
       "triades": {
-        "wallMs": 25.93020000000024,
+        "wallMs": 17.306899999999814,
         "cpuMs": 31,
-        "rssMiB": 129.91796875
+        "rssMiB": 134.70703125
+      },
+      "structure91": {
+        "wallMs": 12.866200000000163,
+        "cpuMs": 31,
+        "rssMiB": 135.04296875
       },
       "politique": {
-        "wallMs": 8.511700000000019,
-        "cpuMs": 16,
-        "rssMiB": 130.0625
+        "wallMs": 7.233699999999999,
+        "cpuMs": 47,
+        "rssMiB": 135.14453125
       },
       "fusion": {
-        "wallMs": 24.666299999999865,
-        "cpuMs": 63,
-        "rssMiB": 130.63671875
+        "wallMs": 16.227100000000064,
+        "cpuMs": 31,
+        "rssMiB": 135.671875
       },
       "rythme": {
-        "wallMs": 790.2067000000002,
-        "cpuMs": 828,
-        "rssMiB": 139.0390625
+        "wallMs": 483.9985999999999,
+        "cpuMs": 485,
+        "rssMiB": 136.296875
       }
     }
   },
@@ -33,29 +38,34 @@
     "name": "il-nous-appartient-tous",
     "cost": {
       "spectre": {
-        "wallMs": 1390.2800000000002,
-        "cpuMs": 1469,
-        "rssMiB": 103.31640625
+        "wallMs": 608.4706000000001,
+        "cpuMs": 687,
+        "rssMiB": 107.796875
       },
       "triades": {
-        "wallMs": 13.601000000000568,
+        "wallMs": 11.616599999999835,
         "cpuMs": 31,
-        "rssMiB": 104.54296875
+        "rssMiB": 109.21484375
+      },
+      "structure91": {
+        "wallMs": 6.204400000000078,
+        "cpuMs": 0,
+        "rssMiB": 108.8046875
       },
       "politique": {
-        "wallMs": 5.6469999999999345,
+        "wallMs": 3.3541000000000167,
         "cpuMs": 0,
-        "rssMiB": 104.6015625
+        "rssMiB": 107.90625
       },
       "fusion": {
-        "wallMs": 14.289800000000469,
-        "cpuMs": 31,
-        "rssMiB": 103.43359375
+        "wallMs": 7.3115999999999985,
+        "cpuMs": 47,
+        "rssMiB": 108.77734375
       },
       "rythme": {
-        "wallMs": 409.1932999999999,
-        "cpuMs": 469,
-        "rssMiB": 103.625
+        "wallMs": 248.36169999999993,
+        "cpuMs": 282,
+        "rssMiB": 107.99609375
       }
     }
   },
@@ -63,29 +73,34 @@
     "name": "HereComesTheSun",
     "cost": {
       "spectre": {
-        "wallMs": 2372.8715,
-        "cpuMs": 2437,
-        "rssMiB": 139.3359375
+        "wallMs": 1408.5163999999995,
+        "cpuMs": 1406,
+        "rssMiB": 143.296875
       },
       "triades": {
-        "wallMs": 29.404899999999543,
-        "cpuMs": 47,
-        "rssMiB": 139.4609375
+        "wallMs": 16.692200000000412,
+        "cpuMs": 16,
+        "rssMiB": 143.5703125
+      },
+      "structure91": {
+        "wallMs": 11.49829999999929,
+        "cpuMs": 31,
+        "rssMiB": 144.08984375
       },
       "politique": {
-        "wallMs": 9.318600000000515,
-        "cpuMs": 15,
-        "rssMiB": 139.48828125
+        "wallMs": 10.48070000000007,
+        "cpuMs": 16,
+        "rssMiB": 143.63671875
       },
       "fusion": {
-        "wallMs": 14.717099999999846,
+        "wallMs": 18.533800000000156,
         "cpuMs": 31,
-        "rssMiB": 140.29296875
+        "rssMiB": 145.046875
       },
       "rythme": {
-        "wallMs": 610.9592000000011,
-        "cpuMs": 673,
-        "rssMiB": 139.66796875
+        "wallMs": 541.7343999999994,
+        "cpuMs": 594,
+        "rssMiB": 143.703125
       }
     }
   },
@@ -93,29 +108,34 @@
     "name": "ObLaDiObLaDa",
     "cost": {
       "spectre": {
-        "wallMs": 2326.7281999999996,
-        "cpuMs": 2250,
-        "rssMiB": 157.03125
+        "wallMs": 1406.0126,
+        "cpuMs": 1454,
+        "rssMiB": 145.078125
       },
       "triades": {
-        "wallMs": 17.057199999999284,
-        "cpuMs": 16,
-        "rssMiB": 157.46484375
+        "wallMs": 18.04240000000027,
+        "cpuMs": 15,
+        "rssMiB": 152.10546875
+      },
+      "structure91": {
+        "wallMs": 13.940999999999804,
+        "cpuMs": 31,
+        "rssMiB": 154.63671875
       },
       "politique": {
-        "wallMs": 10.678499999999985,
-        "cpuMs": 15,
-        "rssMiB": 157.04296875
+        "wallMs": 12.519000000000233,
+        "cpuMs": 32,
+        "rssMiB": 161.1796875
       },
       "fusion": {
-        "wallMs": 14.266999999999825,
-        "cpuMs": 16,
-        "rssMiB": 157.328125
+        "wallMs": 16.318500000000313,
+        "cpuMs": 31,
+        "rssMiB": 160.98828125
       },
       "rythme": {
-        "wallMs": 613.6486000000004,
-        "cpuMs": 594,
-        "rssMiB": 157.55859375
+        "wallMs": 573.5,
+        "cpuMs": 641,
+        "rssMiB": 161.19140625
       }
     }
   },
@@ -123,29 +143,34 @@
     "name": "PennyLane",
     "cost": {
       "spectre": {
-        "wallMs": 2128.9025,
-        "cpuMs": 2093,
-        "rssMiB": 154.67578125
+        "wallMs": 1582.2946999999995,
+        "cpuMs": 1625,
+        "rssMiB": 159.11328125
       },
       "triades": {
-        "wallMs": 17.449899999999616,
+        "wallMs": 17.323899999999412,
         "cpuMs": 31,
-        "rssMiB": 154.72265625
+        "rssMiB": 159.6640625
+      },
+      "structure91": {
+        "wallMs": 8.86659999999938,
+        "cpuMs": 0,
+        "rssMiB": 159.2578125
       },
       "politique": {
-        "wallMs": 9.052299999999377,
+        "wallMs": 8.032800000000861,
         "cpuMs": 16,
-        "rssMiB": 154.73828125
+        "rssMiB": 159.2578125
       },
       "fusion": {
-        "wallMs": 15.038099999999758,
+        "wallMs": 13.540499999999156,
         "cpuMs": 31,
-        "rssMiB": 155.72265625
+        "rssMiB": 160.046875
       },
       "rythme": {
-        "wallMs": 622.1809999999987,
-        "cpuMs": 641,
-        "rssMiB": 155.171875
+        "wallMs": 495.04269999999997,
+        "cpuMs": 500,
+        "rssMiB": 159.83984375
       }
     }
   },
@@ -153,29 +178,34 @@
     "name": "Schubert_D911-06_HU33",
     "cost": {
       "spectre": {
-        "wallMs": 2838.984099999998,
-        "cpuMs": 2781,
-        "rssMiB": 183.3515625
+        "wallMs": 1744.2443000000003,
+        "cpuMs": 1734,
+        "rssMiB": 187.609375
       },
       "triades": {
-        "wallMs": 25.552299999999377,
-        "cpuMs": 62,
-        "rssMiB": 183.37109375
+        "wallMs": 21.28099999999904,
+        "cpuMs": 78,
+        "rssMiB": 187.91015625
+      },
+      "structure91": {
+        "wallMs": 14.296399999999267,
+        "cpuMs": 16,
+        "rssMiB": 188.12890625
       },
       "politique": {
-        "wallMs": 9.671699999998964,
+        "wallMs": 9.154000000000451,
         "cpuMs": 0,
-        "rssMiB": 183.125
+        "rssMiB": 188.1875
       },
       "fusion": {
-        "wallMs": 15.096300000001065,
-        "cpuMs": 32,
-        "rssMiB": 183.33984375
+        "wallMs": 13.312700000000405,
+        "cpuMs": 15,
+        "rssMiB": 187.921875
       },
       "rythme": {
-        "wallMs": 818.6118999999999,
-        "cpuMs": 875,
-        "rssMiB": 183.73046875
+        "wallMs": 686.7312000000002,
+        "cpuMs": 704,
+        "rssMiB": 188.359375
       }
     }
   },
@@ -183,29 +213,34 @@
     "name": "Schubert_D911-06_SC06",
     "cost": {
       "spectre": {
-        "wallMs": 3034.9689,
-        "cpuMs": 2938,
-        "rssMiB": 176.54296875
+        "wallMs": 1761.342700000001,
+        "cpuMs": 1781,
+        "rssMiB": 180.703125
       },
       "triades": {
-        "wallMs": 37.93110000000161,
+        "wallMs": 19.49200000000019,
         "cpuMs": 31,
-        "rssMiB": 176.78125
+        "rssMiB": 180.93359375
+      },
+      "structure91": {
+        "wallMs": 13.70589999999902,
+        "cpuMs": 16,
+        "rssMiB": 180.93359375
       },
       "politique": {
-        "wallMs": 12.29279999999926,
-        "cpuMs": 0,
-        "rssMiB": 176.94140625
+        "wallMs": 11.126999999998588,
+        "cpuMs": 16,
+        "rssMiB": 181.1015625
       },
       "fusion": {
-        "wallMs": 17.86830000000191,
+        "wallMs": 16.910099999999147,
         "cpuMs": 31,
-        "rssMiB": 178.13671875
+        "rssMiB": 182.20703125
       },
       "rythme": {
-        "wallMs": 762.0142000000014,
-        "cpuMs": 766,
-        "rssMiB": 176.8828125
+        "wallMs": 696.6736999999994,
+        "cpuMs": 765,
+        "rssMiB": 181.28125
       }
     }
   },
@@ -213,29 +248,34 @@
     "name": "Schubert_D911-07_HU33",
     "cost": {
       "spectre": {
-        "wallMs": 2310.4506,
-        "cpuMs": 2360,
-        "rssMiB": 188.890625
+        "wallMs": 1358.547700000001,
+        "cpuMs": 1391,
+        "rssMiB": 161.41796875
       },
       "triades": {
-        "wallMs": 15.626400000001013,
+        "wallMs": 15.408199999999852,
         "cpuMs": 15,
-        "rssMiB": 189.43359375
+        "rssMiB": 161.62890625
+      },
+      "structure91": {
+        "wallMs": 9.317299999998795,
+        "cpuMs": 16,
+        "rssMiB": 162.671875
       },
       "politique": {
-        "wallMs": 7.526699999998527,
-        "cpuMs": 16,
-        "rssMiB": 189.19921875
+        "wallMs": 10.086999999999534,
+        "cpuMs": 47,
+        "rssMiB": 161.3203125
       },
       "fusion": {
-        "wallMs": 6.877199999998993,
+        "wallMs": 7.171299999999974,
         "cpuMs": 0,
-        "rssMiB": 189.19921875
+        "rssMiB": 161.36328125
       },
       "rythme": {
-        "wallMs": 578.148000000001,
-        "cpuMs": 609,
-        "rssMiB": 189.3203125
+        "wallMs": 451.04060000000027,
+        "cpuMs": 453,
+        "rssMiB": 161.53125
       }
     }
   },
@@ -243,29 +283,34 @@
     "name": "Schubert_D911-07_SC06",
     "cost": {
       "spectre": {
-        "wallMs": 2126.220300000001,
-        "cpuMs": 2063,
-        "rssMiB": 190.125
+        "wallMs": 1485.8647999999994,
+        "cpuMs": 1485,
+        "rssMiB": 194.51171875
       },
       "triades": {
-        "wallMs": 15.882000000001426,
-        "cpuMs": 32,
-        "rssMiB": 190.53125
+        "wallMs": 14.836599999998725,
+        "cpuMs": 16,
+        "rssMiB": 195.1015625
+      },
+      "structure91": {
+        "wallMs": 8.894899999999325,
+        "cpuMs": 0,
+        "rssMiB": 194.640625
       },
       "politique": {
-        "wallMs": 11.170600000001286,
-        "cpuMs": 0,
-        "rssMiB": 190.53125
+        "wallMs": 9.35740000000078,
+        "cpuMs": 15,
+        "rssMiB": 194.6796875
       },
       "fusion": {
-        "wallMs": 6.975099999999657,
-        "cpuMs": 15,
-        "rssMiB": 190.53125
+        "wallMs": 6.047599999998056,
+        "cpuMs": 0,
+        "rssMiB": 194.6796875
       },
       "rythme": {
-        "wallMs": 647.390800000001,
-        "cpuMs": 656,
-        "rssMiB": 190.37109375
+        "wallMs": 482.08699999999953,
+        "cpuMs": 469,
+        "rssMiB": 194.7578125
       }
     }
   }

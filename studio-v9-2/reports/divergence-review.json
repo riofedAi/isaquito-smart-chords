@@ -313,9 +313,9 @@
   },
   "Schubert_D911-06_HU33": {
     "secondsByFirstError": {
-      "fondamentale": 86.35333333333338,
-      "qualite_expert": 52.39866666666657,
-      "basse_expert": 25.84133333333338
+      "fondamentale": 86.6946666666667,
+      "qualite_expert": 52.227999999999895,
+      "basse_expert": 26.428666666666714
     },
     "longestExamples": [
       {

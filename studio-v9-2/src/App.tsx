@@ -66,6 +66,7 @@ const songs = [
 export const versions: Record<string, string> = {
   v92: "V9.2 · Simplifié",
   expert92: "V9.2 · Expert",
+  v91: "ASTRA V9.1",
   v9: "ASTRA V9",
   expert: "V9 Expert",
   v8: "ASTRA V8",
@@ -157,8 +158,8 @@ export default function App() {
       }),
     [raw, corrections, key, v],
   );
-  const changesFromV9 = useMemo(() => {
-    const old = data?.profiles.v9;
+  const changesFromV91 = useMemo(() => {
+    const old = data?.profiles.v91;
     if (!old || (v !== "v92" && v !== "expert92")) return null;
     let i=0, j=0, seconds=0;
     const examples: {time:number; before:string; after:string}[]=[];
@@ -665,14 +666,14 @@ export default function App() {
                 </button>
               </div>
             </section>
-            {changesFromV9 && (
+            {changesFromV91 && (
               <details className="hint">
                 <summary>
-                  Différences avec V9 · {changesFromV9.seconds.toFixed(2)} s
-                  {changesFromV9.examples[0] && ` · ${changesFromV9.examples[0].before} → ${changesFromV9.examples[0].after}`}
+                  Différences avec V9.1 · {changesFromV91.seconds.toFixed(2)} s
+                  {changesFromV91.examples[0] && ` · ${changesFromV91.examples[0].before} → ${changesFromV91.examples[0].after}`}
                 </summary>
                 <p>Les différences de symboles ne prouvent pas à elles seules une meilleure détection.</p>
-                {changesFromV9.examples.map((e,i)=><button className="btn" key={i} onClick={()=>seek(e.time)}>
+                {changesFromV91.examples.map((e,i)=><button className="btn" key={i} onClick={()=>seek(e.time)}>
                   {clock(e.time)} · {e.before} → {e.after}
                 </button>)}
               </details>

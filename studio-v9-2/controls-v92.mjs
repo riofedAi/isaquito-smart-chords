@@ -5,13 +5,13 @@ const dict=new Map(TEMPLATES.map(t=>[t.id,t]));
 const cases=[
  ["A","piano seul",["C","Am","F","G"],1],
  ["B","guitare seule",["E","B","C#m","A"],1],
- ["C","guitare et voix synthÃ©tique",["G","D","Em","C"],1],
- ["D","piano et voix synthÃ©tique",["A#","D#","Gm","F"],1],
- ["E","voix basse percussion synthÃ©tiques",["B","F#","G#m","E"],1],
- ["F","ensemble synthÃ©tique",["C","F","Dm","G7"],1],
- ["G","arpÃ¨ges",["E","A","B","E"],1],
+ ["C","guitare et voix synthétique",["G","D","Em","C"],1],
+ ["D","piano et voix synthétique",["A#","D#","Gm","F"],1],
+ ["E","voix basse percussion synthétiques",["B","F#","G#m","E"],1],
+ ["F","ensemble synthétique",["C","F","Dm","G7"],1],
+ ["G","arpèges",["E","A","B","E"],1],
  ["H","suspensions et extensions",["Bsus4","B7","Emaj7","E"],1],
- ["I","bruit et rÃ©verbÃ©ration",["C","Am","F","G"],1],
+ ["I","bruit et réverbération",["C","Am","F","G"],1],
  ["J","changements rapides",["B","Bsus4","B","E","F#","B"],.3]
 ];
 const out=[];
@@ -58,4 +58,4 @@ for(const [category,description,progression,hold] of cases){
  out.push({category,description,duration,scores});
 }
 fs.writeFileSync("reports/controls-synthetic.json",JSON.stringify(out,null,2));
-console.log("ContrÃ´les synthÃ©tiques Aâ€“J terminÃ©s");
+console.log("Contrôles synthétiques A–J terminés");

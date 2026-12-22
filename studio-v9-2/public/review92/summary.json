@@ -12,24 +12,29 @@
       "pcmSha256": "dff87255c1d5c6fd80cb29ea742855c3c5cf7e54426c45201f3ee68d88a50f99",
       "resources": {
         "v51": {
-          "wallMs": 3100.4335,
-          "cpuMs": 3156,
-          "peakMiB": 135.0703125
+          "wallMs": 1692.2029,
+          "cpuMs": 1797,
+          "peakMiB": 135.50390625
         },
         "v8": {
-          "wallMs": 5464.517400000001,
-          "cpuMs": 5641,
-          "peakMiB": 148.7734375
-        },
-        "v92": {
-          "wallMs": 2975.4815,
-          "cpuMs": 3078,
-          "peakMiB": 135.98828125
+          "wallMs": 3804.7433,
+          "cpuMs": 4078,
+          "peakMiB": 148.578125
         },
         "v9": {
-          "wallMs": 4951.7226,
-          "cpuMs": 5218,
-          "peakMiB": 150.07421875
+          "wallMs": 3764.8204,
+          "cpuMs": 3953,
+          "peakMiB": 166.71875
+        },
+        "v91": {
+          "wallMs": 2870.08,
+          "cpuMs": 3094,
+          "peakMiB": 151.26953125
+        },
+        "v92": {
+          "wallMs": 1820.6827999999998,
+          "cpuMs": 1937,
+          "peakMiB": 140.3671875
         }
       },
       "scores": {},
@@ -45,24 +50,29 @@
       "pcmSha256": "8c796fffc4cdef7af6ee86c5ccc80f725c0a66aa47e37b388536022907744e56",
       "resources": {
         "v51": {
-          "wallMs": 1062.1883,
-          "cpuMs": 1094,
-          "peakMiB": 97.50390625
+          "wallMs": 825.8139,
+          "cpuMs": 875,
+          "peakMiB": 98.09375
         },
         "v8": {
-          "wallMs": 2331.8266000000003,
-          "cpuMs": 2501,
-          "peakMiB": 109.61328125
-        },
-        "v92": {
-          "wallMs": 1407.7821000000001,
-          "cpuMs": 1469,
-          "peakMiB": 98.3828125
+          "wallMs": 1758.5588,
+          "cpuMs": 1985,
+          "peakMiB": 109.7109375
         },
         "v9": {
-          "wallMs": 2338.0965,
-          "cpuMs": 2579,
-          "peakMiB": 108.9765625
+          "wallMs": 1816.9850999999999,
+          "cpuMs": 2047,
+          "peakMiB": 110.05078125
+        },
+        "v91": {
+          "wallMs": 1634.3926999999999,
+          "cpuMs": 1906,
+          "peakMiB": 103.75390625
+        },
+        "v92": {
+          "wallMs": 933.7548,
+          "cpuMs": 1063,
+          "peakMiB": 98.80078125
         }
       },
       "scores": {},
@@ -74,28 +84,33 @@
     },
     {
       "name": "HereComesTheSun",
-      "category": "FMP dÃ©veloppement voix et groupe",
+      "category": "FMP développement voix et groupe",
       "pcmSha256": "911ba13e4a758586593d7fb020e4b4d74db4e09d96094fa572c981688baf1617",
       "resources": {
         "v51": {
-          "wallMs": 2340.1871,
-          "cpuMs": 2437,
-          "peakMiB": 135.6640625
+          "wallMs": 1913.5279999999998,
+          "cpuMs": 1999,
+          "peakMiB": 136.45703125
         },
         "v8": {
-          "wallMs": 5147.9165,
-          "cpuMs": 5360,
-          "peakMiB": 166.3046875
-        },
-        "v92": {
-          "wallMs": 2900.4651000000003,
-          "cpuMs": 2969,
-          "peakMiB": 144.296875
+          "wallMs": 3795.4669,
+          "cpuMs": 4031,
+          "peakMiB": 150.19140625
         },
         "v9": {
-          "wallMs": 4927.4109,
-          "cpuMs": 5157,
-          "peakMiB": 158.21875
+          "wallMs": 3838.0094000000004,
+          "cpuMs": 4078,
+          "peakMiB": 150.21484375
+        },
+        "v91": {
+          "wallMs": 3084.3246,
+          "cpuMs": 3297,
+          "peakMiB": 151.109375
+        },
+        "v92": {
+          "wallMs": 1792.7783,
+          "cpuMs": 2015,
+          "peakMiB": 145.29296875
         }
       },
       "scores": {
@@ -129,6 +144,51 @@
           "missedChanges": 16,
           "meanSignedDelayMs": -12.71004057452997
         },
+        "v9": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7957361501687783,
+          "exact": 0.7971137861275249,
+          "precision": 0.7946447622061236,
+          "recall": 0.7949535214321719,
+          "F1": 0.7947991118328736,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.736,
+          "falseChanges": 44,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        },
+        "v91": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7957361501687783,
+          "exact": 0.7971137861275249,
+          "precision": 0.7946447622061236,
+          "recall": 0.7949535214321719,
+          "F1": 0.7947991118328736,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.736,
+          "falseChanges": 44,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        },
+        "expert91": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7953703214814576,
+          "exact": 0.7706367465368577,
+          "precision": 0.767845510263668,
+          "recall": 0.7681438566402498,
+          "F1": 0.7679946544769666,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.7121212121212122,
+          "falseChanges": 56,
+          "missedChanges": 20,
+          "meanSignedDelayMs": -4.944452724281861
+        },
         "v92": {
           "annotatedSeconds": 185.5266208,
           "root": 0.8053610840732891,
@@ -158,21 +218,6 @@
           "falseChanges": 46,
           "missedChanges": 22,
           "meanSignedDelayMs": -7.477840579713727
-        },
-        "v9": {
-          "annotatedSeconds": 185.5266208,
-          "root": 0.7957361501687783,
-          "exact": 0.7971137861275249,
-          "precision": 0.7946447622061236,
-          "recall": 0.7949535214321719,
-          "F1": 0.7947991118328736,
-          "bass": null,
-          "bassSeconds": 0,
-          "coverage": 0.9879768154543996,
-          "boundaryF1": 0.736,
-          "falseChanges": 44,
-          "missedChanges": 22,
-          "meanSignedDelayMs": -7.477840579713727
         }
       },
       "reference": "annotation externe",
@@ -180,28 +225,33 @@
     },
     {
       "name": "ObLaDiObLaDa",
-      "category": "FMP dÃ©veloppement voix et groupe",
+      "category": "FMP développement voix et groupe",
       "pcmSha256": "8d9d78cc34f2610af9f56fef44cd9205772cddd7c9fe40043f3bf8c8e5d1a7a6",
       "resources": {
         "v51": {
-          "wallMs": 2297.8008,
-          "cpuMs": 2454,
-          "peakMiB": 136.69921875
+          "wallMs": 1833.499,
+          "cpuMs": 2016,
+          "peakMiB": 136.9296875
         },
         "v8": {
-          "wallMs": 5324.9524,
-          "cpuMs": 5500,
-          "peakMiB": 151.78515625
-        },
-        "v92": {
-          "wallMs": 3061.3377,
-          "cpuMs": 3173,
-          "peakMiB": 145.609375
+          "wallMs": 3821.0903,
+          "cpuMs": 4031,
+          "peakMiB": 167.8359375
         },
         "v9": {
-          "wallMs": 5264.3615,
-          "cpuMs": 5578,
-          "peakMiB": 167.31640625
+          "wallMs": 3992.9392,
+          "cpuMs": 4156,
+          "peakMiB": 167.6875
+        },
+        "v91": {
+          "wallMs": 3596.3195,
+          "cpuMs": 3891,
+          "peakMiB": 151.65234375
+        },
+        "v92": {
+          "wallMs": 2035.8075999999999,
+          "cpuMs": 2189,
+          "peakMiB": 146.14453125
         }
       },
       "scores": {
@@ -235,6 +285,51 @@
           "missedChanges": 28,
           "meanSignedDelayMs": -33.4094228573223
         },
+        "v9": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.843477909654389,
+          "precision": 0.8422691237263769,
+          "recall": 0.8429269559924073,
+          "F1": 0.8425979114638614,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5145631067961165,
+          "falseChanges": 70,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        },
+        "v91": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.843477909654389,
+          "precision": 0.8422691237263769,
+          "recall": 0.8429269559924073,
+          "F1": 0.8425979114638614,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5145631067961165,
+          "falseChanges": 70,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        },
+        "expert91": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8382148544460751,
+          "exact": 0.7037200699689838,
+          "precision": 0.7014319647604277,
+          "recall": 0.7019797998476301,
+          "F1": 0.7017057753777189,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.4247104247104247,
+          "falseChanges": 121,
+          "missedChanges": 28,
+          "meanSignedDelayMs": -28.376844161945115
+        },
         "v92": {
           "annotatedSeconds": 188.8391875,
           "root": 0.8429269559924073,
@@ -264,21 +359,6 @@
           "falseChanges": 72,
           "missedChanges": 30,
           "meanSignedDelayMs": -32.9806603773607
-        },
-        "v9": {
-          "annotatedSeconds": 188.8391875,
-          "root": 0.8429269559924073,
-          "exact": 0.843477909654389,
-          "precision": 0.8422691237263769,
-          "recall": 0.8429269559924073,
-          "F1": 0.8425979114638614,
-          "bass": null,
-          "bassSeconds": 0,
-          "coverage": 0.9923364026335899,
-          "boundaryF1": 0.5145631067961165,
-          "falseChanges": 70,
-          "missedChanges": 30,
-          "meanSignedDelayMs": -32.9806603773607
         }
       },
       "reference": "annotation externe",
@@ -286,28 +366,33 @@
     },
     {
       "name": "PennyLane",
-      "category": "FMP dÃ©veloppement voix et groupe",
+      "category": "FMP développement voix et groupe",
       "pcmSha256": "d68906745bd6aecb59c3c81ab84ee077fdee85d14074912b7a3fb5578acc3599",
       "resources": {
         "v51": {
-          "wallMs": 2237.9880000000003,
-          "cpuMs": 2265,
-          "peakMiB": 134.40625
+          "wallMs": 1723.0313999999998,
+          "cpuMs": 1844,
+          "peakMiB": 134.89453125
         },
         "v8": {
-          "wallMs": 4848.3769,
-          "cpuMs": 5016,
-          "peakMiB": 165.2109375
-        },
-        "v92": {
-          "wallMs": 2789.3355,
-          "cpuMs": 2891,
-          "peakMiB": 143.30078125
+          "wallMs": 3769.8428000000004,
+          "cpuMs": 3844,
+          "peakMiB": 149.6484375
         },
         "v9": {
-          "wallMs": 4896.8948,
-          "cpuMs": 5157,
-          "peakMiB": 164.98046875
+          "wallMs": 3676.0482,
+          "cpuMs": 3922,
+          "peakMiB": 165.61328125
+        },
+        "v91": {
+          "wallMs": 3032.8246999999997,
+          "cpuMs": 3234,
+          "peakMiB": 149.02734375
+        },
+        "v92": {
+          "wallMs": 1777.9583,
+          "cpuMs": 1953,
+          "peakMiB": 144.73828125
         }
       },
       "scores": {
@@ -341,6 +426,51 @@
           "missedChanges": 2,
           "meanSignedDelayMs": -6.021424825047963
         },
+        "v9": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.696256577020491,
+          "precision": 0.6877304887485046,
+          "recall": 0.689116256022454,
+          "F1": 0.6884226750126798,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6912442396313364,
+          "falseChanges": 64,
+          "missedChanges": 3,
+          "meanSignedDelayMs": -7.2735760000031116
+        },
+        "v91": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.696256577020491,
+          "precision": 0.6877304887485046,
+          "recall": 0.689116256022454,
+          "F1": 0.6884226750126798,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6912442396313364,
+          "falseChanges": 64,
+          "missedChanges": 3,
+          "meanSignedDelayMs": -7.2735760000031116
+        },
+        "expert91": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.7867294215210568,
+          "exact": 0.621089634306734,
+          "precision": 0.6104536073818337,
+          "recall": 0.6116836628253746,
+          "F1": 0.6110680160911449,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.5409252669039146,
+          "falseChanges": 127,
+          "missedChanges": 2,
+          "meanSignedDelayMs": -8.20844222978422
+        },
         "v92": {
           "annotatedSeconds": 183.3528637,
           "root": 0.770662194512575,
@@ -370,21 +500,6 @@
           "falseChanges": 70,
           "missedChanges": 2,
           "meanSignedDelayMs": -11.051797368422786
-        },
-        "v9": {
-          "annotatedSeconds": 183.3528637,
-          "root": 0.770662194512575,
-          "exact": 0.696256577020491,
-          "precision": 0.6877304887485046,
-          "recall": 0.689116256022454,
-          "F1": 0.6884226750126798,
-          "bass": null,
-          "bassSeconds": 0,
-          "coverage": 0.972696379362122,
-          "boundaryF1": 0.6912442396313364,
-          "falseChanges": 64,
-          "missedChanges": 3,
-          "meanSignedDelayMs": -7.2735760000031116
         }
       },
       "reference": "annotation externe",
@@ -392,28 +507,33 @@
     },
     {
       "name": "Schubert_D911-06_HU33",
-      "category": "SWD voix et piano rÃ©servÃ©",
+      "category": "SWD voix et piano réservé",
       "pcmSha256": "691f7b78c266b0c12851b4301e1a0ec25a278e03949ff80ff179b576339d0148",
       "resources": {
         "v51": {
-          "wallMs": 2961.4536000000003,
-          "cpuMs": 3046,
-          "peakMiB": 171.53125
+          "wallMs": 2184.0043,
+          "cpuMs": 2234,
+          "peakMiB": 172.16796875
         },
         "v8": {
-          "wallMs": 6601.4846,
-          "cpuMs": 6812,
-          "peakMiB": 198.015625
-        },
-        "v92": {
-          "wallMs": 3683.2305,
-          "cpuMs": 3890,
-          "peakMiB": 172.4609375
+          "wallMs": 4783.9507,
+          "cpuMs": 5000,
+          "peakMiB": 198.3515625
         },
         "v9": {
-          "wallMs": 6507.6056,
-          "cpuMs": 6594,
-          "peakMiB": 198.62109375
+          "wallMs": 5412.443,
+          "cpuMs": 5703,
+          "peakMiB": 198.390625
+        },
+        "v91": {
+          "wallMs": 5575.0769,
+          "cpuMs": 5797,
+          "peakMiB": 199.05859375
+        },
+        "v92": {
+          "wallMs": 2272.9657,
+          "cpuMs": 2422,
+          "peakMiB": 174.328125
         }
       },
       "scores": {
@@ -447,36 +567,6 @@
           "missedChanges": 11,
           "meanSignedDelayMs": 3.550576516484631
         },
-        "v92": {
-          "annotatedSeconds": 256.74,
-          "root": 0.663654540261224,
-          "exact": 0.3232167432681571,
-          "precision": 0.36369958275382475,
-          "recall": 0.3232167432681571,
-          "F1": 0.3422652518581048,
-          "bass": 0,
-          "bassSeconds": 86.76000000000003,
-          "coverage": 0.8886915426761183,
-          "boundaryF1": 0.5344827586206896,
-          "falseChanges": 96,
-          "missedChanges": 12,
-          "meanSignedDelayMs": -5.333333333336137
-        },
-        "expert92": {
-          "annotatedSeconds": 256.74,
-          "root": 0.6636545402612238,
-          "exact": 0.35891044117265203,
-          "precision": 0.40386390995897686,
-          "recall": 0.35891044117265203,
-          "F1": 0.38006252801249474,
-          "bass": 0.2381358536960201,
-          "bassSeconds": 86.76000000000003,
-          "coverage": 0.8886915426761183,
-          "boundaryF1": 0.5,
-          "falseChanges": 112,
-          "missedChanges": 12,
-          "meanSignedDelayMs": -5.333333333336137
-        },
         "v9": {
           "annotatedSeconds": 256.74,
           "root": 0.6609955597102124,
@@ -491,6 +581,66 @@
           "falseChanges": 96,
           "missedChanges": 12,
           "meanSignedDelayMs": -5.333333333336137
+        },
+        "v91": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6596660694347068,
+          "exact": 0.32255199813040425,
+          "precision": 0.36596273731100565,
+          "recall": 0.32255199813040425,
+          "F1": 0.342888847789902,
+          "bass": 0,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8813793461608369,
+          "boundaryF1": 0.5309734513274337,
+          "falseChanges": 92,
+          "missedChanges": 14,
+          "meanSignedDelayMs": 3.4444444444417153
+        },
+        "expert91": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6607436267857282,
+          "exact": 0.343569881420745,
+          "precision": 0.38980931753992937,
+          "recall": 0.343569881420745,
+          "F1": 0.36523190511455056,
+          "bass": 0.28838393712018906,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8813793461608369,
+          "boundaryF1": 0.32891246684350134,
+          "falseChanges": 241,
+          "missedChanges": 12,
+          "meanSignedDelayMs": 0.02451532175374824
+        },
+        "v92": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6623250499857183,
+          "exact": 0.32255199813040425,
+          "precision": 0.36596273731100565,
+          "recall": 0.32255199813040425,
+          "F1": 0.342888847789902,
+          "bass": 0,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8813793461608369,
+          "boundaryF1": 0.5309734513274337,
+          "falseChanges": 92,
+          "missedChanges": 14,
+          "meanSignedDelayMs": 3.4444444444417153
+        },
+        "expert92": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6623250499857183,
+          "exact": 0.35595803796317943,
+          "precision": 0.40386473714602233,
+          "recall": 0.35595803796317943,
+          "F1": 0.37840113285983634,
+          "bass": 0.27464269248501655,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8813793461608369,
+          "boundaryF1": 0.4979253112033195,
+          "falseChanges": 107,
+          "missedChanges": 14,
+          "meanSignedDelayMs": 3.4444444444417153
         }
       },
       "reference": "annotation externe",
@@ -498,28 +648,33 @@
     },
     {
       "name": "Schubert_D911-06_SC06",
-      "category": "SWD voix et piano rÃ©servÃ©",
+      "category": "SWD voix et piano réservé",
       "pcmSha256": "b8d26562fa21d5517401096c3c42b0ceb83cf9ff5cea03b5436797e896fa297f",
       "resources": {
         "v51": {
-          "wallMs": 3056.9271,
-          "cpuMs": 3172,
-          "peakMiB": 164.47265625
+          "wallMs": 2358.361,
+          "cpuMs": 2500,
+          "peakMiB": 164.71875
         },
         "v8": {
-          "wallMs": 6297.5069,
-          "cpuMs": 6469,
-          "peakMiB": 189.03125
-        },
-        "v92": {
-          "wallMs": 3696.6585,
-          "cpuMs": 3875,
-          "peakMiB": 165.6015625
+          "wallMs": 4915.0524000000005,
+          "cpuMs": 5187,
+          "peakMiB": 189.71484375
         },
         "v9": {
-          "wallMs": 6655.734,
-          "cpuMs": 6860,
-          "peakMiB": 189.6875
+          "wallMs": 4999.529500000001,
+          "cpuMs": 5250,
+          "peakMiB": 189.2578125
+        },
+        "v91": {
+          "wallMs": 3992.1117,
+          "cpuMs": 4234,
+          "peakMiB": 190.58984375
+        },
+        "v92": {
+          "wallMs": 2379.3522000000003,
+          "cpuMs": 2531,
+          "peakMiB": 166.69921875
         }
       },
       "scores": {
@@ -553,6 +708,51 @@
           "missedChanges": 8,
           "meanSignedDelayMs": 26.216831187711385
         },
+        "v9": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6424230199025087,
+          "exact": 0.3930468447690111,
+          "precision": 0.3989659312281973,
+          "recall": 0.39304684476901114,
+          "F1": 0.39598426993083236,
+          "bass": 0,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.6594594594594595,
+          "falseChanges": 50,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 27.73770491802826
+        },
+        "v91": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6424230199025087,
+          "exact": 0.3930468447690111,
+          "precision": 0.3989659312281973,
+          "recall": 0.39304684476901114,
+          "F1": 0.39598426993083236,
+          "bass": 0,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.6594594594594595,
+          "falseChanges": 50,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 27.73770491802826
+        },
+        "expert91": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6529466073807967,
+          "exact": 0.45233403572378594,
+          "precision": 0.45914595725811397,
+          "recall": 0.45233403572378594,
+          "F1": 0.4557145421335602,
+          "bass": 0.5878947021349309,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.4,
+          "falseChanges": 186,
+          "missedChanges": 9,
+          "meanSignedDelayMs": 25.851511018965525
+        },
         "v92": {
           "annotatedSeconds": 238.99102083333332,
           "root": 0.6858667720169754,
@@ -582,21 +782,6 @@
           "falseChanges": 89,
           "missedChanges": 11,
           "meanSignedDelayMs": 26.582010582006838
-        },
-        "v9": {
-          "annotatedSeconds": 238.99102083333332,
-          "root": 0.6424230199025087,
-          "exact": 0.3930468447690111,
-          "precision": 0.3989659312281973,
-          "recall": 0.39304684476901114,
-          "F1": 0.39598426993083236,
-          "bass": 0,
-          "bassSeconds": 81,
-          "coverage": 0.9851639300604826,
-          "boundaryF1": 0.6594594594594595,
-          "falseChanges": 50,
-          "missedChanges": 13,
-          "meanSignedDelayMs": 27.73770491802826
         }
       },
       "reference": "annotation externe",
@@ -608,24 +793,29 @@
       "pcmSha256": "44204c687b83686db266ad942b0be85962c2633968b9985313c6082e495780a3",
       "resources": {
         "v51": {
-          "wallMs": 2243.8735,
-          "cpuMs": 2343,
-          "peakMiB": 136.27734375
+          "wallMs": 1823.4932000000001,
+          "cpuMs": 1954,
+          "peakMiB": 136.5703125
         },
         "v8": {
-          "wallMs": 4808.5086,
-          "cpuMs": 4939,
-          "peakMiB": 166.16015625
-        },
-        "v92": {
-          "wallMs": 2823.2617,
-          "cpuMs": 2937,
-          "peakMiB": 144.74609375
+          "wallMs": 3789.8485,
+          "cpuMs": 4109,
+          "peakMiB": 167.31640625
         },
         "v9": {
-          "wallMs": 4993.3424,
-          "cpuMs": 5172,
-          "peakMiB": 150.94140625
+          "wallMs": 4009.5407,
+          "cpuMs": 4250,
+          "peakMiB": 167.328125
+        },
+        "v91": {
+          "wallMs": 3032.4759999999997,
+          "cpuMs": 3203,
+          "peakMiB": 151.7890625
+        },
+        "v92": {
+          "wallMs": 1756.2466,
+          "cpuMs": 1938,
+          "peakMiB": 146.78515625
         }
       },
       "scores": {
@@ -659,36 +849,6 @@
           "missedChanges": 12,
           "meanSignedDelayMs": 5.116274972657943
         },
-        "v92": {
-          "annotatedSeconds": 179.8,
-          "root": 0.6069632925472755,
-          "exact": 0.37385242862439816,
-          "precision": 0.38462829589843817,
-          "recall": 0.37385242862439816,
-          "F1": 0.3791638149532577,
-          "bass": 0,
-          "bassSeconds": 50.45999999999996,
-          "coverage": 0.9719836855765664,
-          "boundaryF1": 0.587360594795539,
-          "falseChanges": 83,
-          "missedChanges": 28,
-          "meanSignedDelayMs": 15.054852320671907
-        },
-        "expert92": {
-          "annotatedSeconds": 179.8,
-          "root": 0.6069632925472755,
-          "exact": 0.3723841305153881,
-          "precision": 0.3831176757812506,
-          "recall": 0.3723841305153881,
-          "F1": 0.3776746564782161,
-          "bass": 0.1904875148632582,
-          "bassSeconds": 50.45999999999996,
-          "coverage": 0.9719836855765664,
-          "boundaryF1": 0.5745454545454546,
-          "falseChanges": 89,
-          "missedChanges": 28,
-          "meanSignedDelayMs": 15.054852320671907
-        },
         "v9": {
           "annotatedSeconds": 179.8,
           "root": 0.5859695958472384,
@@ -703,6 +863,66 @@
           "falseChanges": 83,
           "missedChanges": 28,
           "meanSignedDelayMs": 15.054852320671907
+        },
+        "v91": {
+          "annotatedSeconds": 179.8,
+          "root": 0.5859695958472384,
+          "exact": 0.3670967741935491,
+          "precision": 0.3780471041055726,
+          "recall": 0.3670967741935491,
+          "F1": 0.37249147836294344,
+          "bass": 0,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9710344827586207,
+          "boundaryF1": 0.5895522388059702,
+          "falseChanges": 82,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 17.215189873414534
+        },
+        "expert91": {
+          "annotatedSeconds": 179.8,
+          "root": 0.5962360674007242,
+          "exact": 0.3541898554213771,
+          "precision": 0.364755177813208,
+          "recall": 0.3541898554213771,
+          "F1": 0.35939488478726156,
+          "bass": 0.34836510301017615,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9710344827586207,
+          "boundaryF1": 0.4345679012345679,
+          "falseChanges": 210,
+          "missedChanges": 19,
+          "meanSignedDelayMs": 7.305698807215655
+        },
+        "v92": {
+          "annotatedSeconds": 179.8,
+          "root": 0.6069632925472755,
+          "exact": 0.37385242862439816,
+          "precision": 0.3850042766373418,
+          "recall": 0.37385242862439816,
+          "F1": 0.379346411130425,
+          "bass": 0,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9710344827586207,
+          "boundaryF1": 0.5895522388059702,
+          "falseChanges": 82,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 17.215189873414534
+        },
+        "expert92": {
+          "annotatedSeconds": 179.8,
+          "root": 0.6069632925472755,
+          "exact": 0.3723841305153881,
+          "precision": 0.38349217986314826,
+          "recall": 0.3723841305153881,
+          "F1": 0.3778565355124652,
+          "bass": 0.1904875148632582,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9710344827586207,
+          "boundaryF1": 0.5766423357664233,
+          "falseChanges": 88,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 17.215189873414534
         }
       },
       "reference": "annotation externe",
@@ -714,24 +934,29 @@
       "pcmSha256": "ea6bef8d1763101cb31d1c60744a2838151193b72cb409f434583c3caefcf884",
       "resources": {
         "v51": {
-          "wallMs": 2311.5213,
-          "cpuMs": 2407,
-          "peakMiB": 137.08203125
+          "wallMs": 1776.0589,
+          "cpuMs": 1844,
+          "peakMiB": 138.0859375
         },
         "v8": {
-          "wallMs": 5424.993799999999,
-          "cpuMs": 5688,
-          "peakMiB": 168.32421875
-        },
-        "v92": {
-          "wallMs": 2874.3102,
-          "cpuMs": 3047,
-          "peakMiB": 146.29296875
+          "wallMs": 3755.6431000000002,
+          "cpuMs": 4109,
+          "peakMiB": 168.578125
         },
         "v9": {
-          "wallMs": 5261.9768,
-          "cpuMs": 5485,
-          "peakMiB": 167.7890625
+          "wallMs": 3832.834,
+          "cpuMs": 4125,
+          "peakMiB": 169.90234375
+        },
+        "v91": {
+          "wallMs": 3045.4932000000003,
+          "cpuMs": 3251,
+          "peakMiB": 154.51171875
+        },
+        "v92": {
+          "wallMs": 1882.2292,
+          "cpuMs": 2000,
+          "peakMiB": 148.01953125
         }
       },
       "scores": {
@@ -765,6 +990,51 @@
           "missedChanges": 13,
           "meanSignedDelayMs": 6.934106111917408
         },
+        "v9": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5480615254951537,
+          "exact": 0.3425902514398092,
+          "precision": 0.3560334004846577,
+          "recall": 0.34259025143980926,
+          "F1": 0.3491824871860954,
+          "bass": 0,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5534591194968553,
+          "falseChanges": 123,
+          "missedChanges": 19,
+          "meanSignedDelayMs": 6.272727272723395
+        },
+        "v91": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5480615254951537,
+          "exact": 0.3425902514398092,
+          "precision": 0.3560334004846577,
+          "recall": 0.34259025143980926,
+          "F1": 0.3491824871860954,
+          "bass": 0,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5534591194968553,
+          "falseChanges": 123,
+          "missedChanges": 19,
+          "meanSignedDelayMs": 6.272727272723395
+        },
+        "expert91": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5424412305000297,
+          "exact": 0.2861078120192202,
+          "precision": 0.29733460537865003,
+          "recall": 0.2861078120192202,
+          "F1": 0.29161319385001694,
+          "bass": 0.29180949868419137,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.45320197044334976,
+          "falseChanges": 207,
+          "missedChanges": 15,
+          "meanSignedDelayMs": 2.3486749815864885
+        },
         "v92": {
           "annotatedSeconds": 189.84,
           "root": 0.5582666104789998,
@@ -794,21 +1064,6 @@
           "falseChanges": 135,
           "missedChanges": 18,
           "meanSignedDelayMs": 2.9812734082368797
-        },
-        "v9": {
-          "annotatedSeconds": 189.84,
-          "root": 0.5480615254951537,
-          "exact": 0.3425902514398092,
-          "precision": 0.3560334004846577,
-          "recall": 0.34259025143980926,
-          "F1": 0.3491824871860954,
-          "bass": 0,
-          "bassSeconds": 52.52000000000004,
-          "coverage": 0.9622418879056047,
-          "boundaryF1": 0.5534591194968553,
-          "falseChanges": 123,
-          "missedChanges": 19,
-          "meanSignedDelayMs": 6.272727272723395
         }
       },
       "reference": "annotation externe",

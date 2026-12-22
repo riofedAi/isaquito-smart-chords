@@ -36,8 +36,8 @@ Les sorties externes facultatives swaram et chordnet désignent des JSON archiv�
 
 ## Architecture
 
-Le worker public/v92-worker.mjs appelle public/astra/v92.mjs. Une seule extraction spectrale alimente les triades structurelles V5.1, la politique de racines et la fusion locale des indices d’extensions et de basse. Les modes Simplifié et Expert partagent les mêmes observations. Le mode Expert peut se tromper sur les extensions et renversements. Les indices ne sont pas des probabilités calibrées.
+Le worker public/v92-worker.mjs appelle public/astra/v92.mjs. Une seule extraction spectrale alimente les triades structurelles V9.1, la politique de racines et la fusion locale des indices d’extensions et de basse. Les modes Simplifié et Expert partagent les mêmes observations. Le mode Expert peut se tromper sur les extensions et renversements. Les indices ne sont pas des probabilités calibrées.
 
 Les modules historiques restent disponibles. Le rapport précise ce qui a réellement été comparé et les conditions de réutilisation des données.
 
-Pour vérifier la correction de l’attaque initiale, exécuter `node tests-start-repair.mjs`.
+Pour vérifier la correction de l’attaque initiale, exécuter `node tests-v91-baseline.mjs`. Le moteur original V9.1 est conservé dans public/astra/v91-engine/.

@@ -4,7 +4,8 @@ import { estimateRhythm } from "./rhythm.mjs";
 import { NOTES, TEMPLATES } from "./dsp.mjs";
 import { applyPolicy } from "./root-policy.mjs";
 import { rootPolicy } from "./root-config.mjs";
-import { repairInitialTransient } from "./start-repair.mjs";
+import { extract as extract91 } from "./v91-engine/studio.mjs";
+import { triads as triads91 } from "./v91-engine/v4.mjs";
 
 const dict = new Map(TEMPLATES.map(t => [t.id, t]));
 const richSuffixes = new Set(["7","maj7","m7","6","m6","add9","madd9","sus2","sus4","7sus4"]);
@@ -75,14 +76,29 @@ export function fuse(frames, anchors, duration) {
   return expert;
 }
 
+export function structural91(frames, duration) {
+  const seen = Array(12).fill(0);
+  for (const f of frames) {
+    if (f.db < -55) continue;
+    const peak = Math.max(...f.chroma);
+    if (peak) for (let n=0; n<12; n++) if (f.chroma[n] >= peak*.30) seen[n]++;
+  }
+  // Like V9.1's global single-pitch guard, abstain on a lone pitch.
+  return seen.filter(n=>n>=2).length < 2
+    ? [{id:"N",start:0,end:duration,duration}]
+    : triads91(frames, duration, "context", true);
+}
+
 export function analyzeV92(pcm, progress = () => {}) {
   if (!(pcm instanceof Float32Array) || pcm.length < 24000 || pcm.length > 48000*900)
     throw RangeError("PCM mono 48 kHz de 0,5 à 900 s requis.");
   const duration = pcm.length/48000;
   // One shared spectral pass. No historical V6/V8 decoder or remote model is run.
-  const frames = extract(pcm, 48000, p => progress(Math.floor(p*.85)));
+  const frames = extract91(pcm, 48000, p => progress(Math.floor(p*.85)), true);
   const baseline = triads(frames, duration, "context");
-  const simple = repairInitialTransient(frames, applyPolicy(frames, baseline, rootPolicy));
+  // Exact structural decoder and attack weighting from the supplied V9.1.
+  const anchors91 = structural91(frames, duration);
+  const simple = applyPolicy(frames, anchors91, rootPolicy);
   const expert = fuse(frames, simple, duration);
   const rhythm = estimateRhythm(pcm, 48000, true);
   const wave = Array.from({length:420}, (_,i) => {
@@ -93,5 +109,5 @@ export function analyzeV92(pcm, progress = () => {}) {
   const peak=Math.max(...wave)||1;
   progress(100);
   return { version:"9.2-experimental", duration, sr:48000, key:estimateKey(frames), rhythm,
-    segments:simple, profiles:{v92:simple, expert92:expert, v51:baseline}, wave:wave.map(v=>v/peak) };
+    segments:simple, profiles:{v92:simple, expert92:expert, v91:anchors91, v51:baseline}, wave:wave.map(v=>v/peak) };
 }

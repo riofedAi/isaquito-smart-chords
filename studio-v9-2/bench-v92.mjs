@@ -83,14 +83,14 @@ try {
   for(const entry of entries){
     console.log("Analyse",entry.name);
     const series={}, resources={};
-    for(const engine of ["v51","v8","v9","v92"]){
+    for(const engine of ["v51","v8","v9","v91","v92"]){
       const dest=path.join(tmp,engine+".json");
       const p=spawnSync(process.execPath,["bench-worker.mjs",engine,entry.pcm,dest],{encoding:"utf8",maxBuffer:10e6});
       if(p.status!==0)throw Error(p.stderr||p.error?.message||"worker failed");
       const r=JSON.parse(fs.readFileSync(dest,"utf8"));
       series[engine]=r.segments.map(normalize);
       resources[engine]={wallMs:r.wallMs,cpuMs:r.cpuMs,peakMiB:r.peakMiB};
-      if(r.expert) series.expert92=r.expert.map(normalize);
+      if(r.expert) series[engine==="v91"?"expert91":"expert92"]=r.expert.map(normalize);
     }
     const truth=readRef(entry);
     if(truth.length)series.reference=truth;
