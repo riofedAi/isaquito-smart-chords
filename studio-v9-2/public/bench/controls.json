@@ -1,0 +1,116 @@
+{
+  "resources": [
+    {
+      "song": "refais-ma-vie",
+      "v": "v51",
+      "ms": 3424.972114,
+      "cpuMs": 3611.019,
+      "rss": 105.17578125
+    },
+    {
+      "song": "refais-ma-vie",
+      "v": "v6",
+      "ms": 6235.61049,
+      "cpuMs": 6487.623,
+      "rss": 106.64453125
+    },
+    {
+      "song": "refais-ma-vie",
+      "v": "v7",
+      "ms": 6291.339928,
+      "cpuMs": 6533.632,
+      "rss": 105.265625
+    },
+    {
+      "song": "refais-ma-vie",
+      "v": "v8",
+      "ms": 6388.366184,
+      "cpuMs": 6666.463,
+      "rss": 107.8671875
+    },
+    {
+      "song": "refais-ma-vie",
+      "v": "v9",
+      "ms": 6241.119183,
+      "cpuMs": 6508.655,
+      "rss": 105.9921875
+    },
+    {
+      "song": "il-nous-appartient-tous",
+      "v": "v51",
+      "ms": 1695.989011,
+      "cpuMs": 1831.611,
+      "rss": 74.80078125
+    },
+    {
+      "song": "il-nous-appartient-tous",
+      "v": "v6",
+      "ms": 2919.771241,
+      "cpuMs": 3107.407,
+      "rss": 82.7890625
+    },
+    {
+      "song": "il-nous-appartient-tous",
+      "v": "v7",
+      "ms": 2906.800727,
+      "cpuMs": 3105.775,
+      "rss": 83.12890625
+    },
+    {
+      "song": "il-nous-appartient-tous",
+      "v": "v8",
+      "ms": 3002.45029,
+      "cpuMs": 3202.659,
+      "rss": 84.05078125
+    },
+    {
+      "song": "il-nous-appartient-tous",
+      "v": "v9",
+      "ms": 3228.73193,
+      "cpuMs": 3451.22,
+      "rss": 84.12890625
+    }
+  ],
+  "tests": [
+    {
+      "chart": "B Bsus4 B",
+      "structure": "B@0.000",
+      "expert": "B@0.000 Bsus4@2.007 B@3.969"
+    },
+    {
+      "chart": "B Bsus2 E",
+      "structure": "B@0.000 E@3.925",
+      "expert": "B@0.000 Bsus2@2.029 E@3.997"
+    },
+    {
+      "chart": "E Emaj7 B",
+      "structure": "E@0.000 B@4.096",
+      "expert": "E@0.000 Emaj7@2.008 B@4.096"
+    },
+    {
+      "chart": "F# F#7",
+      "structure": "F#@0.000",
+      "expert": "F#@0.000 F#7@1.968"
+    },
+    {
+      "chart": "E Em6 E",
+      "structure": "E@0.000 Em@2.048 E@4.096",
+      "expert": "E@0.000 Em6@2.005 E@4.096"
+    },
+    {
+      "chart": "arpège",
+      "structure": "B@0.000",
+      "expert": "B@0.000"
+    },
+    {
+      "chart": "note seule",
+      "structure": "N@0.000",
+      "expert": "N@0.000"
+    },
+    {
+      "chart": "silence",
+      "structure": "N@0.000",
+      "expert": "N@0.000"
+    }
+  ]
+}

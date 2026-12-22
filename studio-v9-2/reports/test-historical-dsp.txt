@@ -1,0 +1,85 @@
+
+==============================================
+        ISAQUITO SMART CHORDS
+        TESTS DSP - VERSION 0.1.0
+==============================================
+
+Node.js : v26.5.0
+Plateforme : win32
+Architecture : x64
+Fréquence : 48000 Hz
+FFT : 8192
+Avancement : 2048
+Profils nominaux : 240
+
+RÉSULTATS PAR CATÉGORIE
+
+┌─────────┬─────────────────────────┬───────┬─────────┬────────┬───────────┐
+│ (index) │ categorie               │ tests │ reussis │ echecs │ taux      │
+├─────────┼─────────────────────────┼───────┼─────────┼────────┼───────────┤
+│ 0       │ 'Mathématiques'         │ 8     │ 8       │ 0      │ '100.00%' │
+│ 1       │ 'Notation'              │ 4     │ 4       │ 0      │ '100.00%' │
+│ 2       │ 'Validation'            │ 8     │ 8       │ 0      │ '100.00%' │
+│ 3       │ 'FFT'                   │ 3     │ 3       │ 0      │ '100.00%' │
+│ 4       │ 'Dictionnaire'          │ 6     │ 6       │ 0      │ '100.00%' │
+│ 5       │ 'Classification idéale' │ 240   │ 240     │ 0      │ '100.00%' │
+│ 6       │ 'Audio 240 profils'     │ 240   │ 240     │ 0      │ '100.00%' │
+│ 7       │ 'Rejet'                 │ 9     │ 9       │ 0      │ '100.00%' │
+│ 8       │ 'Registres majeurs'     │ 36    │ 36      │ 0      │ '100.00%' │
+│ 9       │ 'Registres mineurs'     │ 36    │ 36      │ 0      │ '100.00%' │
+│ 10      │ 'Voicings'              │ 6     │ 6       │ 0      │ '100.00%' │
+│ 11      │ 'Extensions'            │ 4     │ 4       │ 0      │ '100.00%' │
+│ 12      │ 'Ambiguïtés'            │ 5     │ 5       │ 0      │ '100.00%' │
+│ 13      │ 'Harmoniques'           │ 3     │ 3       │ 0      │ '100.00%' │
+│ 14      │ 'Bruit'                 │ 8     │ 8       │ 0      │ '100.00%' │
+│ 15      │ 'Accordage'             │ 3     │ 3       │ 0      │ '100.00%' │
+│ 16      │ 'Échantillonnage'       │ 1     │ 1       │ 0      │ '100.00%' │
+│ 17      │ 'Stabilisation'         │ 3     │ 3       │ 0      │ '100.00%' │
+│ 18      │ 'Transitions'           │ 4     │ 4       │ 0      │ '100.00%' │
+└─────────┴─────────────────────────┴───────┴─────────┴────────┴───────────┘
+
+TRANSITIONS AUDIO SYNTHÉTIQUES
+
+┌─────────┬─────────────┬──────────────────────┬──────────────────────┬─────────────┐
+│ (index) │ transition  │ premierAccordDetecte │ delaiAlgorithmiqueMs │ changements │
+├─────────┼─────────────┼──────────────────────┼──────────────────────┼─────────────┤
+│ 0       │ 'C vers G'  │ true                 │ '194.67'             │ 'C -> G'    │
+│ 1       │ 'G vers Am' │ true                 │ '194.67'             │ 'G -> Am'   │
+│ 2       │ 'Am vers F' │ true                 │ '194.67'             │ 'Am -> F'   │
+│ 3       │ 'F vers C'  │ true                 │ '194.67'             │ 'F -> C'    │
+└─────────┴─────────────┴──────────────────────┴──────────────────────┴─────────────┘
+
+MICROBENCHMARK DSP
+
+┌─────────┬─────────────────┬──────────┐
+│ (index) │ mesure          │ valeur   │
+├─────────┼─────────────────┼──────────┤
+│ 0       │ 'iterations'    │ 1000     │
+│ 1       │ 'meanMs'        │ 0.5776   │
+│ 2       │ 'medianMs'      │ 0.5174   │
+│ 3       │ 'p95Ms'         │ 0.9027   │
+│ 4       │ 'p99Ms'         │ 1.1539   │
+│ 5       │ 'maximumMs'     │ 1.5495   │
+│ 6       │ 'elapsedMs'     │ 579.2135 │
+│ 7       │ 'cpuUserMs'     │ 547      │
+│ 8       │ 'cpuSystemMs'   │ 31       │
+│ 9       │ 'rssBeforeMiB'  │ 59.0469  │
+│ 10      │ 'rssAfterMiB'   │ 63.0977  │
+│ 11      │ 'heapUsedMiB'   │ 6.7441   │
+│ 12      │ 'frameWindowMs' │ 170.6667 │
+│ 13      │ 'frameHopMs'    │ 42.6667  │
+└─────────┴─────────────────┴──────────┘
+
+==============================================
+RÉSULTAT GLOBAL
+==============================================
+Tests exécutés : 627
+Tests réussis : 627
+Échecs : 0
+Taux de réussite de la suite : 100.00%
+
+Ce taux concerne uniquement les tests de cette suite.
+Il ne représente pas la précision sur des instruments réels.
+La mémoire mesurée inclut le processus Node.js.
+Les délais de transition sont algorithmiques et synthétiques.
+Ils ne mesurent pas la latence physique microphone-écran.

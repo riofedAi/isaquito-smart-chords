@@ -1,0 +1,272 @@
+[
+  {
+    "name": "refais-ma-vie",
+    "cost": {
+      "spectre": {
+        "wallMs": 2902.6364999999996,
+        "cpuMs": 2968,
+        "rssMiB": 129.07421875
+      },
+      "triades": {
+        "wallMs": 25.93020000000024,
+        "cpuMs": 31,
+        "rssMiB": 129.91796875
+      },
+      "politique": {
+        "wallMs": 8.511700000000019,
+        "cpuMs": 16,
+        "rssMiB": 130.0625
+      },
+      "fusion": {
+        "wallMs": 24.666299999999865,
+        "cpuMs": 63,
+        "rssMiB": 130.63671875
+      },
+      "rythme": {
+        "wallMs": 790.2067000000002,
+        "cpuMs": 828,
+        "rssMiB": 139.0390625
+      }
+    }
+  },
+  {
+    "name": "il-nous-appartient-tous",
+    "cost": {
+      "spectre": {
+        "wallMs": 1390.2800000000002,
+        "cpuMs": 1469,
+        "rssMiB": 103.31640625
+      },
+      "triades": {
+        "wallMs": 13.601000000000568,
+        "cpuMs": 31,
+        "rssMiB": 104.54296875
+      },
+      "politique": {
+        "wallMs": 5.6469999999999345,
+        "cpuMs": 0,
+        "rssMiB": 104.6015625
+      },
+      "fusion": {
+        "wallMs": 14.289800000000469,
+        "cpuMs": 31,
+        "rssMiB": 103.43359375
+      },
+      "rythme": {
+        "wallMs": 409.1932999999999,
+        "cpuMs": 469,
+        "rssMiB": 103.625
+      }
+    }
+  },
+  {
+    "name": "HereComesTheSun",
+    "cost": {
+      "spectre": {
+        "wallMs": 2372.8715,
+        "cpuMs": 2437,
+        "rssMiB": 139.3359375
+      },
+      "triades": {
+        "wallMs": 29.404899999999543,
+        "cpuMs": 47,
+        "rssMiB": 139.4609375
+      },
+      "politique": {
+        "wallMs": 9.318600000000515,
+        "cpuMs": 15,
+        "rssMiB": 139.48828125
+      },
+      "fusion": {
+        "wallMs": 14.717099999999846,
+        "cpuMs": 31,
+        "rssMiB": 140.29296875
+      },
+      "rythme": {
+        "wallMs": 610.9592000000011,
+        "cpuMs": 673,
+        "rssMiB": 139.66796875
+      }
+    }
+  },
+  {
+    "name": "ObLaDiObLaDa",
+    "cost": {
+      "spectre": {
+        "wallMs": 2326.7281999999996,
+        "cpuMs": 2250,
+        "rssMiB": 157.03125
+      },
+      "triades": {
+        "wallMs": 17.057199999999284,
+        "cpuMs": 16,
+        "rssMiB": 157.46484375
+      },
+      "politique": {
+        "wallMs": 10.678499999999985,
+        "cpuMs": 15,
+        "rssMiB": 157.04296875
+      },
+      "fusion": {
+        "wallMs": 14.266999999999825,
+        "cpuMs": 16,
+        "rssMiB": 157.328125
+      },
+      "rythme": {
+        "wallMs": 613.6486000000004,
+        "cpuMs": 594,
+        "rssMiB": 157.55859375
+      }
+    }
+  },
+  {
+    "name": "PennyLane",
+    "cost": {
+      "spectre": {
+        "wallMs": 2128.9025,
+        "cpuMs": 2093,
+        "rssMiB": 154.67578125
+      },
+      "triades": {
+        "wallMs": 17.449899999999616,
+        "cpuMs": 31,
+        "rssMiB": 154.72265625
+      },
+      "politique": {
+        "wallMs": 9.052299999999377,
+        "cpuMs": 16,
+        "rssMiB": 154.73828125
+      },
+      "fusion": {
+        "wallMs": 15.038099999999758,
+        "cpuMs": 31,
+        "rssMiB": 155.72265625
+      },
+      "rythme": {
+        "wallMs": 622.1809999999987,
+        "cpuMs": 641,
+        "rssMiB": 155.171875
+      }
+    }
+  },
+  {
+    "name": "Schubert_D911-06_HU33",
+    "cost": {
+      "spectre": {
+        "wallMs": 2838.984099999998,
+        "cpuMs": 2781,
+        "rssMiB": 183.3515625
+      },
+      "triades": {
+        "wallMs": 25.552299999999377,
+        "cpuMs": 62,
+        "rssMiB": 183.37109375
+      },
+      "politique": {
+        "wallMs": 9.671699999998964,
+        "cpuMs": 0,
+        "rssMiB": 183.125
+      },
+      "fusion": {
+        "wallMs": 15.096300000001065,
+        "cpuMs": 32,
+        "rssMiB": 183.33984375
+      },
+      "rythme": {
+        "wallMs": 818.6118999999999,
+        "cpuMs": 875,
+        "rssMiB": 183.73046875
+      }
+    }
+  },
+  {
+    "name": "Schubert_D911-06_SC06",
+    "cost": {
+      "spectre": {
+        "wallMs": 3034.9689,
+        "cpuMs": 2938,
+        "rssMiB": 176.54296875
+      },
+      "triades": {
+        "wallMs": 37.93110000000161,
+        "cpuMs": 31,
+        "rssMiB": 176.78125
+      },
+      "politique": {
+        "wallMs": 12.29279999999926,
+        "cpuMs": 0,
+        "rssMiB": 176.94140625
+      },
+      "fusion": {
+        "wallMs": 17.86830000000191,
+        "cpuMs": 31,
+        "rssMiB": 178.13671875
+      },
+      "rythme": {
+        "wallMs": 762.0142000000014,
+        "cpuMs": 766,
+        "rssMiB": 176.8828125
+      }
+    }
+  },
+  {
+    "name": "Schubert_D911-07_HU33",
+    "cost": {
+      "spectre": {
+        "wallMs": 2310.4506,
+        "cpuMs": 2360,
+        "rssMiB": 188.890625
+      },
+      "triades": {
+        "wallMs": 15.626400000001013,
+        "cpuMs": 15,
+        "rssMiB": 189.43359375
+      },
+      "politique": {
+        "wallMs": 7.526699999998527,
+        "cpuMs": 16,
+        "rssMiB": 189.19921875
+      },
+      "fusion": {
+        "wallMs": 6.877199999998993,
+        "cpuMs": 0,
+        "rssMiB": 189.19921875
+      },
+      "rythme": {
+        "wallMs": 578.148000000001,
+        "cpuMs": 609,
+        "rssMiB": 189.3203125
+      }
+    }
+  },
+  {
+    "name": "Schubert_D911-07_SC06",
+    "cost": {
+      "spectre": {
+        "wallMs": 2126.220300000001,
+        "cpuMs": 2063,
+        "rssMiB": 190.125
+      },
+      "triades": {
+        "wallMs": 15.882000000001426,
+        "cpuMs": 32,
+        "rssMiB": 190.53125
+      },
+      "politique": {
+        "wallMs": 11.170600000001286,
+        "cpuMs": 0,
+        "rssMiB": 190.53125
+      },
+      "fusion": {
+        "wallMs": 6.975099999999657,
+        "cpuMs": 15,
+        "rssMiB": 190.53125
+      },
+      "rythme": {
+        "wallMs": 647.390800000001,
+        "cpuMs": 656,
+        "rssMiB": 190.37109375
+      }
+    }
+  }
+]

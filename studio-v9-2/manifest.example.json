@@ -1,0 +1,8 @@
+[
+  {
+    "name": "exemple",
+    "category": "piano et voix",
+    "pcm": "chemin/vers/audio-mono-48k.f32",
+    "reference": "chemin/vers/annotations.csv"
+  }
+]

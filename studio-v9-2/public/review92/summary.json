@@ -1,0 +1,818 @@
+{
+  "machine": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v26.5.0",
+    "cpu": "AMD Ryzen 7 5700U with Radeon Graphics         "
+  },
+  "rows": [
+    {
+      "name": "refais-ma-vie",
+      "category": "voix et accompagnement personnel",
+      "pcmSha256": "dff87255c1d5c6fd80cb29ea742855c3c5cf7e54426c45201f3ee68d88a50f99",
+      "resources": {
+        "v51": {
+          "wallMs": 2977.729,
+          "cpuMs": 3094,
+          "peakMiB": 124.9453125
+        },
+        "v8": {
+          "wallMs": 6196.7075,
+          "cpuMs": 6343,
+          "peakMiB": 138.76953125
+        },
+        "v91": {
+          "wallMs": 5131.5668000000005,
+          "cpuMs": 5328,
+          "peakMiB": 139.85546875
+        },
+        "v92": {
+          "wallMs": 2990.9265,
+          "cpuMs": 3188,
+          "peakMiB": 133.74609375
+        }
+      },
+      "scores": {},
+      "reference": "aucune",
+      "external": [
+        "swaram",
+        "chordnet"
+      ]
+    },
+    {
+      "name": "il-nous-appartient-tous",
+      "category": "voix et accompagnement personnel",
+      "pcmSha256": "8c796fffc4cdef7af6ee86c5ccc80f725c0a66aa47e37b388536022907744e56",
+      "resources": {
+        "v51": {
+          "wallMs": 1059.9593,
+          "cpuMs": 1111,
+          "peakMiB": 87.63671875
+        },
+        "v8": {
+          "wallMs": 2320.2343,
+          "cpuMs": 2485,
+          "peakMiB": 99.8359375
+        },
+        "v91": {
+          "wallMs": 2341.2936,
+          "cpuMs": 2594,
+          "peakMiB": 99.8828125
+        },
+        "v92": {
+          "wallMs": 1439.2002,
+          "cpuMs": 1563,
+          "peakMiB": 88.87109375
+        }
+      },
+      "scores": {},
+      "reference": "aucune",
+      "external": [
+        "swaram",
+        "chordnet"
+      ]
+    },
+    {
+      "name": "HereComesTheSun",
+      "category": "FMP développement voix et groupe",
+      "pcmSha256": "911ba13e4a758586593d7fb020e4b4d74db4e09d96094fa572c981688baf1617",
+      "resources": {
+        "v51": {
+          "wallMs": 2331.1612999999998,
+          "cpuMs": 2312,
+          "peakMiB": 125.59765625
+        },
+        "v8": {
+          "wallMs": 4991.9782,
+          "cpuMs": 5266,
+          "peakMiB": 139.43359375
+        },
+        "v91": {
+          "wallMs": 5123.7795,
+          "cpuMs": 5297,
+          "peakMiB": 156.2109375
+        },
+        "v92": {
+          "wallMs": 2923.1245,
+          "cpuMs": 3015,
+          "peakMiB": 134.61328125
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7957361501687783,
+          "exact": 0.7971137861275249,
+          "precision": 0.7946447622061236,
+          "recall": 0.7949535214321719,
+          "F1": 0.7947991118328736,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.736,
+          "falseChanges": 44,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        },
+        "v8": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7779753513462386,
+          "exact": 0.7378894246070705,
+          "precision": 0.7471258889380089,
+          "recall": 0.7356199982825887,
+          "F1": 0.741328301598166,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9723839517524571,
+          "boundaryF1": 0.6712328767123288,
+          "falseChanges": 80,
+          "missedChanges": 16,
+          "meanSignedDelayMs": -12.71004057452997
+        },
+        "v91": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.7957361501687783,
+          "exact": 0.7971137861275249,
+          "precision": 0.7946447622061236,
+          "recall": 0.7949535214321719,
+          "F1": 0.7947991118328736,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.736,
+          "falseChanges": 44,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        },
+        "v92": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.8053610840732891,
+          "exact": 0.8062032346357503,
+          "precision": 0.8038448247643171,
+          "recall": 0.8041571586747154,
+          "F1": 0.8040009613860737,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.736,
+          "falseChanges": 44,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        },
+        "expert92": {
+          "annotatedSeconds": 185.5266208,
+          "root": 0.8053610840732891,
+          "exact": 0.8062032346357503,
+          "precision": 0.8038448247643171,
+          "recall": 0.8041571586747154,
+          "F1": 0.8040009613860737,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9879768154543996,
+          "boundaryF1": 0.7301587301587301,
+          "falseChanges": 46,
+          "missedChanges": 22,
+          "meanSignedDelayMs": -7.477840579713727
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "ObLaDiObLaDa",
+      "category": "FMP développement voix et groupe",
+      "pcmSha256": "8d9d78cc34f2610af9f56fef44cd9205772cddd7c9fe40043f3bf8c8e5d1a7a6",
+      "resources": {
+        "v51": {
+          "wallMs": 2378.7455,
+          "cpuMs": 2516,
+          "peakMiB": 126.68359375
+        },
+        "v8": {
+          "wallMs": 5746.9868,
+          "cpuMs": 6046,
+          "peakMiB": 141.1953125
+        },
+        "v91": {
+          "wallMs": 5612.5764,
+          "cpuMs": 5922,
+          "peakMiB": 144.5703125
+        },
+        "v92": {
+          "wallMs": 2872.7010999999998,
+          "cpuMs": 2984,
+          "peakMiB": 135.63671875
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.843477909654389,
+          "precision": 0.8422691237263769,
+          "recall": 0.8429269559924073,
+          "F1": 0.8425979114638614,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5145631067961165,
+          "falseChanges": 70,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        },
+        "v8": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8002582264612569,
+          "exact": 0.657342576242554,
+          "precision": 0.6584243750050462,
+          "recall": 0.6547911404407265,
+          "F1": 0.6566027317415283,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9860904565647122,
+          "boundaryF1": 0.40441176470588236,
+          "falseChanges": 134,
+          "missedChanges": 28,
+          "meanSignedDelayMs": -33.4094228573223
+        },
+        "v91": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.843477909654389,
+          "precision": 0.8422691237263769,
+          "recall": 0.8429269559924073,
+          "F1": 0.8425979114638614,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5145631067961165,
+          "falseChanges": 70,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        },
+        "v92": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.843477909654389,
+          "precision": 0.8422691237263769,
+          "recall": 0.8429269559924073,
+          "F1": 0.8425979114638614,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5145631067961165,
+          "falseChanges": 70,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        },
+        "expert92": {
+          "annotatedSeconds": 188.8391875,
+          "root": 0.8429269559924073,
+          "exact": 0.8389237701699664,
+          "precision": 0.8376798136170871,
+          "recall": 0.8383340615225092,
+          "F1": 0.8380068098738621,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9923364026335899,
+          "boundaryF1": 0.5096153846153846,
+          "falseChanges": 72,
+          "missedChanges": 30,
+          "meanSignedDelayMs": -32.9806603773607
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "PennyLane",
+      "category": "FMP développement voix et groupe",
+      "pcmSha256": "d68906745bd6aecb59c3c81ab84ee077fdee85d14074912b7a3fb5578acc3599",
+      "resources": {
+        "v51": {
+          "wallMs": 2191.6444,
+          "cpuMs": 2266,
+          "peakMiB": 124.78515625
+        },
+        "v8": {
+          "wallMs": 4875.9797,
+          "cpuMs": 5015,
+          "peakMiB": 138.92578125
+        },
+        "v91": {
+          "wallMs": 4912.376200000001,
+          "cpuMs": 5141,
+          "peakMiB": 139.24609375
+        },
+        "v92": {
+          "wallMs": 2819.1049,
+          "cpuMs": 2891,
+          "peakMiB": 133.57421875
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.696256577020491,
+          "precision": 0.6877304887485046,
+          "recall": 0.689116256022454,
+          "F1": 0.6884226750126798,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6912442396313364,
+          "falseChanges": 64,
+          "missedChanges": 3,
+          "meanSignedDelayMs": -7.2735760000031116
+        },
+        "v8": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.7565029315754143,
+          "exact": 0.5890409436561632,
+          "precision": 0.6142930301794438,
+          "recall": 0.5774573853358136,
+          "F1": 0.5953059338923206,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.9125305961471409,
+          "boundaryF1": 0.5467625899280576,
+          "falseChanges": 124,
+          "missedChanges": 2,
+          "meanSignedDelayMs": -6.021424825047963
+        },
+        "v91": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.696256577020491,
+          "precision": 0.6877304887485046,
+          "recall": 0.689116256022454,
+          "F1": 0.6884226750126798,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6912442396313364,
+          "falseChanges": 64,
+          "missedChanges": 3,
+          "meanSignedDelayMs": -7.2735760000031116
+        },
+        "v92": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.696256577020491,
+          "precision": 0.6877304887485046,
+          "recall": 0.689116256022454,
+          "F1": 0.6884226750126798,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6944444444444444,
+          "falseChanges": 63,
+          "missedChanges": 3,
+          "meanSignedDelayMs": -7.2735760000031116
+        },
+        "expert92": {
+          "annotatedSeconds": 183.3528637,
+          "root": 0.770662194512575,
+          "exact": 0.6915661675954867,
+          "precision": 0.6829084193705142,
+          "recall": 0.6842844702424046,
+          "F1": 0.6835957523233369,
+          "bass": null,
+          "bassSeconds": 0,
+          "coverage": 0.972696379362122,
+          "boundaryF1": 0.6785714285714286,
+          "falseChanges": 70,
+          "missedChanges": 2,
+          "meanSignedDelayMs": -11.051797368422786
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "Schubert_D911-06_HU33",
+      "category": "SWD voix et piano réservé",
+      "pcmSha256": "691f7b78c266b0c12851b4301e1a0ec25a278e03949ff80ff179b576339d0148",
+      "resources": {
+        "v51": {
+          "wallMs": 2968.9468,
+          "cpuMs": 3031,
+          "peakMiB": 161.8125
+        },
+        "v8": {
+          "wallMs": 6299.2433,
+          "cpuMs": 6531,
+          "peakMiB": 187.55859375
+        },
+        "v91": {
+          "wallMs": 6260.7516000000005,
+          "cpuMs": 6563,
+          "peakMiB": 189.78125
+        },
+        "v92": {
+          "wallMs": 3773.4408,
+          "cpuMs": 3906,
+          "peakMiB": 163.69140625
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6609955597102124,
+          "exact": 0.3232167432681571,
+          "precision": 0.36369958275382475,
+          "recall": 0.3232167432681571,
+          "F1": 0.3422652518581048,
+          "bass": 0,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8886915426761183,
+          "boundaryF1": 0.5344827586206896,
+          "falseChanges": 96,
+          "missedChanges": 12,
+          "meanSignedDelayMs": -5.333333333336137
+        },
+        "v8": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6553726524819252,
+          "exact": 0.34621105153453874,
+          "precision": 0.4032109704891656,
+          "recall": 0.34621105153453874,
+          "F1": 0.3725433466883108,
+          "bass": 0.4159132335811512,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8586349997236535,
+          "boundaryF1": 0.2985781990521327,
+          "falseChanges": 285,
+          "missedChanges": 11,
+          "meanSignedDelayMs": 3.550576516484631
+        },
+        "v91": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6609955597102124,
+          "exact": 0.3232167432681571,
+          "precision": 0.36369958275382475,
+          "recall": 0.3232167432681571,
+          "F1": 0.3422652518581048,
+          "bass": 0,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8886915426761183,
+          "boundaryF1": 0.5344827586206896,
+          "falseChanges": 96,
+          "missedChanges": 12,
+          "meanSignedDelayMs": -5.333333333336137
+        },
+        "v92": {
+          "annotatedSeconds": 256.74,
+          "root": 0.663654540261224,
+          "exact": 0.3232167432681571,
+          "precision": 0.36369958275382475,
+          "recall": 0.3232167432681571,
+          "F1": 0.3422652518581048,
+          "bass": 0,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8886915426761183,
+          "boundaryF1": 0.5344827586206896,
+          "falseChanges": 96,
+          "missedChanges": 12,
+          "meanSignedDelayMs": -5.333333333336137
+        },
+        "expert92": {
+          "annotatedSeconds": 256.74,
+          "root": 0.6636545402612238,
+          "exact": 0.35891044117265203,
+          "precision": 0.40386390995897686,
+          "recall": 0.35891044117265203,
+          "F1": 0.38006252801249474,
+          "bass": 0.2381358536960201,
+          "bassSeconds": 86.76000000000003,
+          "coverage": 0.8886915426761183,
+          "boundaryF1": 0.5,
+          "falseChanges": 112,
+          "missedChanges": 12,
+          "meanSignedDelayMs": -5.333333333336137
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "Schubert_D911-06_SC06",
+      "category": "SWD voix et piano réservé",
+      "pcmSha256": "b8d26562fa21d5517401096c3c42b0ceb83cf9ff5cea03b5436797e896fa297f",
+      "resources": {
+        "v51": {
+          "wallMs": 2914.2127,
+          "cpuMs": 3001,
+          "peakMiB": 154.7421875
+        },
+        "v8": {
+          "wallMs": 6461.96,
+          "cpuMs": 6734,
+          "peakMiB": 179.88671875
+        },
+        "v91": {
+          "wallMs": 6616.8201,
+          "cpuMs": 6875,
+          "peakMiB": 179.3046875
+        },
+        "v92": {
+          "wallMs": 3670.2898,
+          "cpuMs": 3813,
+          "peakMiB": 155.66015625
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6424230199025087,
+          "exact": 0.3930468447690111,
+          "precision": 0.3989659312281973,
+          "recall": 0.39304684476901114,
+          "F1": 0.39598426993083236,
+          "bass": 0,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.6594594594594595,
+          "falseChanges": 50,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 27.73770491802826
+        },
+        "v8": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6587125460176626,
+          "exact": 0.4608754205783153,
+          "precision": 0.47941212271770134,
+          "recall": 0.4608754205783153,
+          "F1": 0.4699610566218154,
+          "bass": 0.6091308872771616,
+          "bassSeconds": 81,
+          "coverage": 0.9613345152093679,
+          "boundaryF1": 0.353887399463807,
+          "falseChanges": 233,
+          "missedChanges": 8,
+          "meanSignedDelayMs": 26.216831187711385
+        },
+        "v91": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6424230199025087,
+          "exact": 0.3930468447690111,
+          "precision": 0.3989659312281973,
+          "recall": 0.39304684476901114,
+          "F1": 0.39598426993083236,
+          "bass": 0,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.6594594594594595,
+          "falseChanges": 50,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 27.73770491802826
+        },
+        "v92": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6858667720169754,
+          "exact": 0.41661258368406284,
+          "precision": 0.42288655823857213,
+          "recall": 0.41661258368406284,
+          "F1": 0.4197261267701653,
+          "bass": 0,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.6703296703296703,
+          "falseChanges": 47,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 27.73770491802826
+        },
+        "expert92": {
+          "annotatedSeconds": 238.99102083333332,
+          "root": 0.6858667720169754,
+          "exact": 0.4588540591090899,
+          "precision": 0.4657641688941243,
+          "recall": 0.4588540591090899,
+          "F1": 0.46228329274057467,
+          "bass": 0.2498353909465024,
+          "bassSeconds": 81,
+          "coverage": 0.9851639300604826,
+          "boundaryF1": 0.5575221238938053,
+          "falseChanges": 89,
+          "missedChanges": 11,
+          "meanSignedDelayMs": 26.582010582006838
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "Schubert_D911-07_HU33",
+      "category": "SWD voix et piano test reserve",
+      "pcmSha256": "44204c687b83686db266ad942b0be85962c2633968b9985313c6082e495780a3",
+      "resources": {
+        "v51": {
+          "wallMs": 2067.6083000000003,
+          "cpuMs": 2157,
+          "peakMiB": 126.46484375
+        },
+        "v8": {
+          "wallMs": 5525.5046999999995,
+          "cpuMs": 5750,
+          "peakMiB": 156.98046875
+        },
+        "v91": {
+          "wallMs": 5126.2991999999995,
+          "cpuMs": 5391,
+          "peakMiB": 145.19921875
+        },
+        "v92": {
+          "wallMs": 3172.0867,
+          "cpuMs": 3172,
+          "peakMiB": 138.4765625
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 179.8,
+          "root": 0.5859695958472384,
+          "exact": 0.3670967741935491,
+          "precision": 0.37767791748046947,
+          "recall": 0.3670967741935491,
+          "F1": 0.3723121817675867,
+          "bass": 0,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9719836855765664,
+          "boundaryF1": 0.587360594795539,
+          "falseChanges": 83,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 15.054852320671907
+        },
+        "v8": {
+          "annotatedSeconds": 179.8,
+          "root": 0.6000682939094479,
+          "exact": 0.3347301669168599,
+          "precision": 0.3502161200501531,
+          "recall": 0.3347301669168599,
+          "F1": 0.34229808249769655,
+          "bass": 0.39539154980411517,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9557817237793751,
+          "boundaryF1": 0.4408352668213457,
+          "falseChanges": 229,
+          "missedChanges": 12,
+          "meanSignedDelayMs": 5.116274972657943
+        },
+        "v91": {
+          "annotatedSeconds": 179.8,
+          "root": 0.5859695958472384,
+          "exact": 0.3670967741935491,
+          "precision": 0.37767791748046947,
+          "recall": 0.3670967741935491,
+          "F1": 0.3723121817675867,
+          "bass": 0,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9719836855765664,
+          "boundaryF1": 0.587360594795539,
+          "falseChanges": 83,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 15.054852320671907
+        },
+        "v92": {
+          "annotatedSeconds": 179.8,
+          "root": 0.6069632925472755,
+          "exact": 0.37385242862439816,
+          "precision": 0.38462829589843817,
+          "recall": 0.37385242862439816,
+          "F1": 0.3791638149532577,
+          "bass": 0,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9719836855765664,
+          "boundaryF1": 0.587360594795539,
+          "falseChanges": 83,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 15.054852320671907
+        },
+        "expert92": {
+          "annotatedSeconds": 179.8,
+          "root": 0.6069632925472755,
+          "exact": 0.3723841305153881,
+          "precision": 0.3831176757812506,
+          "recall": 0.3723841305153881,
+          "F1": 0.3776746564782161,
+          "bass": 0.1904875148632582,
+          "bassSeconds": 50.45999999999996,
+          "coverage": 0.9719836855765664,
+          "boundaryF1": 0.5745454545454546,
+          "falseChanges": 89,
+          "missedChanges": 28,
+          "meanSignedDelayMs": 15.054852320671907
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    },
+    {
+      "name": "Schubert_D911-07_SC06",
+      "category": "SWD voix et piano test reserve",
+      "pcmSha256": "ea6bef8d1763101cb31d1c60744a2838151193b72cb409f434583c3caefcf884",
+      "resources": {
+        "v51": {
+          "wallMs": 2329.8906,
+          "cpuMs": 2359,
+          "peakMiB": 133.23046875
+        },
+        "v8": {
+          "wallMs": 5385.228800000001,
+          "cpuMs": 5671,
+          "peakMiB": 164.86328125
+        },
+        "v91": {
+          "wallMs": 5363.2499,
+          "cpuMs": 5687,
+          "peakMiB": 147.69921875
+        },
+        "v92": {
+          "wallMs": 2874.6383,
+          "cpuMs": 3031,
+          "peakMiB": 142.0625
+        }
+      },
+      "scores": {
+        "v51": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5480615254951537,
+          "exact": 0.3425902514398092,
+          "precision": 0.3560334004846577,
+          "recall": 0.34259025143980926,
+          "F1": 0.3491824871860954,
+          "bass": 0,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5534591194968553,
+          "falseChanges": 123,
+          "missedChanges": 19,
+          "meanSignedDelayMs": 6.272727272723395
+        },
+        "v8": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5330464038731074,
+          "exact": 0.26839274403627805,
+          "precision": 0.2944366713572596,
+          "recall": 0.26839274403627805,
+          "F1": 0.2808121395546735,
+          "bass": 0.3298679728578641,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9115465909836323,
+          "boundaryF1": 0.4486873508353222,
+          "falseChanges": 218,
+          "missedChanges": 13,
+          "meanSignedDelayMs": 6.934106111917408
+        },
+        "v91": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5480615254951537,
+          "exact": 0.3425902514398092,
+          "precision": 0.3560334004846577,
+          "recall": 0.34259025143980926,
+          "F1": 0.3491824871860954,
+          "bass": 0,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5534591194968553,
+          "falseChanges": 123,
+          "missedChanges": 19,
+          "meanSignedDelayMs": 6.272727272723395
+        },
+        "v92": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5582666104789998,
+          "exact": 0.35021070375052726,
+          "precision": 0.36395287728825493,
+          "recall": 0.3502107037505273,
+          "F1": 0.3569495747787996,
+          "bass": 0,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5506329113924051,
+          "falseChanges": 122,
+          "missedChanges": 20,
+          "meanSignedDelayMs": 7.279693486586441
+        },
+        "expert92": {
+          "annotatedSeconds": 189.84,
+          "root": 0.5582666104789998,
+          "exact": 0.33935243714004815,
+          "precision": 0.3526685352252494,
+          "recall": 0.3393524371400482,
+          "F1": 0.3458823697849559,
+          "bass": 0.3142294998730642,
+          "bassSeconds": 52.52000000000004,
+          "coverage": 0.9622418879056047,
+          "boundaryF1": 0.5377643504531722,
+          "falseChanges": 135,
+          "missedChanges": 18,
+          "meanSignedDelayMs": 2.9812734082368797
+        }
+      },
+      "reference": "annotation externe",
+      "external": []
+    }
+  ]
+}

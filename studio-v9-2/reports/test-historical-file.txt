@@ -1,0 +1,37 @@
+
+ISAQUITO SMART CHORDS
+Tests de l'analyse des fichiers audio
+
+[OK] Formatage 65 secondes
+[OK] Formatage une heure
+[OK] Début du premier accord
+[OK] Position au milieu du premier accord
+[OK] Transition exacte C vers G
+[OK] Position dans Am
+[OK] Position dans F
+[OK] Fin de la musique
+[OK] Temps négatif
+[OK] Chronologie vide
+[OK] Exportation CSV
+[OK] Fichier vide
+[OK] Fichier silencieux
+[OK] Analyse de la progression synthétique
+[OK] Progression d'analyse jusqu'à 100 %
+[OK] Chronologie continue
+[OK] Synchronisation audio : C
+[OK] Synchronisation audio : G
+[OK] Synchronisation audio : Am
+[OK] Synchronisation audio : F
+
+Chronologie calculée :
+┌─────────┬────────┬─────────┬─────────┬─────────┬────────────┐
+│ (index) │ accord │ debut   │ fin     │ duree   │ similarite │
+├─────────┼────────┼─────────┼─────────┼─────────┼────────────┤
+│ 0       │ 'C'    │ '0.000' │ '2.048' │ '2.048' │ '1.000'    │
+│ 1       │ 'G'    │ '2.048' │ '4.053' │ '2.005' │ '1.000'    │
+│ 2       │ 'Am'   │ '4.053' │ '6.059' │ '2.005' │ '1.000'    │
+│ 3       │ 'F'    │ '6.059' │ '8.000' │ '1.941' │ '1.000'    │
+└─────────┴────────┴─────────┴─────────┴─────────┴────────────┘
+
+Tests réussis : 20
+Tests échoués : 0

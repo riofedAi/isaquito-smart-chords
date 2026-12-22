@@ -1,0 +1,734 @@
+{
+  "HereComesTheSun": {
+    "secondsByFirstError": {
+      "fondamentale": 35.73386999999972,
+      "qualite_expert": 0.22058900000000214
+    },
+    "longestExamples": [
+      {
+        "start": 23.027,
+        "end": 23.853,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 181.557,
+        "end": 182.268,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 182.268,
+        "end": 182.979,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 22.316,
+        "end": 23.027,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 84.899,
+        "end": 85.595,
+        "type": "fondamentale",
+        "reference": "Bm",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 136.192,
+        "end": 136.875,
+        "type": "fondamentale",
+        "reference": "D",
+        "v92": "D#m",
+        "expert92": "D#m"
+      },
+      {
+        "start": 84.214,
+        "end": 84.875,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 157.391,
+        "end": 158.037,
+        "type": "fondamentale",
+        "reference": "Bm",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 176.664,
+        "end": 177.292,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 175.956,
+        "end": 176.581,
+        "type": "fondamentale",
+        "reference": "Bm",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 175.247,
+        "end": 175.87,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 46.486,
+        "end": 47.104,
+        "type": "fondamentale",
+        "reference": "D",
+        "v92": "D#m",
+        "expert92": "D#m"
+      }
+    ]
+  },
+  "ObLaDiObLaDa": {
+    "secondsByFirstError": {
+      "fondamentale": 29.557504366666784,
+      "qualite_expert": 0.8600000000000136
+    },
+    "longestExamples": [
+      {
+        "start": 142.594,
+        "end": 143.377,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 91.72,
+        "end": 92.503,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 138.68,
+        "end": 139.448,
+        "type": "qualite_expert",
+        "reference": "D#",
+        "v92": "D#",
+        "expert92": "D#add9"
+      },
+      {
+        "start": 141.861,
+        "end": 142.594,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 96.416,
+        "end": 97.109,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "Dm",
+        "expert92": "Dm"
+      },
+      {
+        "start": 91.032,
+        "end": 91.72,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 92.503,
+        "end": 93.134,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 143.377,
+        "end": 143.962,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 65.195,
+        "end": 65.707,
+        "type": "fondamentale",
+        "reference": "Gm",
+        "v92": "C",
+        "expert92": "C"
+      },
+      {
+        "start": 86.016,
+        "end": 86.528,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "Fm",
+        "expert92": "Fm"
+      },
+      {
+        "start": 115.883,
+        "end": 116.395,
+        "type": "fondamentale",
+        "reference": "Gm",
+        "v92": "C",
+        "expert92": "C"
+      },
+      {
+        "start": 136.875,
+        "end": 137.387,
+        "type": "fondamentale",
+        "reference": "A#",
+        "v92": "G#",
+        "expert92": "G#"
+      }
+    ]
+  },
+  "PennyLane": {
+    "secondsByFirstError": {
+      "fondamentale": 41.17802603333335,
+      "qualite_expert": 15.37420040000002
+    },
+    "longestExamples": [
+      {
+        "start": 45.056,
+        "end": 45.764,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 36.693,
+        "end": 37.305,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "D",
+        "expert92": "D"
+      },
+      {
+        "start": 9.747,
+        "end": 10.342,
+        "type": "qualite_expert",
+        "reference": "G#",
+        "v92": "G#m",
+        "expert92": "G#m"
+      },
+      {
+        "start": 0.44,
+        "end": 1.024,
+        "type": "fondamentale",
+        "reference": "B",
+        "v92": "F#",
+        "expert92": "F#"
+      },
+      {
+        "start": 19.883,
+        "end": 20.452,
+        "type": "fondamentale",
+        "reference": "B",
+        "v92": "F#",
+        "expert92": "F#"
+      },
+      {
+        "start": 155.696,
+        "end": 156.258,
+        "type": "fondamentale",
+        "reference": "B",
+        "v92": "D#m",
+        "expert92": "D#m"
+      },
+      {
+        "start": 89.644,
+        "end": 90.193,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 164.183,
+        "end": 164.717,
+        "type": "fondamentale",
+        "reference": "B",
+        "v92": "D#m",
+        "expert92": "D#m"
+      },
+      {
+        "start": 175.819,
+        "end": 176.348,
+        "type": "qualite_expert",
+        "reference": "B",
+        "v92": "Bm",
+        "expert92": "Bm"
+      },
+      {
+        "start": 80.657,
+        "end": 81.186,
+        "type": "qualite_expert",
+        "reference": "G",
+        "v92": "G",
+        "expert92": "Gmaj7"
+      },
+      {
+        "start": 46.821,
+        "end": 47.35,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 10.342,
+        "end": 10.871,
+        "type": "qualite_expert",
+        "reference": "G#",
+        "v92": "G#m",
+        "expert92": "G#m"
+      }
+    ]
+  },
+  "Schubert_D911-06_HU33": {
+    "secondsByFirstError": {
+      "fondamentale": 86.35333333333338,
+      "qualite_expert": 52.39866666666657,
+      "basse_expert": 25.84133333333338
+    },
+    "longestExamples": [
+      {
+        "start": 86.869,
+        "end": 87.552,
+        "type": "fondamentale",
+        "reference": "C",
+        "v92": "N",
+        "expert92": "N"
+      },
+      {
+        "start": 99.669,
+        "end": 100.352,
+        "type": "fondamentale",
+        "reference": "C7",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 123.733,
+        "end": 124.416,
+        "type": "fondamentale",
+        "reference": "A7",
+        "v92": "Dm",
+        "expert92": "Dm"
+      },
+      {
+        "start": 205.312,
+        "end": 205.995,
+        "type": "qualite_expert",
+        "reference": "A:(3,5,b7,b9)/C#",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 219.136,
+        "end": 219.819,
+        "type": "fondamentale",
+        "reference": "C7",
+        "v92": "Gm",
+        "expert92": "Gm"
+      },
+      {
+        "start": 124.416,
+        "end": 125.0,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 189.952,
+        "end": 190.534,
+        "type": "fondamentale",
+        "reference": "A:(3,5,b7,b9)/C#",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 46.196,
+        "end": 46.763,
+        "type": "fondamentale",
+        "reference": "D:(3,5,b7,b9)/F#",
+        "v92": "D#m",
+        "expert92": "D#m"
+      },
+      {
+        "start": 79.822,
+        "end": 80.384,
+        "type": "fondamentale",
+        "reference": "C7",
+        "v92": "Em",
+        "expert92": "Em"
+      },
+      {
+        "start": 194.731,
+        "end": 195.292,
+        "type": "fondamentale",
+        "reference": "C7",
+        "v92": "Em",
+        "expert92": "Em6"
+      },
+      {
+        "start": 192.512,
+        "end": 193.071,
+        "type": "qualite_expert",
+        "reference": "C7",
+        "v92": "C",
+        "expert92": "C"
+      },
+      {
+        "start": 156.672,
+        "end": 157.225,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      }
+    ]
+  },
+  "Schubert_D911-06_SC06": {
+    "secondsByFirstError": {
+      "fondamentale": 75.08399999999992,
+      "qualite_expert": 40.50399999999999,
+      "basse_expert": 13.75
+    },
+    "longestExamples": [
+      {
+        "start": 229.205,
+        "end": 229.888,
+        "type": "qualite_expert",
+        "reference": "A7/E",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 208.725,
+        "end": 209.4,
+        "type": "qualite_expert",
+        "reference": "C7",
+        "v92": "C",
+        "expert92": "C"
+      },
+      {
+        "start": 76.8,
+        "end": 77.373,
+        "type": "qualite_expert",
+        "reference": "C7",
+        "v92": "Cm",
+        "expert92": "Cm"
+      },
+      {
+        "start": 198.315,
+        "end": 198.887,
+        "type": "fondamentale",
+        "reference": "A:(3,5,b7,b9)/C#",
+        "v92": "B",
+        "expert92": "B"
+      },
+      {
+        "start": 117.931,
+        "end": 118.501,
+        "type": "qualite_expert",
+        "reference": "A7/E",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 25.088,
+        "end": 25.651,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 234.155,
+        "end": 234.718,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 134.144,
+        "end": 134.703,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 194.901,
+        "end": 195.46,
+        "type": "fondamentale",
+        "reference": "C",
+        "v92": "N",
+        "expert92": "N"
+      },
+      {
+        "start": 175.275,
+        "end": 175.831,
+        "type": "qualite_expert",
+        "reference": "C7",
+        "v92": "C",
+        "expert92": "C"
+      },
+      {
+        "start": 171.861,
+        "end": 172.403,
+        "type": "qualite_expert",
+        "reference": "A7/E",
+        "v92": "A",
+        "expert92": "A/E"
+      },
+      {
+        "start": 51.512,
+        "end": 52.053,
+        "type": "qualite_expert",
+        "reference": "A7",
+        "v92": "A",
+        "expert92": "A"
+      }
+    ]
+  },
+  "Schubert_D911-07_HU33": {
+    "secondsByFirstError": {
+      "fondamentale": 70.66799999999985,
+      "qualite_expert": 35.768000000000015,
+      "basse_expert": 6.409333333333355
+    },
+    "longestExamples": [
+      {
+        "start": 2.048,
+        "end": 2.731,
+        "type": "qualite_expert",
+        "reference": "Dm7/C",
+        "v92": "Dm",
+        "expert92": "Dm"
+      },
+      {
+        "start": 132.096,
+        "end": 132.779,
+        "type": "fondamentale",
+        "reference": "Dm",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 125.952,
+        "end": 126.62,
+        "type": "qualite_expert",
+        "reference": "C#7",
+        "v92": "C#",
+        "expert92": "C#"
+      },
+      {
+        "start": 115.58,
+        "end": 116.224,
+        "type": "qualite_expert",
+        "reference": "C#m",
+        "v92": "C#",
+        "expert92": "C#"
+      },
+      {
+        "start": 25.02,
+        "end": 25.6,
+        "type": "fondamentale",
+        "reference": "G#7",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 81.408,
+        "end": 81.98,
+        "type": "qualite_expert",
+        "reference": "A:(3,5,b7,b9)",
+        "v92": "A",
+        "expert92": "A"
+      },
+      {
+        "start": 110.248,
+        "end": 110.763,
+        "type": "basse_expert",
+        "reference": "C#m/G#",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 56.661,
+        "end": 57.173,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "Bm",
+        "expert92": "Bm"
+      },
+      {
+        "start": 72.363,
+        "end": 72.875,
+        "type": "fondamentale",
+        "reference": "A",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 90.965,
+        "end": 91.477,
+        "type": "fondamentale",
+        "reference": "E:(3,5,b7,b9)/G#",
+        "v92": "N",
+        "expert92": "N"
+      },
+      {
+        "start": 91.477,
+        "end": 91.989,
+        "type": "fondamentale",
+        "reference": "E:(3,5,b7,b9)/G#",
+        "v92": "G#m",
+        "expert92": "G#m"
+      },
+      {
+        "start": 138.24,
+        "end": 138.752,
+        "type": "qualite_expert",
+        "reference": "C",
+        "v92": "Cm",
+        "expert92": "Cm"
+      }
+    ]
+  },
+  "Schubert_D911-07_SC06": {
+    "secondsByFirstError": {
+      "fondamentale": 83.85866666666666,
+      "qualite_expert": 36.06933333333326,
+      "basse_expert": 5.489333333333319
+    },
+    "longestExamples": [
+      {
+        "start": 124.928,
+        "end": 125.611,
+        "type": "qualite_expert",
+        "reference": "C#7",
+        "v92": "C#",
+        "expert92": "C#"
+      },
+      {
+        "start": 25.941,
+        "end": 26.624,
+        "type": "fondamentale",
+        "reference": "C#m/G#",
+        "v92": "E",
+        "expert92": "E"
+      },
+      {
+        "start": 140.459,
+        "end": 141.141,
+        "type": "fondamentale",
+        "reference": "Dm",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 180.907,
+        "end": 181.589,
+        "type": "fondamentale",
+        "reference": "Dm",
+        "v92": "F",
+        "expert92": "F"
+      },
+      {
+        "start": 45.06,
+        "end": 45.739,
+        "type": "fondamentale",
+        "reference": "C#m/G#",
+        "v92": "G#m",
+        "expert92": "G#m"
+      },
+      {
+        "start": 121.52,
+        "end": 122.197,
+        "type": "fondamentale",
+        "reference": "G#7",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 28.672,
+        "end": 29.34,
+        "type": "qualite_expert",
+        "reference": "G#7",
+        "v92": "G#",
+        "expert92": "G#"
+      },
+      {
+        "start": 95.42,
+        "end": 96.085,
+        "type": "fondamentale",
+        "reference": "E:(3,5,b7,b9)/G#",
+        "v92": "G#",
+        "expert92": "G#"
+      },
+      {
+        "start": 92.16,
+        "end": 92.8,
+        "type": "fondamentale",
+        "reference": "D7/F#",
+        "v92": "F#m",
+        "expert92": "F#m"
+      },
+      {
+        "start": 73.387,
+        "end": 74.02,
+        "type": "fondamentale",
+        "reference": "G",
+        "v92": "Bm",
+        "expert92": "Bm"
+      },
+      {
+        "start": 28.04,
+        "end": 28.672,
+        "type": "fondamentale",
+        "reference": "G#7",
+        "v92": "C#m",
+        "expert92": "C#m"
+      },
+      {
+        "start": 86.016,
+        "end": 86.64,
+        "type": "fondamentale",
+        "reference": "A:(3,5,b7,b9)",
+        "v92": "F#m",
+        "expert92": "F#m"
+      }
+    ]
+  }
+}

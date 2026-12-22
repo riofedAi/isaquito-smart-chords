@@ -1,0 +1,174 @@
+{
+  "refais-ma-vie": {
+    "v51 / v8": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.9550897062423799
+    },
+    "v51 / v91": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 1.0
+    },
+    "v51 / v92": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.9981378026070764
+    },
+    "v51 / expert92": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.9981378026070764
+    },
+    "v51 / swaram": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.7738412185754195
+    },
+    "v51 / chordnet": {
+      "commonVoicedSeconds": 183.11024036281177,
+      "rootAgreement": 0.7956859711637224
+    },
+    "v8 / v91": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.9550897062423799
+    },
+    "v8 / v92": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.9571652397476714
+    },
+    "v8 / expert92": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.9571652397476714
+    },
+    "v8 / swaram": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.7802218054016123
+    },
+    "v8 / chordnet": {
+      "commonVoicedSeconds": 164.45570859882093,
+      "rootAgreement": 0.809638020991658
+    },
+    "v91 / v92": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.9981378026070764
+    },
+    "v91 / expert92": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.9981378026070764
+    },
+    "v91 / swaram": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.7738412185754195
+    },
+    "v91 / chordnet": {
+      "commonVoicedSeconds": 183.11024036281177,
+      "rootAgreement": 0.7956859711637224
+    },
+    "v92 / expert92": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 1.0
+    },
+    "v92 / swaram": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.7738412185754195
+    },
+    "v92 / chordnet": {
+      "commonVoicedSeconds": 183.11024036281177,
+      "rootAgreement": 0.7956859711637224
+    },
+    "expert92 / swaram": {
+      "commonVoicedSeconds": 183.296,
+      "rootAgreement": 0.7738412185754195
+    },
+    "expert92 / chordnet": {
+      "commonVoicedSeconds": 183.11024036281177,
+      "rootAgreement": 0.7956859711637224
+    },
+    "swaram / chordnet": {
+      "commonVoicedSeconds": 183.61424036281178,
+      "rootAgreement": 0.8804935616275273
+    }
+  },
+  "il-nous-appartient-tous": {
+    "v51 / v8": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.9129952151670236
+    },
+    "v51 / v91": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 1.0
+    },
+    "v51 / v92": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.9844660194174758
+    },
+    "v51 / expert92": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.9844660194174758
+    },
+    "v51 / swaram": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8382357402912626
+    },
+    "v51 / chordnet": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8455319992074497
+    },
+    "v8 / v91": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.9129952151670236
+    },
+    "v8 / v92": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.9135224768713627
+    },
+    "v8 / expert92": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.9135224768713627
+    },
+    "v8 / swaram": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.8686707685972094
+    },
+    "v8 / chordnet": {
+      "commonVoicedSeconds": 73.8438596511405,
+      "rootAgreement": 0.8798700991790637
+    },
+    "v91 / v92": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.9844660194174758
+    },
+    "v91 / expert92": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.9844660194174758
+    },
+    "v91 / swaram": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8382357402912626
+    },
+    "v91 / chordnet": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8455319992074497
+    },
+    "v92 / expert92": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 1.0
+    },
+    "v92 / swaram": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8248558859223305
+    },
+    "v92 / chordnet": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8309622878277524
+    },
+    "expert92 / swaram": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8248558859223305
+    },
+    "expert92 / chordnet": {
+      "commonVoicedSeconds": 87.89333333333332,
+      "rootAgreement": 0.8309622878277524
+    },
+    "swaram / chordnet": {
+      "commonVoicedSeconds": 88.41999999999997,
+      "rootAgreement": 0.9230832949933346
+    }
+  }
+}

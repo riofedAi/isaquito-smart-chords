@@ -1,0 +1,192 @@
+[
+  {
+    "category": "A",
+    "description": "piano seul",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.964
+      }
+    }
+  },
+  {
+    "category": "B",
+    "description": "guitare seule",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      },
+      "expert92": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      },
+      "v51": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      }
+    }
+  },
+  {
+    "category": "C",
+    "description": "guitare et voix synthétique",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.964
+      }
+    }
+  },
+  {
+    "category": "D",
+    "description": "piano et voix synthétique",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.964
+      }
+    }
+  },
+  {
+    "category": "E",
+    "description": "voix basse percussion synthétiques",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.964
+      }
+    }
+  },
+  {
+    "category": "F",
+    "description": "ensemble synthétique",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.732
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.9470000000000001
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.732
+      }
+    }
+  },
+  {
+    "category": "G",
+    "description": "arpèges",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      },
+      "expert92": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      },
+      "v51": {
+        "root": 0.9573333333333333,
+        "exact": 0.9573333333333333
+      }
+    }
+  },
+  {
+    "category": "H",
+    "description": "suspensions et extensions",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.988,
+        "exact": 0.25
+      },
+      "expert92": {
+        "root": 0.988,
+        "exact": 0.8575
+      },
+      "v51": {
+        "root": 0.988,
+        "exact": 0.25
+      }
+    }
+  },
+  {
+    "category": "I",
+    "description": "bruit et réverbération",
+    "duration": 4,
+    "scores": {
+      "v92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "expert92": {
+        "root": 0.964,
+        "exact": 0.964
+      },
+      "v51": {
+        "root": 0.964,
+        "exact": 0.964
+      }
+    }
+  },
+  {
+    "category": "J",
+    "description": "changements rapides",
+    "duration": 1.7999999999999998,
+    "scores": {
+      "v92": {
+        "root": 0.951111111111111,
+        "exact": 0.7844444444444444
+      },
+      "expert92": {
+        "root": 0.951111111111111,
+        "exact": 0.7844444444444444
+      },
+      "v51": {
+        "root": 0.951111111111111,
+        "exact": 0.7844444444444444
+      }
+    }
+  }
+]
