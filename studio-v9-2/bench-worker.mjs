@@ -11,7 +11,7 @@ const cpu = process.cpuUsage(), start = performance.now();
 let segments, expert;
 if (engine === "v51") segments = triads(extract(pcm,48000),pcm.length/48000,"context");
 else if (engine === "v8") segments = analyzeV8(pcm).profiles.v8;
-else if (engine === "v91") segments = analyzeV9(pcm).profiles.v9;
+else if (engine === "v9") segments = analyzeV9(pcm).profiles.v9;
 else if (engine === "v92") {
   const result = analyzeV92(pcm);
   segments = result.profiles.v92;

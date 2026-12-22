@@ -64,8 +64,8 @@ const songs = [
   { key: "il-nous-appartient-tous", title: "Il nous appartient tous" },
 ];
 export const versions: Record<string, string> = {
-  v92: "V9.2 · Simplifié",
-  expert92: "V9.2 · Expert",
+  v92: "V9.2 Â· SimplifiÃ©",
+  expert92: "V9.2 Â· Expert",
   v9: "ASTRA V9",
   expert: "V9 Expert",
   v8: "ASTRA V8",
@@ -151,12 +151,27 @@ export default function App() {
           quality: root
             ? id.split("/")[0].slice(root.length) || "maj"
             : undefined,
-          status: "corrigé",
+          status: "corrigÃ©",
           structural: v === "expert" || v === "expert92" ? s.structural : id,
         };
       }),
     [raw, corrections, key, v],
   );
+  const changesFromV9 = useMemo(() => {
+    const old = data?.profiles.v9;
+    if (!old || (v !== "v92" && v !== "expert92")) return null;
+    let i=0, j=0, seconds=0;
+    const examples: {time:number; before:string; after:string}[]=[];
+    while(i<old.length && j<raw.length) {
+      const a=old[i], b=raw[j], start=Math.max(a.start,b.start), end=Math.min(a.end,b.end);
+      if(end>start && a.id!==b.id) {
+        seconds+=end-start;
+        if(examples.length<5) examples.push({time:start,before:a.id,after:b.id});
+      }
+      if(a.end<=b.end) i++; else j++;
+    }
+    return {seconds,examples};
+  }, [data,v,raw]);
   const index = list.findIndex((s) => time >= s.start && time < s.end),
     size = v === "expert" || v === "expert92" ? 12 : 32,
     pages = Math.ceil(list.length / size);
@@ -233,7 +248,7 @@ export default function App() {
       const b = await context.decodeAudioData(await file.arrayBuffer());
       await context.close();
       if (b.duration > 900 || b.duration < 0.5)
-        throw Error("Durée acceptée : de 0,5 à 900 secondes.");
+        throw Error("DurÃ©e acceptÃ©e : de 0,5 Ã  900 secondes.");
       const pcm = new Float32Array(b.length);
       for (let c = 0; c < b.numberOfChannels; c++) {
         const a = b.getChannelData(c);
@@ -388,7 +403,7 @@ export default function App() {
             <span className="status">
               <i /> CPU local
             </span>
-            <button title="Paramètres" onClick={() => show("settings")}>
+            <button title="ParamÃ¨tres" onClick={() => show("settings")}>
               <Settings2 size={21} />
             </button>
           </div>
@@ -399,7 +414,7 @@ export default function App() {
           <div className="flex items-center gap-3">
             <h1>
               {
-                ["Studio d’analyse", "Comparaison", "Rapport de validation"][
+                ["Studio dâ€™analyse", "Comparaison", "Rapport de validation"][
                   tab
                 ]
               }
@@ -502,12 +517,12 @@ export default function App() {
                   <Music2 />
                   {data.key
                     ?.replace(" maj", " majeur")
-                    .replace(" min", " mineur") || "—"}
+                    .replace(" min", " mineur") || "â€”"}
                 </span>
                 <b />
                 <span>
                   <Timer />
-                  {Math.round(data.rhythm.bpm) || "—"} BPM
+                  {Math.round(data.rhythm.bpm) || "â€”"} BPM
                 </span>
                 <b />
                 <span>
@@ -556,7 +571,7 @@ export default function App() {
               </div>
               <div className="controls">
                 <button
-                  title="Accord précédent"
+                  title="Accord prÃ©cÃ©dent"
                   onClick={() => seek(list[Math.max(0, index - 1)]?.start || 0)}
                 >
                   <SkipBack fill="currentColor" />
@@ -594,7 +609,7 @@ export default function App() {
                 >
                   {[0.5, 0.75, 1, 1.25, 1.5, 2].map((x) => (
                     <option key={x} value={x}>
-                      {x}×
+                      {x}Ã—
                     </option>
                   ))}
                 </select>
@@ -621,7 +636,7 @@ export default function App() {
           <>
             <section className="gridbar">
               <div className="flex items-center gap-3">
-                <h2>Grille d’accords</h2>
+                <h2>Grille dâ€™accords</h2>
                 <span className="count">{list.length}</span>
               </div>
               <div className="tools">
@@ -631,7 +646,7 @@ export default function App() {
                       onClick={() => setMode("v92")}
                   >
                     <Grid2X2 />
-                    Simplifié
+                    SimplifiÃ©
                   </button>
                   <button
                       className={v === "expert" || v === "expert92" ? "chosen" : ""}
@@ -650,9 +665,21 @@ export default function App() {
                 </button>
               </div>
             </section>
+            {changesFromV9 && (
+              <details className="hint">
+                <summary>
+                  Différences avec V9 · {changesFromV9.seconds.toFixed(2)} s
+                  {changesFromV9.examples[0] && ` · ${changesFromV9.examples[0].before} → ${changesFromV9.examples[0].after}`}
+                </summary>
+                <p>Les différences de symboles ne prouvent pas à elles seules une meilleure détection.</p>
+                {changesFromV9.examples.map((e,i)=><button className="btn" key={i} onClick={()=>seek(e.time)}>
+                  {clock(e.time)} · {e.before} → {e.after}
+                </button>)}
+              </details>
+            )}
             {editing && (
               <p className="hint">
-                Sélectionnez un accord pour le corriger. Les corrections de
+                SÃ©lectionnez un accord pour le corriger. Les corrections de
                 cette vue restent sur cet appareil.
               </p>
             )}
@@ -669,7 +696,7 @@ export default function App() {
                       (editing ? "editing" : "")
                     }
                     onClick={() => choose(n)}
-                    title={`${s.start.toFixed(3)} – ${s.end.toFixed(3)} s · ${s.duration.toFixed(3)} s`}
+                    title={`${s.start.toFixed(3)} â€“ ${s.end.toFixed(3)} s Â· ${s.duration.toFixed(3)} s`}
                   >
                     <time>
                       {clock(s.start)}
@@ -682,9 +709,9 @@ export default function App() {
                       <>
                         <span>{s.duration.toFixed(3)} s</span>
                         <span>Structure : {s.structural}</span>
-                        <span>Basse : {s.bass || "—"}</span>
+                        <span>Basse : {s.bass || "â€”"}</span>
                         <span>{s.status}</span>
-                        <span>{s.alternatives?.join(", ") || "—"}</span>
+                        <span>{s.alternatives?.join(", ") || "â€”"}</span>
                       </>
                     ) : editing || corrections[key + n] ? (
                       <Pencil />
@@ -697,7 +724,7 @@ export default function App() {
             </div>
             <div className="pager">
               <button disabled={!page} onClick={() => openPage(page - 1)}>
-                <ChevronsLeft /> Précédent
+                <ChevronsLeft /> PrÃ©cÃ©dent
               </button>
               {page + 1} / {pages}
               <button
@@ -733,14 +760,14 @@ export default function App() {
             {progress >= 0 ? (
               <>
                 <Activity />
-                <h2>Analyse locale · {progress}%</h2>
+                <h2>Analyse locale Â· {progress}%</h2>
                 <progress value={progress} max={100} />
               </>
             ) : popup === "settings" ? (
               <>
-                <h2>Paramètres du studio</h2>
+                <h2>ParamÃ¨tres du studio</h2>
                 <label>
-                  Moteur d’analyse
+                  Moteur dâ€™analyse
                   <select value={v} onChange={(e) => setMode(e.target.value)}>
                     {Object.keys(versions)
                       .filter((n) => data?.profiles[n])
@@ -760,7 +787,7 @@ export default function App() {
                   Suivre la lecture dans la grille
                 </label>
                 <p>
-                  <Cpu /> Calcul sur cet appareil · ASTRA V9.2 expérimentale
+                  <Cpu /> Calcul sur cet appareil Â· ASTRA V9.2 expÃ©rimentale
                 </p>
                 <a className="btn" href="/studio-v8.html" target="_blank">
                   Ouvrir le studio historique V8 <ArrowUpRight />
@@ -768,10 +795,10 @@ export default function App() {
               </>
             ) : (
               <>
-                <h2>Corriger l’accord</h2>
+                <h2>Corriger lâ€™accord</h2>
                 <p>
-                  {list[selected]?.start.toFixed(3)} –{" "}
-                  {list[selected]?.end.toFixed(3)} s · {versions[v]}
+                  {list[selected]?.start.toFixed(3)} â€“{" "}
+                  {list[selected]?.end.toFixed(3)} s Â· {versions[v]}
                 </p>
                 <input
                   autoFocus
@@ -784,7 +811,7 @@ export default function App() {
                 <div className="flex justify-between">
                   <button className="btn" onClick={() => save(true)}>
                     <Undo2 />
-                    Rétablir
+                    RÃ©tablir
                   </button>
                   <button className="btn primary" onClick={() => save()}>
                     Enregistrer

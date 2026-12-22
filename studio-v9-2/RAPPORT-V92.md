@@ -14,7 +14,7 @@ Dix contrôles synthétiques A à J couvrent piano, guitare, voix simulée, perc
 
 ## Comparateurs et limites
 
-La comparaison locale comprend V5.1 structurelle, V8, le moteur V9 historique utilisé comme approximation de V9.1, et V9.2. Le prototype ASTRA distinct demandé n’a pas été retrouvé comme artefact autonome identifiable. Le moteur V8 sert de comparateur historique et ne doit pas être interprété comme ce prototype.
+La comparaison locale comprend V5.1 structurelle, V8, le moteur V9 historique et V9.2. Le code V9.1 annoncé comme corrigeant le faux F initial n’a pas été identifié dans l’archive fournie. Son moteur V9 et son cache contiennent encore F de 0 à 0,171 s sur « Il nous appartient tous ». Le prototype ASTRA distinct demandé n’a pas été retrouvé comme artefact autonome identifiable. Le moteur V8 sert de comparateur historique et ne doit pas être interprété comme ce prototype.
 
 Les sorties Swaram archivées et ChordNet local sont disponibles pour les deux titres personnels. Le site ChordMini était indisponible pendant la collecte. ChordNet local est un comparateur distinct. Les résultats du site ChordMini ne sont donc pas évalués. Les sorties externes n’ont pas de mesures CPU comparables sur cette machine. La comparaison réelle complète des quatre moteurs demandés reste ouverte.
 
@@ -59,3 +59,11 @@ V5.1 reste sélectionnable dans les résultats historiques et les tests synthét
 3. Évaluer séparément les basses, qualités et événements courts, puis calibrer les états de confiance sur validation.
 4. Tester les stratégies de segmentation et l’abstention sur un nouveau jeu indépendant. Répéter les mesures CPU et mémoire à chaud et à froid sur ordinateur et téléphone.
 5. N’ouvrir V10 qu’après gains reproductibles sur voix et instruments, réduction des faux positifs et absence de régression importante de V5.1.
+
+## Correction du démarrage
+
+Sur l’audio personnel « Il nous appartient tous », V9 affichait F de 0 à 0,171 s puis B. V9.2 rejette désormais cette attaque courte lorsque les observations suivantes soutiennent durablement une autre triade et que la première manque de soutien. Le résultat est N de 0 à 0,171 s puis B. N désigne une attaque indéterminée. La règle n’impose aucun nom d’accord et conserve les ouvertures courtes suffisamment soutenues.
+
+Le studio affiche aussi la durée des différences de symboles avec V9. Sur ce titre, les sorties simplifiées diffèrent pendant environ 1,54 s sur 88,93 s, dont le démarrage. La correction ponctuelle ne démontre pas une amélioration globale. Il faut encore une grille de référence validée pour juger les autres divergences, notamment F# contre D#m vers 65 s.
+
+Exécuter node tests-start-repair.mjs pour les tests synthétiques. Ajouter le chemin d’un PCM mono 48 kHz float32 pour reproduire le contrôle sur ce titre. Le benchmark a été recalculé après cette correction. V9.1 devra être comparée directement si sa source exacte devient disponible.

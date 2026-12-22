@@ -4,6 +4,7 @@ import { estimateRhythm } from "./rhythm.mjs";
 import { NOTES, TEMPLATES } from "./dsp.mjs";
 import { applyPolicy } from "./root-policy.mjs";
 import { rootPolicy } from "./root-config.mjs";
+import { repairInitialTransient } from "./start-repair.mjs";
 
 const dict = new Map(TEMPLATES.map(t => [t.id, t]));
 const richSuffixes = new Set(["7","maj7","m7","6","m6","add9","madd9","sus2","sus4","7sus4"]);
@@ -81,7 +82,7 @@ export function analyzeV92(pcm, progress = () => {}) {
   // One shared spectral pass. No historical V6/V8 decoder or remote model is run.
   const frames = extract(pcm, 48000, p => progress(Math.floor(p*.85)));
   const baseline = triads(frames, duration, "context");
-  const simple = applyPolicy(frames, baseline, rootPolicy);
+  const simple = repairInitialTransient(frames, applyPolicy(frames, baseline, rootPolicy));
   const expert = fuse(frames, simple, duration);
   const rhythm = estimateRhythm(pcm, 48000, true);
   const wave = Array.from({length:420}, (_,i) => {

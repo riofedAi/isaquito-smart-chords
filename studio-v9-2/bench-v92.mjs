@@ -83,7 +83,7 @@ try {
   for(const entry of entries){
     console.log("Analyse",entry.name);
     const series={}, resources={};
-    for(const engine of ["v51","v8","v91","v92"]){
+    for(const engine of ["v51","v8","v9","v92"]){
       const dest=path.join(tmp,engine+".json");
       const p=spawnSync(process.execPath,["bench-worker.mjs",engine,entry.pcm,dest],{encoding:"utf8",maxBuffer:10e6});
       if(p.status!==0)throw Error(p.stderr||p.error?.message||"worker failed");
