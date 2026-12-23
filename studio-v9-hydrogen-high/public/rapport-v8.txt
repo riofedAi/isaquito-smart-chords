@@ -1,0 +1,42 @@
+ISAQUITO SMART CHORDS — Studio 8 · ASTRA CPU expérimental
+Décision : bêta locale assistée uniquement. Ne pas publier comme transcripteur fiable. La cible de 95 % d’accords complets n’est pas atteinte.
+
+TEST RÉSERVÉ À USAGE UNIQUE — voir PROTOCOLE-V8.md et tests/reserve.mjs dans le ZIP
+4 arrangements nouveaux, 32 mesures, 78,615595 s. Référence générée avant développement, PCM identique pour les deux versions. Jazz, renversements, percussion et changements de tempo par mesure, voix parlée enregistrée (un chiffre FSDD répété, pas de chant). Synthèse harmonique et percussion déterministes. Ni artistes indépendants ni double annotation humaine. Aucun réglage après les scores. Ne plus considérer ces exemples comme aveugles. Les anciens scores GuitarSet et SWD ne sont pas reproduits ici et ne sont pas comparables à ces stimuli.
+
+Profil brut temporel hors grille corrigée                V7         V8
+Accord complet + basse observée                     39,11 %    54,84 %
+Durée correcte en secondes                         30,743964  43,114901
+Racine + qualité exacte sans basse                   50,24 %    84,46 %
+Durée correcte en secondes                         39,495371  66,395713
+Basse seule                                         62,29 %    62,98 %
+Transitions F1 ±200 ms                              62,79 %    65,06 %
+Tonalité exacte par piste                           4/4        4/4
+Pulsations F1 ±70 ms                                75,97 %    75,97 %
+Premiers temps F1 ±70 ms                            21,21 %    21,21 %
+Abstentions (N)                                     14,31 %     4,02 %
+Couverture non N                                    85,69 %    95,98 %
+Temps CPU écoulé, hors décodage (une passe)         2,306 s    2,059 s
+
+Score par intersection, extensions obligatoires. Basse explicite dans toutes les références, y compris les fondamentales : champ bass nul = erreur, même si le nom de l’accord est juste. Changements de symbole, barre oblique incluse, et pulsations appariés un à un. Référence sans silence. Mesure inconnue : aucun premier temps prédit. Cible 95 % séparément ; seuls tonalité et couverture passent en V8, 4 fichiers ne prouvent pas la généralisation. Couverture ≠ précision. L’ordre V7 puis V8 et le JIT ne permettent pas de conclure sur la vitesse. Moteur micro commun, C→G simulé 601,0 ms, cible <500 ms manquée ; aucune latence acoustique mesurée.
+
+Secondes correctes avec basse      V7       V8      durée
+Jazz                              3,075    7,448   17,455
+Voix                              6,993   12,072   20,426
+Tempo variable                   19,443   21,032   24,615
+Mix                               1,234    2,562   16,121
+Sur Mix, 11,987 s justes sans basse en V8 mais 2,562 s avec basse. Les extensions candidates ne suffisent pas à lever l’ambiguïté de la basse. Données détaillées : scores-v8.json (rows : secondes et couples [2×appariements, référence+prédictions], summary : %).
+
+ESSAIS APRÈS COMPILATION
+Chromium Linux, bureau 1366 px et émulation mobile tactile 390/360 px. Lecture et pause de la piste, mesure 6 Emaj7/B, crête Web Audio 0,119 sur une branche synthétisée avant sortie, commutation piano/guitare, variante et correction F#m7, JSON relu, MIDI téléchargé puis décodé (2065 octets, format 0, 480 PPQ, 243 notes, tempo, correction et fin de piste contrôlés). Bibliothèque, micro factice et import WAV silencieux. Pas d’écoute humaine ni de téléphone physique ni de validation iOS. Tests unitaires des positions : notes, basse minimale et indices de doigts, pas l’ergonomie réelle. API locale : santé, schéma, refus mauvais type, PCM, statique. Aucun essai de charge.
+
+AVIS PAR PUBLIC — appréciation technique, pas une enquête utilisateur
+Chaque ligne additionne les trois critères indiqués, sur 10.
+Débutant 6/10 : prise en main 3/3, pédagogie 2/3, fiabilité sans aide 1/4. Écoute directe et diagrammes utiles ; un faux accord plausible peut être appris. Priorité : signaler les basses incertaines et proposer une vue simplifiée distincte.
+Intermédiaire 7/10 : pratique et ralentissement 3/3, correction et export 3/3, précision 1/4. Bon outil de relevé assisté ; les temps forts et le rubato demandent une reprise. Priorité : recalage local et sauvegarde réimportable.
+Expert 4/10 : inspection des profils 2/2, interopérabilité 1/2, fidélité jazz/basses 1/4, rythme et latence 0/2. Le MIDI à tempo unique, le vocabulaire limité, les ambiguïtés sixte/septième et les doigtés heuristiques excluent l’usage autonome.
+
+PRIORITÉS
+1. Séparer la basse de la voix et de la grosse caisse, mesurer les renversements et calibrer les abstentions. Réserver avant tout nouveau réglage un corpus indépendant par artiste avec chant, batterie, jazz, rubato et deux annotations des basses.
+2. Suivre le tempo local et la phase de mesure, puis exporter une carte de tempo. Distinguer les scores sur signal, grille et grille corrigée.
+3. Valider au casque et sur vrais téléphones les parcours, la latence et les positions ; corriger les dépendances signalées à l’installation avant diffusion.

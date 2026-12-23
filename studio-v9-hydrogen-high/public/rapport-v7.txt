@@ -1,0 +1,38 @@
+ISAQUITO SMART CHORDS — ASTRA 7 CPU · prototype expérimental
+Décision : ne pas mettre en production publique. Réserver à une bêta locale avec correction à l’oreille. L’objectif de 95 % de symboles exacts n’est pas atteint. Les progrès sur la basse seule ne se traduisent pas par un gain sur le symbole complet. Ne pas interpréter la couverture comme une précision.
+
+TESTS RÉSERVÉS — références externes, aucune annotation passée au moteur
+Protocole et sorties par piste : PROTOCOLE.md, swd-results.json et guitarset-results.json dans le ZIP. Objectif de 95 % par métrique. Calcul sur les intersections temporelles des segments et références, agrégation en secondes, sans arrondi de grille. N inclus, X exclu. Le symbole exact exige la bonne fondamentale, qualité et basse écrite ; l’absence de slash n’établit pas que la fondamentale a été observée. Sans basse : on enlève uniquement le slash, pas les extensions. Écritures enharmoniques normalisées ; les qualités non représentables restent des erreurs. Basse seule : comparaison du champ bass, y compris les abstentions, là où la référence en fournit une. Couverture = durée non N / durée évaluée. F1 des événements par appariement chronologique un à un, ±200 ms pour les changements de symbole, ±70 ms pour les pulsations et temps forts. Premier temps estimé à partir du décalage global ; métrique inconnue = abstention, sans substitution 4/4 dans les scores. Pas de calibration de confiance. Tests exploratoires sur petits échantillons, pas de validation de généralisation. Ces données ne sont plus inédites.
+
+VOIX ET PIANO — Schubert Winterreise Dataset 2.1, Zenodo 10839767, shorthand, 1099,72 s annotées. Trois compositions, deux interprétations chacune (HU33 et SC06), pas six œuvres indépendantes. Débuts et fins sans référence non notés. Positions entières des mesures, pas d’annotation des pulsations individuelles exploitée.
+                                      V6        V7
+Symbole complet                       35,30 %   35,29 %
+Sans basse                            43,78 %   43,78 %
+Basse seule (372,58 s)                29,50 %   33,00 %
+Symbole sur basse explicite            2,68 %    3,65 %
+F1 changements                        59,13 %   59,24 %
+Couverture                            95,53 %   95,53 %
+Tonalité V7 : 3/6. F1 débuts des mesures : 9,51 %. La pulsation fixe suit mal le rubato.
+Symbole complet V7 par version : HU33 / SC06
+D911-01 Gute Nacht              35,01 % / 42,22 %
+D911-02 Die Wetterfahne         19,97 % / 21,35 %
+D911-03 Gefrorne Tränen         44,34 % / 30,17 %
+
+GUITARE — GuitarSet, Zenodo 3371780, 17 accompagnements dont jazz, 526,459 s. Deuxième annotation chord (jeu estimé, guidé par la grille), beat_position et key_mode ; annotations symboliques pas nécessairement conformes aux attaques jouées. Références riches avec omissions et altérations. Pas de réduction opportuniste.
+                                      V6        V7
+Symbole complet                       25,85 %   25,77 %
+Sans basse                            36,99 %   36,99 %
+Basse seule                           23,16 %   24,23 %
+Symbole sur renversements (146,59 s)   2,61 %    2,61 %
+F1 changements                        34,73 %   34,81 %
+Couverture                            81,44 %   81,44 %
+V7 : tonalité 8/17, BPM à moins de 3 % 6/17 (sans tolérance moitié/double), F1 pulsations 46,52 %, F1 temps forts 32,27 %.
+
+MOTEUR ET CONTRÔLES
+V6 conservée. V7 complète une basse absente si un pic grave 40–155 Hz suffisamment accordé, >13,5 % du maximum, persiste sur ≥72 % des trames avec au moins 3 observations. Préférence pour la fondamentale à la basse parmi les extensions spectralement équivalentes. Les alternatives restent consultables. Le profil stable réduit les sus4 isolés plus courts que 360 ms ET 65 % d’un temps, encadrés du même accord avec la même notation de basse et preuve des notes de la triade. Les événements bruts restent disponibles. Aucun écart mesurable brut/stable sur les deux corpus ; ce n’est pas une preuve de bénéfice. Tests de décision à 86,95 BPM : 100–300 ms fusionnés, 400–700 ms gardés. Les 432 voicings sinusoïdaux historiques donnent 348 symboles exacts, 432 basses ; m7 et m7b5 seulement 12/48 chacun. Pas une mesure sur chansons.
+
+Il nous appartient tous, PCM recalculé à partir du M4A du dépôt : Bsus4 11,914–12,604 s conservé (E, F#, B) ; mesure 6 : E 13,984–14,674 s, E/B 14,674–15,364 s (basse B, classes D#, E, G#, B), B 15,364–16,745 s. Pas de référence humaine validée. Résumé de grille par plus grand recouvrement de chaque temps, symboles identiques contigus regroupés ; les événements courts peuvent n’apparaître que dans le détail. Aucune correction n’est utilisée par les tests.
+
+Tempo synthétique 120 → 119,98 BPM. Accents 3/4 et 4/4 synthétiques reconnus à tempo donné. Suite 120 puis 96 BPM : 119,85 global, pas de suivi dynamique. Micro simulé : une perturbation brève rejetée ; environ 601 ms du changement C → G à la décision (un essai à cadence réelle de 120 ms, fenêtres glissantes de 8192 échantillons, sans capture matérielle ni latence écran). 44 positions contrôlées par calcul, pas d’essai ergonomique par instrumentiste. Chromium 1366 × 844 et 390 × 844 : lecture, déplacement, piano, alternatives guitare, correction, export, bibliothèque, micro simulé, import WAV. API locale testée après compilation.
+
+Aucun téléphone ni microphone physique testé. Aucun mix chant + batterie indépendant, ni comparaison ChordMini sur les mêmes fichiers. Aucun fichier envoyé à un service d’analyse tiers. Les sources tierces de validation ne sont pas incluses. Vérifier les droits des pistes avant tout nouvel hébergement.
